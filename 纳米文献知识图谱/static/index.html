@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>纳米文献知识图谱</title>
+  <style>
+    :root { color-scheme: dark; --bg:#07111f; --panel:#0d1a2d; --line:#273b55; --text:#e7edf6; --muted:#92a4bc; --accent:#65d6c5; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:"Segoe UI","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); overflow:hidden; }
+    header { height:64px; display:flex; align-items:center; gap:18px; padding:0 20px; border-bottom:1px solid var(--line); background:#091525; }
+    h1 { font-size:18px; margin:0; letter-spacing:.04em; }
+    .badge { color:#06211d; background:var(--accent); padding:4px 9px; border-radius:999px; font-size:12px; font-weight:700; }
+    #summary { color:var(--muted); font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    main { display:grid; grid-template-columns:260px minmax(0,1fr) 330px; height:calc(100vh - 64px); }
+    aside { background:var(--panel); padding:16px; overflow:auto; }
+    #left { border-right:1px solid var(--line); }
+    #right { border-left:1px solid var(--line); }
+    label, .small { color:var(--muted); font-size:12px; }
+    input[type=search] { width:100%; padding:10px 11px; border:1px solid var(--line); border-radius:8px; background:#07111f; color:var(--text); outline:none; }
+    input[type=search]:focus { border-color:var(--accent); }
+    .section { margin-top:18px; }
+    .section h2 { font-size:13px; margin:0 0 10px; color:#c8d5e6; }
+    .filter { display:flex; align-items:center; gap:8px; padding:5px 0; font-size:13px; }
+    .domain-grid { display:grid; gap:4px; }
+    .domain-count { margin-left:auto; color:var(--muted); font-variant-numeric:tabular-nums; }
+    .dot { width:10px; height:10px; border-radius:50%; flex:none; }
+    button { border:1px solid var(--line); background:#13243b; color:var(--text); padding:8px 10px; border-radius:7px; cursor:pointer; }
+    button:hover { border-color:var(--accent); }
+    #canvasWrap { position:relative; min-width:0; }
+    canvas { display:block; width:100%; height:100%; background:radial-gradient(circle at 50% 45%,#10223b 0,#07111f 62%); }
+    #tip { position:absolute; pointer-events:none; display:none; max-width:280px; padding:7px 9px; border:1px solid var(--line); border-radius:7px; background:#07111fe8; font-size:12px; }
+    #legend { position:absolute; left:14px; bottom:12px; color:var(--muted); font-size:11px; background:#07111fb8; border:1px solid var(--line); border-radius:7px; padding:6px 8px; }
+    #detailHead { display:flex; align-items:flex-start; gap:8px; }
+    #detailTitle { flex:1; margin:0 0 6px; font-size:17px; line-height:1.35; }
+    #detailClose { display:none; padding:3px 8px; font-size:16px; line-height:1; }
+    #detailType { display:inline-block; padding:3px 7px; border-radius:5px; font-size:11px; background:#19314e; color:#b9cce3; }
+    #detailBody { margin-top:14px; font-size:13px; line-height:1.55; word-break:break-word; }
+    .kv { margin:0 0 11px; }
+    .kv b { display:block; color:#9cb0c8; font-size:11px; text-transform:uppercase; margin-bottom:3px; }
+    .quote { border-left:3px solid var(--accent); padding:8px 10px; background:#081423; color:#cfd9e7; }
+    #searchResults { margin-top:8px; max-height:180px; overflow:auto; }
+    .result { padding:6px 7px; border-radius:6px; cursor:pointer; font-size:12px; }
+    .result:hover { background:#172a43; }
+    .warn { color:#f5c56b; font-size:12px; line-height:1.45; }
+    @media (max-width:900px) {
+      header { height:58px; gap:8px; padding:0 10px; }
+      h1 { width:86px; font-size:14px; line-height:1.25; }
+      .badge { padding:3px 7px; font-size:10px; }
+      #summary { font-size:11px; }
+      main { position:relative; grid-template-columns:148px minmax(0,1fr); height:calc(100vh - 58px); }
+      aside { padding:10px; }
+      #left { font-size:11px; }
+      #left input[type=search] { padding:8px; font-size:11px; }
+      .section { margin-top:12px; }
+      .filter { gap:5px; padding:3px 0; font-size:11px; }
+      .dot { width:8px; height:8px; }
+      #left button { padding:6px 7px; font-size:11px; }
+      #left .warn { font-size:10px; }
+      #right { display:none; position:absolute; z-index:5; right:8px; bottom:8px; width:min(300px,calc(100% - 164px)); max-height:55%; border:1px solid var(--line); border-radius:10px; box-shadow:0 12px 38px #000a; }
+      #right.open { display:block; }
+      #detailClose { display:block; }
+      #legend { left:8px; bottom:8px; max-width:calc(100% - 16px); font-size:9px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>纳米文献知识图谱</h1><span class="badge">10,504 条逐事件连线</span><div id="summary">正在读取完整关系图…</div>
+  </header>
+  <main>
+    <aside id="left">
+      <p><a href="http://127.0.0.1:8880/import.html" style="color:#65d6c5">＋ 导入 PDF / 查看任务</a><br><a href="/entity_explorer.html" style="color:#65d6c5">查看实体卡片视图</a></p>
+      <input id="search" type="search" placeholder="搜索材料、步骤、数值、ID…">
+      <div id="searchResults"></div>
+      <div class="section"><label for="paperFilter">按文献浏览</label><select id="paperFilter" style="width:100%;margin-top:8px;background:#13243b;color:#e7edf6;padding:6px"><option value="">全部文献</option></select></div>
+      <div class="section"><label>浏览层级</label><select id="viewMode" style="width:100%;margin-top:8px;background:#13243b;color:#e7edf6;padding:6px"><option value="full" selected>全部节点与10,504条连接</option><option value="concept">概念与推理事实</option><option value="experiment">实验与样品</option></select></div><div class="section"><h2>显示节点</h2><div id="filters"></div></div>
+      <div class="section"><h2>学术分类（全部细类）</h2><div id="domains" class="domain-grid"></div><div id="categories" class="small"></div></div>
+      <div class="section"><label>关系显示</label><select id="edgeMode" style="width:100%;margin-top:8px;background:#13243b;color:#e7edf6;padding:6px"><option value="events">逐事件（默认）</option><option value="groups">汇总标数</option></select></div>
+      <div class="section"><h2>数据状态</h2><div id="corpusStatus" class="small">正在统计…</div></div>
+      <div class="section"><button id="loadMoreNodes" style="width:100%">加载下一页节点</button><div id="pageStatus" class="small"></div></div>
+      <div class="section">
+        <h2>画布</h2>
+        <div style="display:flex;gap:7px;flex-wrap:wrap"><button id="fit">适配窗口</button><button id="relax">重新布局</button></div>
+      </div>
+      <div class="section warn">每条线对应一个原始关系事件，保留事件ID、方向、字段路径和映射端点。规范实体是粉色节点；事实、实验、样品、步骤、条件、测量和假设作为其余真实端点。</div>
+    </aside>
+    <section id="canvasWrap"><canvas id="graph"></canvas><div id="tip"></div><div id="legend">滚轮缩放 · 拖动平移 · 点击查看证据</div></section>
+    <aside id="right">
+      <div id="detailHead"><h2 id="detailTitle">选择一个节点</h2><button id="detailClose" aria-label="关闭详情">×</button></div><span id="detailType">—</span><div id="detailBody" class="small">点击网络中的节点，查看属性、来源定位和相邻关系。</div>
+    </aside>
+  </main>
+<script>
+const colors={canonical_concept:'#f1789b',fact:'#c084fc',hypothesis:'#fb923c',experiment:'#e9a23b',sample:'#65d6c5',step:'#5ca8ff',condition:'#ffd166',measurement:'#65c466'};
+const labels={canonical_concept:'规范概念',fact:'规范事实',hypothesis:'待验证假设',experiment:'实验',sample:'样品',step:'步骤',condition:'条件',measurement:'测量'};
+const domainColors={material:'#f1789b',chemical:'#56c9bd',structure:'#b09aff',process:'#ffbb6e',characterization:'#78b5ff',quantity_property:'#c2d36b',mechanism:'#da93ca',computation:'#6ed4ed',biology:'#8acf91',resource:'#b4becd',unclassified:'#929292'};
+const fallbackDomains={material:'材料体系',chemical:'化学物种',structure:'结构与形貌',process:'合成与处理',characterization:'表征方法',quantity_property:'物性与实验量',mechanism:'机制与解释',computation:'计算与优化',biology:'生物系统',resource:'设备与数字资源',unclassified:'待分类'};
+const modeTypes={concept:new Set(['canonical_concept','fact']),experiment:new Set(['canonical_concept','fact','experiment','sample','step','condition','measurement']),full:null};
+let graph={nodes:[],edges:[]}, visibleNodes=[], visibleEdges=[], byId=new Map(), enabled=new Set(), enabledDomains=new Set(), enabledCategories=new Set(), selected=null, hover=null;
+let scale=1, ox=0, oy=0, dragging=false, dragNode=null, last={x:0,y:0}, ticks=0;
+const canvas=document.getElementById('graph'), ctx=canvas.getContext('2d'), wrap=document.getElementById('canvasWrap');
+
+function resize(){ const d=devicePixelRatio||1; canvas.width=wrap.clientWidth*d; canvas.height=wrap.clientHeight*d; canvas.style.width=wrap.clientWidth+'px'; canvas.style.height=wrap.clientHeight+'px'; ctx.setTransform(d,0,0,d,0,0); draw(); }
+addEventListener('resize',resize);
+
+fetch(new URLSearchParams(location.search).get('job') ? '/api/jobs/'+encodeURIComponent(new URLSearchParams(location.search).get('job'))+'/graph' : '/api/full-graph').then(r=>r.json()).then(data=>{
+  if(data.error) throw Error(data.error); graph=data; byId=new Map(graph.nodes.map(n=>[n.id,n]));
+  const types=Object.keys(data.counts).sort((a,b)=>(labels[a]||a).localeCompare(labels[b]||b,'zh-CN'));
+  enabled=new Set(types);
+  const domainLabels={...fallbackDomains,...(data.academic?.domain_labels||{})};
+  const domainCounts=data.academic?.domain_counts||{};
+  enabledDomains=new Set(Object.keys(domainLabels).filter(d=>d!=='unclassified'));
+  const c=data.corpus||{};
+  const paperFilter=document.getElementById('paperFilter');
+  [...new Set(data.nodes.map(n=>n.details?.doi).filter(Boolean))].sort().forEach(doi=>{const o=document.createElement('option');o.value=doi;o.textContent=doi;paperFilter.appendChild(o);});
+  paperFilter.onchange=rebuild;
+  document.getElementById('viewMode').onchange=()=>{const mode=document.getElementById('viewMode').value,allowed=modeTypes[mode];enabled=new Set(types.filter(t=>!allowed||allowed.has(t)));document.querySelectorAll('#filters input').forEach(cb=>cb.checked=enabled.has(cb.dataset.type));rebuild();};
+  const pm=data.projection_meta||{};
+  document.getElementById('summary').textContent=`全库 ${data.pagination?.total??data.nodes.length} 节点 · ${pm.relation_event_count??data.relation_event_total??0} 结构关系事件 · ${pm.edge_count??0} 显示组 · ${pm.evidence_ref_count??c.evidence_ref_count??0} 证据链接`;
+  const n=data.normalization||{};
+  document.getElementById('corpusStatus').innerHTML=`候选文献：<b>${c.paper_count??'?'}</b> 篇（${c.document_count??'?'} 个文档）<br>全库节点：<b>${data.pagination?.total??data.nodes.length}</b><br>已载入逐事件连线：<b>${data.edges.length}</b><br>结构关系事件：<b>${pm.relation_event_count??data.relation_event_total??data.edges.length}</b><br>显示关系组：<b>${pm.edge_count??0}</b><br>证据链接：<b>${pm.evidence_ref_count??c.evidence_ref_count??0}</b><br>规范概念：<b>${c.normalized_concepts??0}</b><br>实体去向：<b>${c.normalized_mentions??0}/${c.entity_count??'?'}</b><br>精确受控关系：<b>${n.claim_controlled_exact??0}</b><br>待定关系族：<b>${n.claim_family_only_pending_predicate??0}</b><br><span class="warn">逐事件模式显示每一条原始连接；切换筛选后只显示两端均可见的线。</span>`;
+  if(data.projection_audit){document.getElementById('corpusStatus').innerHTML += '<br>证据节点已移出画布；点击事实后按需读取 RAG 引用。';}
+  const filters=document.getElementById('filters');
+  types.forEach(t=>{ const row=document.createElement('label'); row.className='filter'; row.innerHTML=`<input type="checkbox" data-type="${t}" ${enabled.has(t)?'checked':''}><span class="dot" style="background:${colors[t]||'#aaa'}"></span>${labels[t]||t} (${data.counts[t]})`; filters.appendChild(row); });
+  filters.addEventListener('change',e=>{ const t=e.target.dataset.type;if(!t)return;e.target.checked?enabled.add(t):enabled.delete(t);rebuild(); });
+  const domains=document.getElementById('domains');
+  Object.keys(domainLabels).filter(d=>d!=='unclassified').forEach(d=>{const row=document.createElement('label');row.className='filter';row.innerHTML=`<input type="checkbox" data-domain="${d}" checked><span class="dot" style="background:${domainColors[d]||'#aaa'}"></span>${domainLabels[d]}<span class="domain-count">${domainCounts[d]??0}</span>`;domains.appendChild(row);});
+  domains.addEventListener('change',e=>{const d=e.target.dataset.domain;if(!d)return;e.target.checked?enabledDomains.add(d):enabledDomains.delete(d);rebuild();});
+  const categoryLabels=data.academic?.category_labels||{}, categoryCounts=data.academic?.category_counts||{}, categoryDefs=data.academic?.category_definitions||{};enabledCategories=new Set(Object.keys(categoryLabels));
+  const roots=Object.keys(categoryDefs).filter(k=>!categoryDefs[k]?.parent);
+  document.getElementById('categories').innerHTML=roots.map(root=>`<details><summary>${esc(categoryLabels[root]||root)}</summary>${Object.keys(categoryDefs).filter(k=>categoryDefs[k]?.parent===root).sort().map(k=>{const d=categoryDefs[k]||{};return `<details style="padding-left:12px"><summary><label class="filter" style="display:inline-flex"><input type="checkbox" data-category="${esc(k)}" checked>${esc(categoryLabels[k])}<span class="domain-count">${categoryCounts[k]??0}</span></label></summary><div style="padding:3px 4px 8px 22px"><b>定义</b> ${esc(d.definition||'—')}<br><b>纳入</b> ${esc(d.include||'—')}<br><b>排除</b> ${esc(d.exclude||'—')}<br><b>例子</b> ${esc((d.examples||[]).join('；')||'—')}<br><button type="button" data-browse-category="${esc(k)}" style="margin-top:5px">浏览此细类规范概念（全库 ${categoryCounts[k]??0}）</button></div></details>`;}).join('')}</details>`).join('');
+  document.getElementById('categories').addEventListener('change',e=>{const k=e.target.dataset.category;if(!k)return;if(e.target.checked){enabledCategories.add(k);document.getElementById('embeddedGraph')?rebuild():loadCategoryPage(k,0);}else{enabledCategories.delete(k);rebuild();}});
+  document.getElementById('categories').addEventListener('click',e=>{const k=e.target.dataset.browseCategory;if(!k)return;e.preventDefault();browseCategory(k);});
+  document.getElementById('edgeMode').onchange=rebuild;
+  const pg=data.pagination||{total:data.nodes.length,offset:0,limit:data.nodes.length,has_more:false};document.getElementById('pageStatus').textContent=`节点 ${pg.offset+1}–${Math.min(pg.total,pg.offset+pg.limit)} / ${pg.total}`;document.getElementById('loadMoreNodes').disabled=!pg.has_more;document.getElementById('loadMoreNodes').onclick=()=>loadNodePage(pg.offset+pg.limit);
+  rebuild(); resize();
+}).catch(err=>{document.getElementById('summary').textContent='读取失败：'+err.message;});
+
+function rebuild(){
+  const old=new Map(visibleNodes.map(n=>[n.id,n]));
+  const activeDomains=[...enabledDomains].sort(), clusterRadius=Math.max(260,activeDomains.length*30);
+  const centers=new Map(activeDomains.map((d,i)=>[d,{x:Math.cos(i/activeDomains.length*Math.PI*2)*clusterRadius,y:Math.sin(i/activeDomains.length*Math.PI*2)*clusterRadius}]));
+  const paper=document.getElementById('paperFilter').value;
+  const domainIndex=new Map();
+  visibleNodes=graph.nodes.filter(n=>{const d=n.details?.academic_domain||'unclassified',cat=n.details?.category_path||n.category_path||d;return enabled.has(n.type)&&enabledDomains.has(d)&&(enabledCategories.has(cat)||!dataCategoryKnown(cat))&&(!paper||n.details?.doi===paper||(Array.isArray(n.details?.dois)&&n.details.dois.includes(paper)));}).map(n=>{const d=n.details?.academic_domain||'unclassified',idx=domainIndex.get(d)||0;domainIndex.set(d,idx+1);const c=centers.get(d)||{x:0,y:0},a=idx*2.399963,r=14*Math.sqrt(idx),anchor={x:c.x+Math.cos(a)*r,y:c.y+Math.sin(a)*r},prior=old.get(n.id);return Object.assign(n,prior||{x:anchor.x,y:anchor.y,vx:0,vy:0},{cx:anchor.x,cy:anchor.y});});
+  document.getElementById('legend').textContent=`当前显示 ${visibleNodes.length} 个节点 · 十类学术栏目 · 实体归并后展开事实与实验 · 滚轮缩放`;
+  const ids=new Set(visibleNodes.map(n=>n.id)), rawEdges=graph.edges.filter(e=>ids.has(e.source)&&ids.has(e.target));
+  if(document.getElementById('edgeMode').value==='groups'){
+    const groups=new Map();for(const e of rawEdges){const k=[e.source,e.target,e.relation].join('\u0000');if(!groups.has(k))groups.set(k,{...e,details:{...(e.details||{}),event_ids:[],multiplicity:0}});const g=groups.get(k);g.details.event_ids.push(e.id);g.details.multiplicity++;}visibleEdges=[...groups.values()];
+  }else visibleEdges=rawEdges;
+  document.getElementById('legend').textContent=`当前 ${visibleNodes.length} 节点 · ${visibleEdges.length} 条线 · ${rawEdges.length} 关系事件 · 滚轮缩放`;
+  ticks=260; fit();requestAnimationFrame(simulate);
+}
+function dataCategoryKnown(cat){return document.querySelector(`#categories input[data-category="${CSS.escape(cat)}"]`)!==null;}
+
+function mergeGraphPage(d){const known=new Set(graph.nodes.map(n=>n.id));graph.nodes.push(...d.nodes.filter(n=>!known.has(n.id)));const knownEdges=new Set(graph.edges.map(e=>e.id));graph.edges.push(...d.edges.filter(e=>!knownEdges.has(e.id)));byId=new Map(graph.nodes.map(n=>[n.id,n]));rebuild();}
+function loadNodePage(offset){fetch(`/api/graph?limit=200&offset=${offset}`).then(r=>r.json()).then(d=>{mergeGraphPage(d);const p=d.pagination;document.getElementById('pageStatus').textContent=`已载入 ${graph.nodes.length} / ${p.total} 节点（跨页关系按点击邻接展开）`;document.getElementById('loadMoreNodes').disabled=!p.has_more;document.getElementById('loadMoreNodes').onclick=()=>loadNodePage(p.offset+p.limit);});}
+function browseCategory(category){enabledCategories.add(category);enabled.add('canonical_concept');const domain=category.split('/')[0];enabledDomains.add(domain);const catBox=document.querySelector(`#categories input[data-category="${CSS.escape(category)}"]`),typeBox=document.querySelector('#filters input[data-type="canonical_concept"]'),domainBox=document.querySelector(`#domains input[data-domain="${CSS.escape(domain)}"]`);if(catBox)catBox.checked=true;if(typeBox)typeBox.checked=true;if(domainBox)domainBox.checked=true;loadCategoryPage(category,0);}
+function loadCategoryPage(category,offset){if(document.getElementById('embeddedGraph')){const total=graph.nodes.filter(n=>n.type==='canonical_concept'&&(n.details?.category_path||n.category_path)===category).length;document.getElementById('pageStatus').textContent=`离线全库细类 ${category}：${total} 个规范概念均已载入`;rebuild();return;}fetch(`/api/graph?limit=200&offset=${offset}&category=${encodeURIComponent(category)}`).then(r=>r.json()).then(d=>{mergeGraphPage(d);const p=d.pagination;document.getElementById('pageStatus').innerHTML=`细类 ${esc(category)}规范概念：已载入 ${Math.min(p.total,p.offset+p.limit)} / 全库 ${p.total}`+(p.has_more?` <button id="moreCategory">继续加载该细类规范概念</button>`:'');const more=document.getElementById('moreCategory');if(more)more.onclick=()=>loadCategoryPage(category,p.offset+p.limit);});}
+
+function simulate(){
+  if(ticks<=0){draw();return;} ticks--;
+  const nodes=visibleNodes;
+  for(const e of visibleEdges){const a=byId.get(e.source),b=byId.get(e.target);if(!a||!b)continue;const dx=b.x-a.x,dy=b.y-a.y,d=Math.sqrt(dx*dx+dy*dy)+.1,f=Math.max(-.06,Math.min(.06,(d-68)*.0007));a.vx+=dx/d*f;a.vy+=dy/d*f;b.vx-=dx/d*f;b.vy-=dy/d*f;}
+  for(const n of nodes){n.vx+=(n.cx-n.x)*.003;n.vy+=(n.cy-n.y)*.003;n.vx*=.82;n.vy*=.82;n.vx=Math.max(-3,Math.min(3,n.vx));n.vy=Math.max(-3,Math.min(3,n.vy));n.x=Math.max(-850,Math.min(850,n.x+n.vx));n.y=Math.max(-600,Math.min(600,n.y+n.vy));}
+  if(ticks===0)fit();else draw();requestAnimationFrame(simulate);
+}
+requestAnimationFrame(simulate);
+
+function pos(n){return{x:wrap.clientWidth/2+ox+n.x*scale,y:wrap.clientHeight/2+oy+n.y*scale};}
+function draw(){
+  ctx.clearRect(0,0,wrap.clientWidth,wrap.clientHeight);ctx.lineWidth=visibleEdges.length>5000?.75:1;
+  const parallel=new Map();for(const e of visibleEdges){const k=[e.source,e.target].join('\u0000'),arr=parallel.get(k)||[];arr.push(e);parallel.set(k,arr);}
+  for(const arr of parallel.values())arr.forEach((e,i)=>{const a=byId.get(e.source),b=byId.get(e.target);if(!a||!b)return;const p=pos(a),q=pos(b),active=selected&&(e.source===selected.id||e.target===selected.id);ctx.strokeStyle=active?'#7de5d4':'#5f87a899';ctx.lineWidth=active?2.2:(visibleEdges.length>5000?.75:1);ctx.beginPath();let tx,ty;if(e.source===e.target){const rr=10+i*4;ctx.arc(p.x+10+i*3,p.y-10-i*3,rr,0,Math.PI*2);tx=p.x+20+rr;ty=p.y-10-i*3;}else{const dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy)||1,off=(i-(arr.length-1)/2)*9;tx=(p.x+q.x)/2-dy/d*off;ty=(p.y+q.y)/2+dx/d*off;ctx.moveTo(p.x,p.y);ctx.quadraticCurveTo(tx,ty,q.x,q.y);}ctx.stroke();if(active||document.getElementById('edgeMode').value==='groups'){const mult=e.details?.multiplicity||1;ctx.fillStyle='#d7e6f5';ctx.font='10px sans-serif';ctx.fillText(`${e.relation}${mult>1?' ×'+mult:''}`,tx+3,ty-3);}});
+  const baseRadius=visibleNodes.length>3000?2.3:5;
+  for(const n of visibleNodes){const p=pos(n),r=n===selected?8:n===hover?7:baseRadius;ctx.fillStyle=n.type==='canonical_concept'?(domainColors[n.details?.academic_domain]||'#aaa'):(colors[n.type]||domainColors[n.details?.academic_domain]||'#aaa');ctx.beginPath();ctx.arc(p.x,p.y,r,0,Math.PI*2);ctx.fill();if(n===selected){ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();}}
+}
+function hit(x,y){let best=null,bd=12;for(const n of visibleNodes){const p=pos(n),d=Math.hypot(p.x-x,p.y-y);if(d<bd){best=n;bd=d;}}return best;}
+canvas.addEventListener('mousedown',e=>{last={x:e.offsetX,y:e.offsetY};dragNode=hit(e.offsetX,e.offsetY);dragging=true;});
+canvas.addEventListener('mousemove',e=>{const n=hit(e.offsetX,e.offsetY);hover=n;const tip=document.getElementById('tip');if(n&&!dragging){tip.style.display='block';tip.style.left=(e.offsetX+14)+'px';tip.style.top=(e.offsetY+12)+'px';tip.textContent=n.label;}else tip.style.display='none';if(!dragging)return;const dx=e.offsetX-last.x,dy=e.offsetY-last.y;last={x:e.offsetX,y:e.offsetY};if(dragNode){dragNode.x+=dx/scale;dragNode.y+=dy/scale;dragNode.vx=dragNode.vy=0;}else{ox+=dx;oy+=dy;}draw();});
+canvas.addEventListener('mouseup',e=>{if(dragNode&&Math.hypot(e.offsetX-last.x,e.offsetY-last.y)<6)selectNode(dragNode);dragging=false;dragNode=null;});
+canvas.addEventListener('mouseleave',()=>{dragging=false;dragNode=null;hover=null;document.getElementById('tip').style.display='none';});
+canvas.addEventListener('click',e=>{const n=hit(e.offsetX,e.offsetY);if(n)selectNode(n);});
+canvas.addEventListener('wheel',e=>{e.preventDefault();const before=scale;scale=Math.max(.18,Math.min(4,scale*Math.exp(-e.deltaY*.001)));const cx=e.offsetX-wrap.clientWidth/2-ox,cy=e.offsetY-wrap.clientHeight/2-oy;ox-=cx*(scale/before-1);oy-=cy*(scale/before-1);draw();},{passive:false});
+
+let detailNeighbors=[],detailPage=0,detailRelationTotal=0,detailRelationOffset=0,relationRequestToken=0;
+function activateEndpoints(endpointNodes){const knownNodes=new Set(graph.nodes.map(x=>x.id));graph.nodes.push(...endpointNodes.filter(x=>!knownNodes.has(x.id)));for(const x of endpointNodes){enabled.add(x.type);const domain=x.details?.academic_domain;if(domain)enabledDomains.add(domain);const category=x.details?.category_path;if(category)enabledCategories.add(category);const typeBox=document.querySelector(`#filters input[data-type="${CSS.escape(x.type)}"]`);if(typeBox)typeBox.checked=true;const domainBox=document.querySelector(`#domains input[data-domain="${CSS.escape(domain||'')}"]`);if(domainBox)domainBox.checked=true;const categoryBox=document.querySelector(`#categories input[data-category="${CSS.escape(category||'')}"]`);if(categoryBox)categoryBox.checked=true;}byId=new Map(graph.nodes.map(x=>[x.id,x]));}
+function selectNode(n){selected=n;const token=++relationRequestToken;draw();document.getElementById('right').classList.add('open');document.getElementById('detailTitle').textContent=n.label;document.getElementById('detailType').textContent=`${labels[n.type]||n.type} · ${n.details?.academic_domain_label||n.details?.academic_domain||''}`;detailNeighbors=[];detailPage=0;detailRelationOffset=0;detailRelationTotal=0;let html=`<div class="kv"><b>ID</b>${esc(n.raw_id||n.id)}</div>`;for(const [k,v] of Object.entries(n.details||{})){if(v==null||v===''||['quote','member_record_ids','member_claim_ids','evidence_record_ids'].includes(k))continue;html+=`<div class="kv"><b>${esc(k)}</b>${esc(typeof v==='object'?JSON.stringify(v,null,2):v)}</div>`;}if(n.details?.evidence_ref_count){html+=`<div class="kv"><b>RAG 证据引用</b><button id="loadEvidence">按需读取 ${n.details.evidence_ref_count} 条</button><div id="evidenceBox" class="small"></div></div>`;}html+='<div id="neighborBox">正在读取逐事件关系…</div>';document.getElementById('detailBody').innerHTML=html;if(document.getElementById('embeddedGraph')){detailNeighbors=graph.edges.filter(e=>e.source===n.id||e.target===n.id);const ids=new Set([n.id]);for(const e of detailNeighbors){ids.add(e.source);ids.add(e.target);}activateEndpoints(graph.nodes.filter(x=>ids.has(x.id)));detailRelationTotal=detailNeighbors.length;detailRelationOffset=detailRelationTotal;rebuild();renderNeighborPage();}else loadRelationPage(n,0,token);const btn=document.getElementById('loadEvidence');if(btn)btn.onclick=()=>loadEvidence(n,0);}
+function loadRelationPage(n,offset,token=relationRequestToken){fetch(`/api/relations?node_id=${encodeURIComponent(n.id)}&limit=200&offset=${offset}`).then(r=>r.json()).then(d=>{if(token!==relationRequestToken||selected?.id!==n.id)return;activateEndpoints(d.endpoint_nodes);const additions=d.items.map(x=>({id:x.event_id,source:x.source_id,target:x.mapping_status==='mapped'?x.target_ids[0]:null,relation:x.relation,details:x}));const drawable=additions.filter(x=>x.target);const knownEdges=new Set(graph.edges.map(x=>x.id));graph.edges.push(...drawable.filter(x=>!knownEdges.has(x.id)));detailNeighbors.push(...additions.filter(x=>!detailNeighbors.some(y=>y.id===x.id)));detailRelationTotal=d.total;detailRelationOffset=offset+d.items.length;rebuild();renderNeighborPage();}).catch(err=>{if(token===relationRequestToken)document.getElementById('neighborBox').textContent='关系读取失败：'+err.message;});}
+function renderNeighborPage(){const box=document.getElementById('neighborBox');if(!box)return;const size=50,total=detailNeighbors.length,pages=Math.max(1,Math.ceil(total/size)),start=detailPage*size,items=detailNeighbors.slice(start,start+size);let html=`<div class="kv"><b>相邻关系事件（已载入 ${total} / 全部 ${detailRelationTotal}）</b>`+items.map(e=>{const state=e.details?.mapping_status||'mapped';if(!e.target)return `<div>待决 · ${esc(byId.get(e.source)?.label||e.source)} —${esc(e.relation)}→ 目标待决（不绘线）<br><span class="small">${esc(state)} · ${esc(e.details?.field_path||'')} · ${esc(e.id)}</span></div>`;const source=byId.get(e.source),target=byId.get(e.target),direction=e.source===e.target?'自环':e.source===selected.id?'出边':'入边';return `<div>${direction} · ${esc(source?.label||e.source)} —${esc(e.relation)}→ ${esc(target?.label||e.target)}<br><span class="small">${esc(state)} · ${esc(e.details?.field_path||'')} · ${esc(e.id)}</span></div>`;}).join('');html+=`<div style="display:flex;gap:6px;margin-top:8px"><button id="prevNeighbors" ${detailPage===0?'disabled':''}>上一页</button><span class="small">${detailPage+1}/${pages}</span><button id="nextNeighbors" ${detailPage+1>=pages?'disabled':''}>下一页</button>${detailRelationOffset<detailRelationTotal?'<button id="moreNeighbors">加载后续事件</button>':''}</div>`;box.innerHTML=html+'</div>';const prev=document.getElementById('prevNeighbors'),next=document.getElementById('nextNeighbors'),more=document.getElementById('moreNeighbors');if(prev)prev.onclick=()=>{detailPage--;renderNeighborPage();};if(next)next.onclick=()=>{detailPage++;renderNeighborPage();};if(more)more.onclick=()=>loadRelationPage(selected,detailRelationOffset,relationRequestToken);}
+function loadEvidence(n,offset){const box=document.getElementById('evidenceBox');if(!box)return;if(document.getElementById('embeddedGraph')){box.textContent='离线版仅保存历史证据引用；实时 RAG 片段与科学判断不可用。';return;}box.textContent='正在读取…';fetch(`/api/evidence?owner_id=${encodeURIComponent(n.id)}&limit=50&offset=${offset}`).then(r=>r.json()).then(data=>{if(data.error)throw Error(data.error);box.innerHTML=`<div>总数 ${data.total} · 当前 ${offset+1}–${Math.min(data.total,offset+data.items.length)}</div>`+data.items.map(x=>`<div class="quote" style="margin:8px 0">${esc(x.quote||'（无内嵌原文）')}<br><span class="small">角色 ${esc(x.role)} · ${esc(x.rag_state)} · 科学判断 ${esc(x.scientific_judgment_state)}<br>${esc(x.doi)} · ${esc(x.chunk_id)} · 页 ${esc(x.page_start??'?')}–${esc(x.page_end??'?')}</span></div>`).join('')+(data.total>offset+data.limit?`<button id="moreEvidence">下一页</button>`:'');const more=document.getElementById('moreEvidence');if(more)more.onclick=()=>loadEvidence(n,offset+data.limit);}).catch(err=>{box.textContent='读取失败：'+err.message;});}
+function esc(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+const search=document.getElementById('search');search.addEventListener('input',()=>runSearch(0));
+function runSearch(offset){const q=search.value.trim(),box=document.getElementById('searchResults');box.innerHTML='';if(!q)return;const show=d=>{box.innerHTML=`<div class="small">共 ${d.total} 条 · ${d.offset+1}–${Math.min(d.total,d.offset+d.items.length)}</div>`;d.items.forEach(n=>{const el=document.createElement('div');el.className='result';el.textContent=`${labels[n.type]||n.type} · ${n.label}`;el.onclick=()=>selectNode(n);box.appendChild(el);});if(d.total>d.limit){const nav=document.createElement('div');nav.innerHTML=`<button id="searchPrev" ${d.offset===0?'disabled':''}>上一页</button><button id="searchNext" ${d.offset+d.limit>=d.total?'disabled':''}>下一页</button>`;box.appendChild(nav);nav.querySelector('#searchPrev').onclick=()=>runSearch(Math.max(0,d.offset-d.limit));nav.querySelector('#searchNext').onclick=()=>runSearch(d.offset+d.limit);}};if(document.getElementById('embeddedGraph')){const all=graph.nodes.filter(n=>(n.label+' '+n.raw_id).toLowerCase().includes(q.toLowerCase()));show({items:all.slice(offset,offset+20),total:all.length,offset,limit:20});}else fetch(`/api/search?q=${encodeURIComponent(q)}&limit=20&offset=${offset}`).then(r=>r.json()).then(show);}
+function fit(){if(!visibleNodes.length)return;const xs=visibleNodes.map(n=>n.x),ys=visibleNodes.map(n=>n.y),w=Math.max(...xs)-Math.min(...xs)+120,h=Math.max(...ys)-Math.min(...ys)+120;scale=Math.min(wrap.clientWidth/w,wrap.clientHeight/h,1.25);ox=oy=0;draw();}
+document.getElementById('fit').onclick=fit;document.getElementById('relax').onclick=()=>{for(const n of visibleNodes){n.x=n.cx+(Math.random()-.5)*150;n.y=n.cy+(Math.random()-.5)*150;n.vx=n.vy=0;}ticks=300;requestAnimationFrame(simulate);};
+document.getElementById('detailClose').onclick=()=>document.getElementById('right').classList.remove('open');
+</script>
+</body>
+</html>
+
+

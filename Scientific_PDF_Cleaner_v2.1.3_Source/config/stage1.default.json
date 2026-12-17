@@ -1,0 +1,15 @@
+{
+  "formula": "B_i = w1*(1-cos(s_i,s_i+1)) + w2*JS(v_i,v_i+1) + w3*I_paragraph + w4*I_heading + w5*I_object",
+  "weights": {
+    "semantic": 0.30,
+    "function": 0.25,
+    "paragraph": 0.15,
+    "heading": 0.20,
+    "object": 0.10
+  },
+  "threshold": 0.48,
+  "chunk_min_tokens": 160,
+  "chunk_max_tokens": 520,
+  "function_distance": "normalized Jensen-Shannon divergence",
+  "object_change": "category-wise Jaccard distance >= 0.60 when both adjacent sentences establish objects"
+}

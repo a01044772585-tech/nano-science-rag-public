@@ -1,0 +1,7 @@
+numpy>=1.24,<3
+sentence-transformers>=5.2,<6
+transformers>=4.51,<6
+# Windows CPU installation script pins torch 2.5.1+cpu before installing this file.
+torch>=2.5.1,<2.6
+
+scipy==1.16.3; python_version == "3.12" and sys_platform == "win32"

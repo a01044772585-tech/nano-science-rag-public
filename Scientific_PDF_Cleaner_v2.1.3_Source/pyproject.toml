@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chiral-rag"
+version = "0.1.0"
+description = "Auditable RAG prototype for structured scientific-paper chunking"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.24",
+  "pdfplumber>=0.10",
+  "pypdf>=4.0",
+  "fonttools>=4.0",
+]
+
+[project.optional-dependencies]
+full = [
+  "docling>=2.0",
+  "sentence-transformers>=3.0",
+  "qdrant-client>=1.10",
+  "streamlit>=1.36",
+]
+
+[project.scripts]
+chiral-rag = "chiral_rag.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

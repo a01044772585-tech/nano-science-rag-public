@@ -1,0 +1,18 @@
+{
+  "schema_version": "retrieval-v2-doi-context",
+  "database": "data/retrieval/scientific_rag.sqlite",
+  "stage1_root": "data/stage1",
+  "embedding_model": "BAAI/bge-base-en-v1.5",
+  "reranker_model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+  "device": "cpu",
+  "embedding_batch_size": 2,
+  "rerank_batch_size": 1,
+  "bm25_candidates": 100,
+  "dense_candidates": 100,
+  "rrf_k": 60,
+  "rrf_candidates": 50,
+  "top_k": 8,
+  "exact_dense_search": true,
+  "query_instruction": "Retrieve scientific passages containing direct evidence needed to answer the question.",
+  "rerank_instruction": "Judge whether the scientific passage contains direct evidence needed to answer the query."
+}

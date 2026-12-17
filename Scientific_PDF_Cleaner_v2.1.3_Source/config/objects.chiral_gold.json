@@ -1,0 +1,16 @@
+{
+  "material": [
+    "gold nanostar", "gold nanohelix", "gold nanooctahedron", "gold nanoprism",
+    "chiral plasmonic nanoparticle", "plasmonic helicoid"
+  ],
+  "ligand": [
+    "penicillamine", "homocysteine", "glutathione ethyl ester", "cysteine-based peptide"
+  ],
+  "method": [
+    "optical rotatory dispersion", "helium ion microscopy", "electrochemical desorption",
+    "temperature-programmed desorption"
+  ],
+  "experimental_object": [
+    "stellated octahedron", "cube-shaped seed", "octahedral seed", "helicoid nanoparticle"
+  ]
+}

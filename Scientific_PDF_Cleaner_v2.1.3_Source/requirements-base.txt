@@ -1,0 +1,4 @@
+numpy>=1.24
+pdfplumber>=0.10
+pypdf>=4.0
+
