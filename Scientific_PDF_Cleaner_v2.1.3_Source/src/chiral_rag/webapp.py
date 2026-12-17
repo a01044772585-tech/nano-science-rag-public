@@ -1945,6 +1945,7 @@ def serve(host: str = "127.0.0.1", port: int = 8765, open_browser: bool = False)
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     MODEL_CACHE.mkdir(parents=True, exist_ok=True)
     url = f"http://{host}:{port}"
+    connect_retrieval(DB_PATH).close()
     server = ThreadingHTTPServer((host, port), RAGRequestHandler)
     print(f"科研文献 RAG 工作台已启动：{url}")
     print("关闭时请在此窗口按 Ctrl+C。")

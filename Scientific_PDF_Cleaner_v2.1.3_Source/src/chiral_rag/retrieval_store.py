@@ -4,6 +4,7 @@ import hashlib
 import json
 import re
 import sqlite3
+import threading
 import unicodedata
 from dataclasses import dataclass
 from datetime import datetime, timezone
@@ -155,12 +156,37 @@ def sha256_text(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8", errors="ignore")).hexdigest()
 
 
+_SCHEMA_LOCK = threading.Lock()
+_SCHEMA_STAMP = hashlib.sha256((SCHEMA + RETRIEVAL_SCHEMA_VERSION + ":1").encode()).hexdigest()
+
+
 def connect_retrieval(path: str | Path) -> sqlite3.Connection:
     destination = Path(path).resolve()
     destination.parent.mkdir(parents=True, exist_ok=True)
-    connection = sqlite3.connect(destination)
+    connection = sqlite3.connect(destination, timeout=15)
     connection.row_factory = sqlite3.Row
-    connection.execute("PRAGMA foreign_keys = ON")
+    try:
+        connection.execute("PRAGMA foreign_keys = ON")
+        # A cold database must enter WAL mode before parallel page requests.
+        # Subsequent readers must not drop views or request a write lock.
+        with _SCHEMA_LOCK:
+            if connection.execute("PRAGMA journal_mode").fetchone()[0] == "wal":
+                exists = connection.execute(
+                    "SELECT 1 FROM sqlite_master WHERE type='table' AND name='retrieval_meta'"
+                ).fetchone()
+                if exists and connection.execute(
+                    "SELECT 1 FROM retrieval_meta WHERE key='schema_stamp' AND value=?",
+                    (_SCHEMA_STAMP,),
+                ).fetchone():
+                    return connection
+            _initialize_schema(connection)
+        return connection
+    except Exception:
+        connection.close()
+        raise
+
+
+def _initialize_schema(connection: sqlite3.Connection) -> None:
     connection.executescript(SCHEMA)
     columns = {row[1] for row in connection.execute("PRAGMA table_info(documents)")}
     migrations = {
@@ -194,8 +220,11 @@ def connect_retrieval(path: str | Path) -> sqlite3.Connection:
         "INSERT OR REPLACE INTO retrieval_meta(key, value) VALUES ('schema_version', ?)",
         (RETRIEVAL_SCHEMA_VERSION,),
     )
+    connection.execute(
+        "INSERT OR REPLACE INTO retrieval_meta(key, value) VALUES ('schema_stamp', ?)",
+        (_SCHEMA_STAMP,),
+    )
     connection.commit()
-    return connection
 
 
 def _json(value) -> str:
