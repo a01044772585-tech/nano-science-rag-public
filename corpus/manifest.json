@@ -1,0 +1,54 @@
+{
+  "scientific_rag": {
+    "size": 181899264,
+    "sha256": "636058a755264e49683f1026a838803875792bfdcda16c88106515b8ffa4fa8f",
+    "parts": [
+      {
+        "name": "scientific_rag.00.gz",
+        "sha256": "523547ce7ad34fb7d0962bbd1c973c4521d1ad900572f9c638a2aa7cfafbf466"
+      },
+      {
+        "name": "scientific_rag.01.gz",
+        "sha256": "994a5cf6aa4d42be5fd38a3960a8f528255a1bc9c722e6cda4f5baa2f70bbfe9"
+      },
+      {
+        "name": "scientific_rag.02.gz",
+        "sha256": "d2ae4f8f98c7e01132ccef62a8343fa4f914ab28f43b5d9f0a86b4e02409359b"
+      },
+      {
+        "name": "scientific_rag.03.gz",
+        "sha256": "717d62db3141bfd283b7b4325db677b74d9bebda703b544105a2215f5ef95de7"
+      },
+      {
+        "name": "scientific_rag.04.gz",
+        "sha256": "3bdcb6857bbf38875da44802df366eca4bb4f942b4f496ae3b85a53fbb75227d"
+      },
+      {
+        "name": "scientific_rag.05.gz",
+        "sha256": "3e2cd55fd025911e1904ca0897783b3974b88a850ab3756985ddc45717151ffb"
+      }
+    ]
+  },
+  "current_candidate": {
+    "size": 114442240,
+    "sha256": "c0e53917cc6b602b877beab87471464ba6ed3f864a36f82b76547d542f430a10",
+    "parts": [
+      {
+        "name": "current_candidate.00.gz",
+        "sha256": "dc8c8d71e073861a0e7fb046af16757a4ceba32777c700c12a9dcf576c6156ae"
+      },
+      {
+        "name": "current_candidate.01.gz",
+        "sha256": "88b871be4324cdbc060001b77610228d07651101cc05a0fc3389f0f02828efae"
+      },
+      {
+        "name": "current_candidate.02.gz",
+        "sha256": "5e6a049d042f9a761c5d963d0cd333c6b74b538623e0802f2324b597791077c0"
+      },
+      {
+        "name": "current_candidate.03.gz",
+        "sha256": "f8f4727327b341ab6c390c646d85da97289eb7b69d7c963c2e6861cb9c511986"
+      }
+    ]
+  }
+}

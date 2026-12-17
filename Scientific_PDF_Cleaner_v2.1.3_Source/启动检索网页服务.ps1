@@ -19,6 +19,10 @@ if (-not (Test-Path -LiteralPath $taskPython)) {
     throw "尚未安装检索环境。请先双击 7_安装检索环境.cmd"
 }
 New-Item -ItemType Directory -Force -Path $modelCache | Out-Null
+$env:PYTHONPATH = Join-Path $projectRoot "src"
+$env:PYTHONUTF8 = "1"
+& $taskPython (Join-Path (Split-Path -Parent $projectRoot) "restore_corpus.py")
+if ($LASTEXITCODE -ne 0) { throw "论文数据库恢复失败，请检查 corpus 文件及磁盘空间。" }
 $env:HF_HOME = $modelCache
 $env:HF_HUB_DISABLE_SYMLINKS_WARNING = "1"
 
@@ -153,7 +157,7 @@ if ((Test-Path -LiteralPath $graphServer) -and (Test-Path -LiteralPath $graphDat
             $graphOutLog = Join-Path $graphRoot "viewer_from_rag.out.log"
             $graphErrLog = Join-Path $graphRoot "viewer_from_rag.err.log"
             Start-Process -FilePath $taskPython -ArgumentList @(
-                $graphServer, "--db", $graphDatabase, "--port", "8880", "--no-browser"
+                ('"' + $graphServer + '"'), "--db", ('"' + $graphDatabase + '"'), "--port", "8880", "--no-browser"
             ) -WorkingDirectory $graphRoot -WindowStyle Hidden `
               -RedirectStandardOutput $graphOutLog -RedirectStandardError $graphErrLog | Out-Null
             for ($attempt = 0; $attempt -lt 80; $attempt++) {

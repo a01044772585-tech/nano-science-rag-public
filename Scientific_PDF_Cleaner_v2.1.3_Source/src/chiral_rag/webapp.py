@@ -1938,6 +1938,10 @@ class RAGRequestHandler(BaseHTTPRequestHandler):
 
 
 def serve(host: str = "127.0.0.1", port: int = 8765, open_browser: bool = False) -> None:
+    restore = PROJECT_ROOT.parent / "restore_corpus.py"
+    if restore.is_file() and not DB_PATH.exists():
+        import subprocess, sys
+        subprocess.run([sys.executable, str(restore)], check=True)
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     MODEL_CACHE.mkdir(parents=True, exist_ok=True)
     url = f"http://{host}:{port}"

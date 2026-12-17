@@ -22,7 +22,7 @@ from urllib.error import HTTPError, URLError
 
 APP_DIR = Path(__file__).resolve().parent
 STATIC_DIR = APP_DIR / "static"
-DEFAULT_DB = APP_DIR / "data" / "current_graph.sqlite"
+DEFAULT_DB = APP_DIR / "data" / "current_candidate.sqlite"
 DEFAULT_RAG_DB = APP_DIR.parent / "Scientific_PDF_Cleaner_v2.1.3_Source" / "data" / "retrieval" / "scientific_rag.sqlite"
 RAG_API_ROOT = "http://127.0.0.1:8765"
 
