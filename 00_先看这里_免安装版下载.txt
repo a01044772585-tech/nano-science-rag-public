@@ -1,0 +1,10 @@
+﻿这是源码包。只想使用纳米科学 RAG，建议下载 Windows 免安装版。
+
+完整版（论文库、图谱、向量检索与重排）
+https://github.com/a01044772585-tech/nano-science-rag-public/releases/download/portable-v1/NanoRAG-Full-Win64.zip
+
+轻量版（论文库、图谱与关键词检索）
+https://github.com/a01044772585-tech/nano-science-rag-public/releases/download/portable-v1/NanoRAG-Lite-Win64.zip
+
+下载后右键选择“全部解压”，打开解压后的文件夹，双击 START.cmd，等待浏览器自动打开。无需安装 Python。请保留运行窗口。
+从源码配置环境请阅读 README.md。
