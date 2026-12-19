@@ -1,0 +1,6 @@
+test,traces,extracted,within_5nm,mean_hit_percent
+Single,1,1,1,99.0
+Three,3,2,1,33.0
+Six,6,4,3,31.8
+Low resolution,6,8,3,31.1
+Same colour,2,1,1,49.4

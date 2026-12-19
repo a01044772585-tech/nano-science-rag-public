@@ -1,0 +1,136 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>光谱工作台 · 纳米科学 RAG</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf3f4;color:#163744;font:14px/1.55 "Microsoft YaHei",sans-serif}header{background:#123b47;color:white;padding:15px 3%;display:flex;align-items:center;gap:24px}a{color:#acf0de}strong{font-size:21px}main{display:grid;grid-template-columns:330px 1fr;gap:15px;padding:16px;max-width:1600px;margin:auto}aside,article{background:white;border:1px solid #d6e2e3;border-radius:13px;padding:16px;min-width:0}input,button,select{font:inherit;padding:7px;border-radius:6px;border:1px solid #b8cdd1;margin:3px 0;color:inherit;max-width:100%}input,select{width:100%}button{cursor:pointer;background:#e8f2f2}button:hover{border-color:#008275}.primary{background:#08766f;color:white}h3{margin:4px 0 7px}hr{border:0;border-top:1px solid #dce5e5;margin:14px 0}.row{display:flex;align-items:center;gap:5px}.row input{min-width:0}small,#msg{display:block;color:#80501b;margin:6px 0}#view{overflow:auto;max-height:75vh;background:#e8eded}canvas{display:block;width:100%;touch-action:none;cursor:crosshair}#records{max-height:155px;overflow:auto}#records button{text-align:left;width:100%}#traces button{margin-right:6px}#msg{overflow-wrap:anywhere} @media(max-width:800px){main{grid-template-columns:1fr}}
+</style>
+<header><a href="/">← 纳米科学 RAG</a><strong>光谱工作台</strong>本地 · 待复核</header>
+<main><aside><h3>全自动提取</h3>
+<div id="selector"></div>
+<button class="primary" id="scan">扫描整篇</button> <button id="all">全库增量扫描</button> <button id="stop">停止</button>
+<small>新 PDF 导入后自动排队。自动定位、标定、提取和保存，未识别的图跳过。无需手动操作。</small>
+<div id="progress"></div><details><summary>跳过原因</summary><div id="errors"></div></details><hr><h3>谱图检索</h3><input id="filter" placeholder="搜图号、谱种、论文名或 DOI"><div id="records"></div><hr>
+<details id="manual"><summary>可选 · 手动检查与修正</summary><div class="row">页<input type="number" id="page" min="1" value="1" style="width:75px"><button class="primary" id="load">打开原页</button></div>
+<hr><h3>02　框选和标定</h3>
+<select id="tool"><option value="box">拖动框选坐标轴内区</option><option value="color">点击取色（可选多色）</option><option value="mask">拖动遮挡图例（位图）</option></select>
+<div id="colors"></div><button id="clear">清除取色和遮挡</button>
+<input id="name" placeholder="图号与谱种，如 Fig 2a CD">
+<input id="units" placeholder="横轴 / 纵轴单位，如 nm / mdeg">
+线性坐标 · 左、右、下、上
+<div class="row"><input id="x0" placeholder="左"><input id="x1" placeholder="右"><input id="y0" placeholder="下"><input id="y1" placeholder="上"></div>
+<hr><h3>03　提取与复核</h3>
+<select id="mode"><option value="auto">优先矢量，缺失时按选色提取</option><option value="vector">仅矢量折线</option><option value="pixel">仅位图取色</option></select>
+<div class="row">颜色容差<input id="tol" type="number" value="12" style="width:74px"></div>
+<button class="primary" id="preview">预览</button> <button id="save">保存待复核</button> <button id="csv">导出 CSV</button>
+<small>仅支持线性轴。同色多线、重叠及偏移可能导致误读。缺失留空。独立保存，不用于自动回答。</small></details></aside>
+<article><button id="export">导出当前谱图 CSV</button><div id="source"></div><div id="msg">加载中…</div><div class="row"><button id="zoom">放大 / 适宽</button><button id="toggle">切换原图 / 叠图</button></div><div id="traces"></div><div id="view"><canvas id="plot"></canvas></div></article></main>
+<script>
+const $=id=>document.getElementById(id),c=$('plot'),ctx=c.getContext('2d'),axes=['x0','x1','y0','y1']
+let docs,records,img,box,colors=[],masks=[],res,start,loaded,shown=true,busy=false,hidden=new Set()
+function msg(t){$('msg').textContent=t}
+async function api(action,data={}){
+ const r=await fetch('/api/spectra',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...data,action})})
+ const a=await r.json();if(!r.ok||a.error)throw Error(a.error||r.status);return a
+}
+async function task(fn){if(busy)return;busy=true;document.querySelector('main').inert=true;msg('正在处理…');try{await fn()}catch(e){msg(e.message)}finally{busy=false;document.querySelector('main').inert=false}}
+function label(d){return d?[d.doi,d.role,d.title].join(' · '):'文档已移除'}
+function list(){
+ let q=$('filter').value.toLowerCase(),old=$('doc').value
+ $('doc').replaceChildren();$('records').replaceChildren()
+ for(let [id,d] of Object.entries(docs))if(d.available)if(label(d).toLowerCase().includes(q)||records.some(r=>r.config.doc==id&&r.config.name.toLowerCase().includes(q)))$('doc').add(new Option(label(d),id))
+ if([...$('doc').options].some(o=>o.value==old))$('doc').value=old
+ for(let r of records){
+  let f=r.config;if(!(f.name+' '+label(docs[f.doc])).toLowerCase().includes(q))continue
+  let b=document.createElement('button');b.textContent=f.name+(f.name.startsWith('自动')?'':' · P'+f.page)+' · '+r.count+' 条 '+(r.engine=='pixel'?'取色':'矢量')
+  b.onclick=()=>task(async()=>{let a=await api('read',{id:r.id});$('doc').value=f.doc;$('page').value=f.page;await openPage();box=f.box;colors=f.colors;masks=f.masks;axes.forEach((k,i)=>$(k).value=f.axes[i]);for(let k of ['name','units','tol','mode'])$(k).value=f[k];display(a)})
+  $('records').append(b)
+ }
+}
+async function index(){({docs,records}=await api('index'));list()}
+$('filter').oninput=list
+async function openPage(){
+ let doc=$('doc').value,page=+$('page').value
+ if(!doc||!Number.isInteger(page))throw Error('请选择文档和整数页码')
+ let a=await api('page',{doc,page}),pic=new Image();pic.src='data:image/png;base64,'+a.image;await pic.decode()
+ img=pic;loaded={doc,page};c.width=pic.width;c.height=pic.height;box=null;colors=[];masks=[];reset()
+ for(let k of [...axes,'name','units'])$(k).value=''
+ $('source').textContent=label(docs[doc])+'　P'+page+' / '+a.pages
+ $('tool').value='box';msg('拖框选取谱图，填写四边对应的轴值。位图请再点选曲线颜色。');draw()
+}
+function reset(){res=null;$('traces').replaceChildren()}
+function draw(){
+ if(!img)return
+ ctx.drawImage(img,0,0);$('colors').textContent=colors.join(' ')
+ if(!shown)return
+ function rect(a,color){let [l,t,r,b]=a;ctx.strokeStyle=color;ctx.lineWidth=2;ctx.strokeRect(2*l,2*t,2*(r-l),2*(b-t))}
+ if(box)rect(box,'#129b92');masks.forEach(m=>rect(m,'#de832e'))
+ if(!res)return
+ let [l,t,r,b]=box,[x0,x1,y0,y1]=res.config.axes
+ res.series.forEach((s,i)=>{if(hidden.has(i))return
+ ctx.beginPath();let move=true
+ for(let [x,y] of s.points){if(y===null){move=true;continue}
+ let X=2*(l+(x-x0)*(r-l)/(x1-x0)),Y=2*(b-(y-y0)*(b-t)/(y1-y0))
+ if(move)ctx.moveTo(X,Y);else ctx.lineTo(X,Y);move=false}
+ ctx.strokeStyle='#f81c87';ctx.lineWidth=1.6;ctx.stroke()})
+}
+function pos(e){let r=c.getBoundingClientRect();return [(e.clientX-r.left)*c.width/r.width/2,(e.clientY-r.top)*c.height/r.height/2]}
+c.onpointerdown=e=>{if(img){start=pos(e);c.setPointerCapture(e.pointerId)}}
+c.onpointerup=e=>{
+ if(!start)return
+ let [x,y]=pos(e),[a,b]=start;start=null;shown=true
+ if($('tool').value=='color'){
+ ctx.drawImage(img,0,0);let col='#'+Array.from(ctx.getImageData(x*2,y*2,1,1).data.slice(0,3)).map(v=>v.toString(16).padStart(2,'0')).join('')
+ if(!colors.includes(col))colors.push(col)
+ }else{
+ let m=[Math.min(a,x),Math.min(b,y),Math.max(a,x),Math.max(b,y)]
+ if($('tool').value=='mask')masks.push(m);else{box=m;masks=[]}
+ }
+ reset();draw();msg('选色 '+colors.length+' 种 · 遮挡 '+masks.length+' 处')
+}
+function focusPlot(){
+ if(!box)return
+ const view=$('view'),scale=c.getBoundingClientRect().width*2/c.width
+ view.scrollTop=(box[1]+box[3])*scale/2-view.clientHeight/2
+ view.scrollLeft=(box[0]+box[2])*scale/2-view.clientWidth/2
+}
+function display(a){
+ res=a;shown=true;hidden.clear();$('traces').replaceChildren()
+ a.series.forEach((s,i)=>{let b=document.createElement('button');b.style.borderLeft='6px solid '+s.color;b.textContent=(i+1)+' · '+s.count+' 点'+(s.coverage==null?'':' · '+Math.round(100*s.coverage)+'%覆盖')
+ b.onclick=()=>{if(hidden.has(i))hidden.delete(i);else hidden.add(i);b.style.opacity=hidden.has(i)?.45:1;draw()};$('traces').append(b)})
+ draw();focusPlot();msg(a.note+(a.engine=='pixel'?'位图取色':'PDF 折线')+' · 粉线为提取结果，点选各条可隐藏。覆盖率不代表准确率。')
+}
+function config(){
+ if(!loaded||!box)throw Error('请先打开原页并框选')
+ if(loaded.doc!=$('doc').value||loaded.page!=+$('page').value)throw Error('文档或页码已变，请重新打开')
+ if(axes.some(k=>!$(k).value.trim()||!Number.isFinite(+$(k).value)))throw Error('请填写四个有效轴值')
+ return {...loaded,box,colors,masks,axes:axes.map(k=>+$(k).value),name:$('name').value,units:$('units').value,mode:$('mode').value,tol:+$('tol').value}
+}
+$('load').onclick=()=>task(openPage)
+$('preview').onclick=()=>task(async()=>display(await api('preview',config())))
+$('save').onclick=()=>task(async()=>{let q=config();if(!res||Object.keys(q).some(k=>JSON.stringify(q[k])!=JSON.stringify(res.config[k])))throw Error('请先按当前参数预览')
+ display(await api('save',q));await index();msg('已保存至待复核谱图库')})
+$('clear').onclick=()=>{colors=[];masks=[];reset();draw()}
+$('zoom').onclick=()=>{c.style.width=c.style.width=='200%'?'100%':'200%';focusPlot()}
+$('toggle').onclick=()=>{shown=!shown;draw()}
+$('csv').onclick=()=>{if(!res)return msg('请先预览');let rows=['series,color,x,y,page,engine,axes'];let units=res.config.units.replace(/[^a-zA-Z0-9一-鿿⁻¹θμ() ._\/-]/g,' ')
+ res.series.forEach((s,i)=>s.points.forEach(([x,y])=>rows.push([i+1,s.color,x,y,res.config.page,res.engine,'units '+units].join(','))))
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.join('\r\n')],{type:'text/csv'}));a.download=res.config.name.replace(/[\/:*?"<>|]/g,'_')+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+$('selector').append(Object.assign(document.createElement('select'),{id:'doc'}))
+$('export').onclick=()=>$('csv').click()
+let previous=-1,lastBusy=false
+async function poll(){
+ try{
+ const s=await api('status')
+ $('progress').textContent=s.message+' · 完成 '+s.done+' 篇 · 排队 '+s.queued+' · 失败 '+s.failed+' · '+s.found+' 组'+(s.running?' · '+s.page+'/'+s.total+' 页':'')
+ $('errors').textContent=Object.entries(s.errors).map(([k,v])=>k+' × '+v).join('，')+(s.lastError||'')
+ $('stop').disabled=!s.running
+ $('all').disabled=s.running
+ if(!busy&&(previous!==s.found||lastBusy!==s.running)){await index();previous=s.found;lastBusy=s.running}
+ }catch(e){$('progress').textContent='连接失败，正在重试'}
+}
+for(const k of ['scan','all','stop'])$(k).onclick=async()=>{
+ try{await api(k=='stop'?'stop':'scan',{doc:$('doc').value,all:k=='all'});await poll()}catch(e){msg(e.message)}
+}
+async function watch(){await poll();setTimeout(watch,lastBusy?3500:10000)}
+watch()
+task(async()=>{await index();msg(Object.values(docs).filter(d=>d.available).length+' 份本机 PDF（公开语料不含原件，请先导入 PDF） · '+records.length+' 组记录。选择论文扫描整篇，或点击已有记录查看叠图。')})
+</script></html>

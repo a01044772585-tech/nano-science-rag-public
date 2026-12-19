@@ -1,5 +1,13 @@
 # 纳米科学 RAG · Nano Science RAG
 
+## 源码版新增全自动光谱提取
+
+[查看测试报告、逐线数据和安装步骤](docs/spectra/README.md) · [矢量图](docs/spectra/validation.svg)
+
+自动定位论文谱图、读取刻度、提取 PDF 折线或按颜色取点。支持整篇扫描、全库增量扫描、叠图检查及 CSV 导出。公开语料不含原 PDF。下方 portable-v1 免安装包早于本次更新，要使用光谱功能请按报告安装源码版。
+
+![论文光谱峰位及模拟多线测试](docs/spectra/validation.png)
+
 ## Windows 10 / 11 x64 免安装下载
 
 **[下载完整版 · 625 MB](https://github.com/a01044772585-tech/nano-science-rag-public/releases/download/portable-v1/NanoRAG-Full-Win64.zip)** · **[下载轻量版 · 89 MB](https://github.com/a01044772585-tech/nano-science-rag-public/releases/download/portable-v1/NanoRAG-Lite-Win64.zip)**

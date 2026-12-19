@@ -133,7 +133,7 @@ button,.button{display:inline-block;border:0;border-radius:9px;background:var(--
 @media(max-width:780px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.controls{grid-template-columns:1fr}}
 @media(max-width:780px){.doc-row{grid-template-columns:1fr}.doc-pair{align-items:stretch;flex-direction:column}.four-grid,.metric-grid{grid-template-columns:1fr 1fr}}
 </style></head><body><main>
-<section class="hero"><h1>纳米科学RAG</h1></section>
+<section class="hero"><h1>纳米科学RAG</h1><a href="/spectra" style="position:relative;z-index:3;margin-left:24px;color:white">光谱提取与检索 ↗</a></section>
 <section class="grid">
 <div class="card wide"><h2>终审金标准评测看板</h2><div id="goldMetrics"><div class="status">正在读取100题终审金标准…</div></div><button class="secondary" onclick="loadGoldMetrics()">刷新评测</button></div>
 <div class="card wide"><h2>历史放行门评测（不控制当前答案输出）</h2><div id="finalMetrics"><div class="status">正在读取历史测试…</div></div><button class="secondary" onclick="loadFinalMetrics()">刷新历史测试</button></div>
@@ -305,6 +305,11 @@ def _run_import_task(task_id: str, pdf_path: Path) -> None:
             completed_at=_utc_now(), database=database, process_id=None,
             log_file=str(log_path), summary_detected=("成功 1 篇" in final_log),
         )
+        try:
+            from .spectra import imported
+            imported(pdf_path)  # Queue OCR independently of text retrieval.
+        except Exception as exc:
+            _append_import_log(f"光谱扫描排队失败：{exc}")
     except Exception as error:
         _append_import_log(f"失败：{type(error).__name__}: {error}")
         _update_import_task(
@@ -1222,6 +1227,14 @@ class RAGRequestHandler(BaseHTTPRequestHandler):
 
     def do_GET(self) -> None:  # noqa: N802
         parsed = urllib.parse.urlparse(self.path)
+        if parsed.path == "/spectra":
+            data = (PROJECT_ROOT / "src/chiral_rag/spectra/index.html").read_bytes()
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            self.wfile.write(data)
+            return
         from .readable_science import readable_html
         if parsed.path == '/reports/completeness':
             report_path = PROJECT_ROOT / 'data/reports/database_completeness_remaining_20260910.html'
@@ -1405,6 +1418,15 @@ class RAGRequestHandler(BaseHTTPRequestHandler):
                 self._json(_start_import(filename, content), HTTPStatus.ACCEPTED)
                 return
             payload = self._body_json()
+            if parsed.path == "/api/spectra":
+                from .spectra import api
+                try:
+                    if self.headers.get_content_type() != "application/json":
+                        raise ValueError("请使用 JSON")
+                    self._json(api(payload))
+                except Exception as exc:
+                    self._json({"error": str(exc)}, 400)
+                return
             if self.path == '/api/graph-preview':
                 question = str(payload.get('question') or payload.get('query') or '').strip()
                 if not question:
