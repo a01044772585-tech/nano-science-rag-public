@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+# Inspect the staged versions only. Never print matched contents.
+files=$(git -c core.quotepath=false diff --cached --name-only --diff-filter=ACMRT)
+if printf '%s\n' "$files" | grep -Ei '(^|/)(data|work|[.]env([.][^/]*)?|[.]venv|runtime|[.]retrieval-models|[.]retrieval-env)(/|$)|[.](db(-.*)?|sqlite[^/]*|jsonl|log|pdf|pem|key|pfx|safetensors|zip|bundle|exe|lnk)$'; then
+    echo 'Blocked local data or credentials. Unstage the paths above.' >&2
+    exit 1
+fi
+if git grep --cached -IlE '(sk-[a-zA-Z0-9_-]{20,}|gh[pousr]_[a-zA-Z0-9]{24,}|github_pat_[a-zA-Z0-9_]{20,}|-----BEGIN ([A-Z]+ )?PRIVATE KEY-----|[A-Za-z]:[\\/]+Users[\\/])' -- .; then
+    echo 'Review possible credentials or local paths in the listed files.' >&2
+    exit 1
+else
+    rc=$?
+    [ "$rc" -eq 1 ] || exit "$rc"
+fi

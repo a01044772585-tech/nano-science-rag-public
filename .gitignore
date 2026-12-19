@@ -21,3 +21,17 @@ verified_identities.json
 entity_explorer.html
 entity_tsne.html
 entity_reasoning_pilot.html
+
+# Local builds and credentials
+.pytest_cache/
+*.key
+*.pem
+*.pfx
+*.db-*
+*.safetensors
+*.bundle
+*.exe
+*.lnk
+model_config/input/
+dist/
+build/

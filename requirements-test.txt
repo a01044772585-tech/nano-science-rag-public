@@ -1,0 +1,4 @@
+# Test dependencies for the source checkout
+numpy>=1.26,<3
+pytest>=8,<10
+reportlab>=4,<5
