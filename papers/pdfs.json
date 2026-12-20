@@ -1,0 +1,2222 @@
+[
+  {
+    "id": "cb599f8f08600627",
+    "doi": "10.1002/adfm.202106725",
+    "title": "Self-Driving Platform for Metal Nanoparticle Synthesis: Combining Microfluidics and Machine Learning",
+    "role": "main",
+    "pages": 10,
+    "size": 1951916,
+    "sha256": "c81408a0d91851acbc691e20128c494e3851b9fe1ae176c168ee7a502ea5d8c2",
+    "name": "Tao 等 - 2021 - Self_Driving Platform for Metal Nanoparticle Synth-c81408a0d9.pdf"
+  },
+  {
+    "id": "69ddf6f578394367",
+    "doi": "10.1002/adfm.202106725",
+    "title": "Self-Driving Platform for Metal Nanoparticle Synthesis: Combining Microfluidics and Machine Learning",
+    "role": "supplementary",
+    "pages": 6,
+    "size": 571723,
+    "sha256": "932299918d7a35dae57a051526c777e4566f095441391f048f8c3163127f001f",
+    "name": "adfm202106725-sup-0001-suppmat-932299918d.pdf"
+  },
+  {
+    "id": "7c771ed7ee14f229",
+    "doi": "10.1002/adhm.71233",
+    "title": "Ion-Mediated Regulation of Helical Gold Nanorods With Chirality-Photothermal Properties for Targeted Cancer Therapy",
+    "role": "main",
+    "pages": 19,
+    "size": 10133645,
+    "sha256": "09fc33d2277ea38ef21adb3db0d84b0ea5b9e14a843f9a4cddf993d7e2b07a6a",
+    "name": "Li 等 - 2026 - Ion_Mediated Regulation of Helical Gold Nanorods With Chirality_Photothermal-09fc33d227.pdf"
+  },
+  {
+    "id": "0a1d7c2fe77e957d",
+    "doi": "10.1002/adhm.71233",
+    "title": "Ion-Mediated Regulation of Helical Gold Nanorods With Chirality-Photothermal Properties for Targeted Cancer Therapy",
+    "role": "supplementary",
+    "pages": 45,
+    "size": 5419049,
+    "sha256": "921bb0e150001c37f4c8fdeb52e6ceea5095b1309bfcaf3b77eea3cfb3c9c404",
+    "name": "adhm71233-sup-0001-suppmat-921bb0e150.pdf"
+  },
+  {
+    "id": "ca8644dd867c1dc0",
+    "doi": "10.1002/adma.201905758",
+    "title": "Chiral Surface and Geometry of Metal Nanocrystals",
+    "role": "main",
+    "pages": 20,
+    "size": 3090629,
+    "sha256": "fca9345f111d901ce2e311714b4a0097ce966a0e4ea5c0bc93360a82d276af6b",
+    "name": "Im et al_2020_Chiral Surface and Geometry of Metal Nanocrystals-fca9345f11.pdf"
+  },
+  {
+    "id": "4bc037ecb2e4a01f",
+    "doi": "10.1002/adma.202102337",
+    "title": "Chiral Plasmonic Triangular Nanorings with SERS Activity for Ultrasensitive Detection of Amyloid Proteins in Alzheimer’s Disease",
+    "role": "main",
+    "pages": 7,
+    "size": 2730112,
+    "sha256": "14c0e44f5d4c30d9cce333641d8a6399f3e6b75e6c930e75d4ac5ea83107e8b4",
+    "name": "Advanced Materials - 2021 - Wang - Chiral Plasmonic Triangular Nanorings with SERS Activit-14c0e44f5d.pdf"
+  },
+  {
+    "id": "d1eed246033501bb",
+    "doi": "10.1002/adma.202102337",
+    "title": "Chiral Plasmonic Triangular Nanorings with SERS Activity for Ultrasensitive Detection of Amyloid Proteins in Alzheimer’s Disease",
+    "role": "supplementary",
+    "pages": 21,
+    "size": 2396487,
+    "sha256": "0068ec0f9a5a16bc2381b5dbf6aee95d073bd7b83a4868299112ec512b11651e",
+    "name": "adma202102337-sup-0001-suppmat-0068ec0f9a.pdf"
+  },
+  {
+    "id": "fcc7b96617fa1a32",
+    "doi": "10.1002/adma.202109354",
+    "title": "The Development of Chiral Nanoparticles to Target NK Cells and CD8<sup>+</sup> T Cells for Cancer Immunotherapy",
+    "role": "main",
+    "pages": 8,
+    "size": 1960748,
+    "sha256": "c50523b2ef7452e116331c8d4ead701f4bfc06b56e9e383c89308c9df61c88d4",
+    "name": "input.pdf"
+  },
+  {
+    "id": "7ba200c171fce8f7",
+    "doi": "10.1002/adma.202208299",
+    "title": "Chiral Seeded Growth of Gold Nanorods Into Fourfold Twisted Nanoparticles with Plasmonic Optical Activity",
+    "role": "main",
+    "pages": 9,
+    "size": 1981951,
+    "sha256": "ce6f46a2da978f6f187d3f277e544f83c45a539c792a9e9631c82185e2ff58b4",
+    "name": "Advanced Materials - 2022 - Ni - Chiral Seeded Growth of Gold Nanorods Into Fourfold Twist-ce6f46a2da.pdf"
+  },
+  {
+    "id": "43f34c87821a4425",
+    "doi": "10.1002/adma.202208299",
+    "title": "Chiral Seeded Growth of Gold Nanorods Into Fourfold Twisted Nanoparticles with Plasmonic Optical Activity",
+    "role": "supplementary",
+    "pages": 41,
+    "size": 4430905,
+    "sha256": "3d4f14d67ce5c6127b00e52ee598a9d7a35e827ac45d90cacb2b9fe4f979728a",
+    "name": "adma202208299-sup-0001-suppmat-3d4f14d67c.pdf"
+  },
+  {
+    "id": "3dfb25bf623ea12e",
+    "doi": "10.1002/adom.202203119",
+    "title": "Synthesis and Plasmonic Chiroptical Properties of Double-Helical Gold Nanorod Enantiomers",
+    "role": "main",
+    "pages": 7,
+    "size": 2377941,
+    "sha256": "cbe073ffecfe29557cbc783d34bc95225da9638b8cd73e8b9d008f74f70c7fb6",
+    "name": "Advanced Optical Materials - 2023 - Zhang - Synthesis and Plasmonic Chiroptical Properties-cbe073ffec.pdf"
+  },
+  {
+    "id": "a8f3a4492ea340a0",
+    "doi": "10.1002/adom.202203119",
+    "title": "Synthesis and Plasmonic Chiroptical Properties of Double-Helical Gold Nanorod Enantiomers",
+    "role": "supplementary",
+    "pages": 8,
+    "size": 933890,
+    "sha256": "ebc1dcfa6804df58275dc6801c5647e4ea7ff20c452ce1109e3474807130ed7a",
+    "name": "adom202203119-sup-0001-suppmat-ebc1dcfa68.pdf"
+  },
+  {
+    "id": "d71579409c8cc6b1",
+    "doi": "10.1002/adom.202402595",
+    "title": "Machine Learned Structure‐Property Correlation Between Nanohelices and Circular Dichroism",
+    "role": "main",
+    "pages": 9,
+    "size": 2528389,
+    "sha256": "51d2b906f3aa4d4d56bc9797cfb3fc64e8911e9a1697b6389a993e165d6f0591",
+    "name": "Wu 等 - 2025 - Machine Learned Structure_Property Correlation Between Nanohelices and Circu-51d2b906f3.pdf"
+  },
+  {
+    "id": "57cbc6234c76f615",
+    "doi": "10.1002/adom.202402595",
+    "title": "Machine Learned Structure‐Property Correlation Between Nanohelices and Circular Dichroism",
+    "role": "supplementary",
+    "pages": 40,
+    "size": 2504697,
+    "sha256": "8498279e6de95841bc4c2ae082ad57d374d1d615da33c848a4fc5cfcdb531246",
+    "name": "adom202402595-sup-0001-suppmat-8498279e6d.pdf"
+  },
+  {
+    "id": "6504711d0c88d583",
+    "doi": "10.1002/adom.202501377",
+    "title": "Unraveling the Role of Surfactants in Micelle‐Templated Growth of Chiral Plasmonic Nanoparticles",
+    "role": "main",
+    "pages": 7,
+    "size": 3595966,
+    "sha256": "fbd8ad905df62f7213d21aac0412f56aa696c4a0f1b3beb396f511b5c4aa62b6",
+    "name": "Advanced Optical Materials - 2025 - Paz_Insua - Unraveling the Role of Surfactants in Mice-fbd8ad905d.pdf"
+  },
+  {
+    "id": "1fca07fda2f76139",
+    "doi": "10.1002/adom.202501377",
+    "title": "Unraveling the Role of Surfactants in Micelle‐Templated Growth of Chiral Plasmonic Nanoparticles",
+    "role": "supplementary",
+    "pages": 7,
+    "size": 653211,
+    "sha256": "d99b50b493b79ec498f56cc8fc72d883c72b93432d18e652aa2d7d84d32919b4",
+    "name": "adom70176-sup-0001-suppmat-d99b50b493.pdf"
+  },
+  {
+    "id": "1e3b49dc12afeb28",
+    "doi": "10.1002/advs.202502848",
+    "title": "Super-Heterostructures of Twisted Pd Nanoarrays Epitaxially Grown on Chiral Au Nanorods Boost Circularly Polarized Photocatalysis",
+    "role": "main",
+    "pages": 9,
+    "size": 3224289,
+    "sha256": "687329a45358a6ccc3a4bb4c50de577f3a5d4e355f216d13c8e1f6722e769029",
+    "name": "Super_Heterostructures of Twisted Pd Nanoarrays Epitaxially Grown on Chiral Au Nanorods Bo-687329a453.pdf"
+  },
+  {
+    "id": "f237cd31a64fbc76",
+    "doi": "10.1002/advs.202502848",
+    "title": "Super-Heterostructures of Twisted Pd Nanoarrays Epitaxially Grown on Chiral Au Nanorods Boost Circularly Polarized Photocatalysis",
+    "role": "supplementary",
+    "pages": 15,
+    "size": 3192799,
+    "sha256": "4697d47baa7ba849c8088589556e5d196574b3ec7a6c7d443921d628c7629548",
+    "name": "SI_岛状结构__ADVS-12-2502848-s001-4697d47baa.pdf"
+  },
+  {
+    "id": "45e698af304d2028",
+    "doi": "10.1002/anie.202003760",
+    "title": "g-Glutamylcysteine- and Cysteinylglycine-Directed Growth of Chiral Gold Nanoparticles and their Crystallographic Analysis",
+    "role": "main",
+    "pages": 8,
+    "size": 4170945,
+    "sha256": "11b689ab842f60244805fa436dae7db1df8f80b5f2eed8c8f98c0c3c9882203d",
+    "name": "Angew Chem Int Ed - 2020 - Kim - _Glutamylcysteine_ and Cysteinylglycine_Directed Growth o-11b689ab84.pdf"
+  },
+  {
+    "id": "735a0dfcae533bc1",
+    "doi": "10.1002/anie.202003760",
+    "title": "g-Glutamylcysteine- and Cysteinylglycine-Directed Growth of Chiral Gold Nanoparticles and their Crystallographic Analysis",
+    "role": "supplementary",
+    "pages": 15,
+    "size": 1409937,
+    "sha256": "9a81631d2a9894fa2e86236d3c1ad68a238e295da3647a069b917798563a28ea",
+    "name": "anie202003760-sup-0001-misc_information-9a81631d2a.pdf"
+  },
+  {
+    "id": "67b63bcd8948016a",
+    "doi": "10.1002/anie.202312615",
+    "title": "Chiral Gold Nanorods with Five-Fold Rotational Symmetry and Orientation-Dependent Chiroptical Properties of Their Monomers and Dimers",
+    "role": "main",
+    "pages": 12,
+    "size": 7444220,
+    "sha256": "31d881a5aeaf33f765435d0cae570ad02d18a083a58b9479e3dc18bb65f989b7",
+    "name": "Angew Chem Int Ed - 2023 - Zhang - Chiral Gold Nanorods with Five_Fold Rotational Symmetry-31d881a5ae.pdf"
+  },
+  {
+    "id": "2156985fd0917698",
+    "doi": "10.1002/anie.202312615",
+    "title": "Chiral Gold Nanorods with Five-Fold Rotational Symmetry and Orientation-Dependent Chiroptical Properties of Their Monomers and Dimers",
+    "role": "supplementary",
+    "pages": 26,
+    "size": 6398748,
+    "sha256": "b6f539e445be8c78b031c5570d18d9eeadd98c0b9965c403493412952823a957",
+    "name": "anie202312615-sup-0001-misc_information-b6f539e445.pdf"
+  },
+  {
+    "id": "a36167d2b79fdd69",
+    "doi": "10.1002/anie.202319920",
+    "title": "Unraveling the Chirality Transfer from Circularly Polarized Light to Single Plasmonic Nanoparticles",
+    "role": "main",
+    "pages": 9,
+    "size": 2856006,
+    "sha256": "2615407db1ad2836edf5b751c52816ea0816038d8533d73f278b237c82d7d77c",
+    "name": "Angew Chem Int Ed - 2024 - Lee - Unraveling the Chirality Transfer from Circularly Polariz-2615407db1.pdf"
+  },
+  {
+    "id": "05931a6c56816a06",
+    "doi": "10.1002/anie.202319920",
+    "title": "Unraveling the Chirality Transfer from Circularly Polarized Light to Single Plasmonic Nanoparticles",
+    "role": "supplementary",
+    "pages": 16,
+    "size": 1969097,
+    "sha256": "a30547c126652daa365cf1f33de6bd752908e497f6651e994bdcf4a9d5a04903",
+    "name": "anie202319920-sup-0001-misc_information-a30547c126.pdf"
+  },
+  {
+    "id": "c4d3b70c1bfaf2c5",
+    "doi": "10.1002/anie.202403116",
+    "title": "Single Crystal and Pentatwinned Gold Nanorods Result in Chiral Nanocrystals with Reverse Handedness",
+    "role": "main",
+    "pages": 7,
+    "size": 903790,
+    "sha256": "48631faa323bfd3f62b72f408262339990c031799451a94142ae2d7a49797c9c",
+    "name": "手性翻转-48631faa32.pdf"
+  },
+  {
+    "id": "ddc025c876fd0dde",
+    "doi": "10.1002/anie.202403116",
+    "title": "Single Crystal and Pentatwinned Gold Nanorods Result in Chiral Nanocrystals with Reverse Handedness",
+    "role": "supplementary",
+    "pages": 18,
+    "size": 3137840,
+    "sha256": "aa0872a393e9c893d1900b86d2b18aa1df83cbb99253a97bc2934f1296f77c1a",
+    "name": "anie202403116-sup-0001-misc_information-aa0872a393.pdf"
+  },
+  {
+    "id": "0c4f2f73661eda15",
+    "doi": "10.1002/anie.202411871",
+    "title": "Exploring Geometric Chirality in Nanocrystals for Boosting Solar-to- Hydrogen Conversion",
+    "role": "main",
+    "pages": 10,
+    "size": 2079162,
+    "sha256": "6fdb313a37acdb6c0d966d484ac668c696f81b79962c5a0c6a1bb6d9a06dd635",
+    "name": "Fu 等 - 2024 - Exploring Geometric Chirality in Nanocrystals for Boosting Solar-to-Hydrogen-6fdb313a37.pdf"
+  },
+  {
+    "id": "8fee438c91c3e4d2",
+    "doi": "10.1002/anie.202411871",
+    "title": "Exploring Geometric Chirality in Nanocrystals for Boosting Solar-to- Hydrogen Conversion",
+    "role": "supplementary",
+    "pages": 47,
+    "size": 3429205,
+    "sha256": "b9c3a4c609566b6b7d3ee9096ebcc34e0cdca6dc70aafc2c3c63c22d9f7d1eef",
+    "name": "anie202411871-sup-0001-misc_information-b9c3a4c609.pdf"
+  },
+  {
+    "id": "a8adc321d9a2fcfb",
+    "doi": "10.1002/anie.202415031",
+    "title": "Chiral Au@Ce $\\mathbf { 0 } { 2 }$ Helical Nanorods with Spatially Separated Structures for Polarization-Dependent $\\mathbf { N } { 2 }$ Photofixation",
+    "role": "main",
+    "pages": 6,
+    "size": 3359178,
+    "sha256": "f88ba7cc6a25e4c4452dcb26afea723a19222292996409adab793c6ef946d8cc",
+    "name": "Angew Chem Int Ed - 2024 - Wang - Chiral Au CeO2 Helical Nanorods with Spatially Separated-f88ba7cc6a.pdf"
+  },
+  {
+    "id": "1ce182a5d0b9884f",
+    "doi": "10.1002/anie.202415031",
+    "title": "Chiral Au@CeO Helical Nanorods with Spatially Separated Structures for Polarization-Dependent N Photofixation",
+    "role": "supplementary",
+    "pages": 15,
+    "size": 1870589,
+    "sha256": "a6a4ce10ba07d18b33e5b142be4ce7978fdaba78dba74fa2211f888790cfc113",
+    "name": "anie202415031-sup-0001-misc_information-a6a4ce10ba.pdf"
+  },
+  {
+    "id": "20ac4fe2bea857b7",
+    "doi": "10.1002/anie.202501894",
+    "title": "Chiral Bimetallic Pt@Au Octapods with Spiral Four‐Petal Flower‐Like Symmetric Configuration as Sensitive SERS Probes",
+    "role": "main",
+    "pages": 10,
+    "size": 5748708,
+    "sha256": "86a372fc1d4104325cdd7863fc0d78281dc906ba8b32fd5dadebb2b2a4833a0d",
+    "name": "Angew Chem Int Ed - 2025 - Li - Chiral Bimetallic Pt Au Octapods with Spiral Four_Petal Fl-86a372fc1d.pdf"
+  },
+  {
+    "id": "c192b80cffeceadd",
+    "doi": "10.1002/anie.202501894",
+    "title": "Chiral Bimetallic Pt@Au Octapods with Spiral Four-petal flowerlike Symmetric Configuration as Sensitive SERS Probes",
+    "role": "supplementary",
+    "pages": 39,
+    "size": 3949944,
+    "sha256": "289ebac4d2028ecbbcfc08992f2220ea2202e4ca84e8daf63d3f7062fcec9bae",
+    "name": "anie202501894-sup-0001-suppmat-289ebac4d2.pdf"
+  },
+  {
+    "id": "a6691bc9f8457ba0",
+    "doi": "10.1002/anie.202502115",
+    "title": "Chiral Gold Nanostructure Monolayers as SERS Substrates for Ultrasensitive Detection of Enantiomer Biomarkers of Alzheimer's Disease",
+    "role": "main",
+    "pages": 10,
+    "size": 2830860,
+    "sha256": "af894d3e4f4402b157008e42772e7ed3144b13952eaf347494cf602ba86bc217",
+    "name": "Hao 等 - Chiral Gold Nanostructure Monolayers as SERS Substrates for Ultrasensitive Detecti-af894d3e4f.pdf"
+  },
+  {
+    "id": "a6cfb13a8bf772a2",
+    "doi": "10.1002/anie.202502115",
+    "title": "Chiral Gold Nanostructure Monolayers as SERS Substrates for Ultrasensitive Detection of Enantiomer Biomarkers of Alzheimer's Disease",
+    "role": "supplementary",
+    "pages": 38,
+    "size": 4352373,
+    "sha256": "558de7c14a67448777de2aec474577c0faaa1b74286a9084aed4cea3242398c2",
+    "name": "anie202502115-sup-0001-suppmat-558de7c14a.pdf"
+  },
+  {
+    "id": "1a2b10d4f5192e5a",
+    "doi": "10.1002/anie.202514816",
+    "title": "Chiral Plasmonic Sensors: Fundamentals and Emerging Applications",
+    "role": "main",
+    "pages": 25,
+    "size": 9345698,
+    "sha256": "00bc065e6ead1afac5e0752386fc330878d6eeb6250e65d36545102f30082693",
+    "name": "Wang 等 - 2025 - Chiral Plasmonic Sensors Fundamentals and Emerging Applications-00bc065e6e.pdf"
+  },
+  {
+    "id": "bff56802534892f9",
+    "doi": "10.1002/smll.202301218",
+    "title": "Site-Selective Chiral Growth of Anisotropic Au Triangular Nanoplates for Tuning the Optical Chirality",
+    "role": "main",
+    "pages": 9,
+    "size": 8180620,
+    "sha256": "cae4989aed8e06184c30be656948ee37042a0eb655105b7f567bc7b1f99c6c22",
+    "name": "Small - 2023 - Tao - Site_Selective Chiral Growth of Anisotropic Au Triangular Nanoplates -cae4989aed.pdf"
+  },
+  {
+    "id": "28b82ee36c732653",
+    "doi": "10.1002/smll.202301218",
+    "title": "Site-Selective Chiral Growth of Anisotropic Au Triangular Nanoplates for Tuning the Optical Chirality",
+    "role": "supplementary",
+    "pages": 31,
+    "size": 38814696,
+    "sha256": "f301b8d25fe344ee19600cfc6e8539e1e6b501b9cae368c64ca228895baf81f0",
+    "name": "smll202301218-sup-0001-supmat-f301b8d25f.pdf"
+  },
+  {
+    "id": "53d2f13b70d8fc72",
+    "doi": "10.1002/smll.202301476",
+    "title": "Synthesis of Bitten Gold Nanoparticles with Single-Particle Chiroptical Responses",
+    "role": "main",
+    "pages": 9,
+    "size": 10254622,
+    "sha256": "fc148fd1060def42b76d5b97d72ef9d283202bd5e490daab038feccc05289299",
+    "name": "Small - 2023 - Zhang - Synthesis of Bitten Gold Nanoparticles with Single_Particle Chiropt-fc148fd106.pdf"
+  },
+  {
+    "id": "672921e8ccccfaf2",
+    "doi": "10.1002/smll.202301476",
+    "title": "Synthesis of Bitten Gold Nanoparticles with Single-Particle Chiroptical Responses",
+    "role": "supplementary",
+    "pages": 20,
+    "size": 3057503,
+    "sha256": "838c6e7fd8031fd0b326db6fb970c2d20b325e99f22ad1b37df4a413151a12d7",
+    "name": "smll202301476-sup-0001-suppmat.pdf"
+  },
+  {
+    "id": "8ca6fff315e454f2",
+    "doi": "10.1002/smll.202310353",
+    "title": "Chiral Au–Pd Alloy Nanorods with Tunable Optical Chirality and Catalytically Active Surfaces",
+    "role": "main",
+    "pages": 11,
+    "size": 8058695,
+    "sha256": "0a59c5c7610a0869cb463dd8c79a2c1ee9e08fbf12bfe54b859fe572c66dbc08",
+    "name": "Small - 2023 - Liu - Chiral Au Pd Alloy Nanorods with Tunable Optical Chirality and Catalytically Active Surfaces.pdf"
+  },
+  {
+    "id": "cf642dcf75cb9835",
+    "doi": "10.1002/smll.202310353",
+    "title": "Chiral Au–Pd Alloy Nanorods with Tunable Optical Chirality and Catalytically Active Surfaces",
+    "role": "supplementary",
+    "pages": 26,
+    "size": 4739793,
+    "sha256": "42911446a4cd2751a40d2b694e94c1d0f8461829fa839b6b21a2ed511b9f69b4",
+    "name": "smll202310353-sup-0001-suppmat-42911446a4.pdf"
+  },
+  {
+    "id": "fbf29954e23e6754",
+    "doi": "10.1002/smll.202408004",
+    "title": "Multidentate Chirality Inducers in the Synthesis of Intrinsically Chiral Gold Nanoparticles: Efects of Multiplicity and Spatial Distribution ofCysteine",
+    "role": "main",
+    "pages": 11,
+    "size": 3798208,
+    "sha256": "cedd5fda3dcf7615b6e86aa7182539577a39d81b18142c99766057a2244bce73",
+    "name": "Small - 2025 - Kowalska - Multidentate Chirality Inducers in the Synthesis of Intrinsicall-cedd5fda3d.pdf"
+  },
+  {
+    "id": "39487ed06ade7dce",
+    "doi": "10.1002/smll.202408004",
+    "title": "Multidentate Chirality Inducers in the Synthesis of Intrinsically Chiral Gold Nanoparticles: Efects of Multiplicity and Spatial Distribution ofCysteine",
+    "role": "supplementary",
+    "pages": 62,
+    "size": 9872170,
+    "sha256": "5862b465ae070f1813a83cc21b4dbd47aca7888c66a00dc53a6562f327289146",
+    "name": "smll202408004-sup-0001-suppmat-5862b465ae.pdf"
+  },
+  {
+    "id": "1a685b829fa2c87f",
+    "doi": "10.1002/smll.202500888",
+    "title": "Etching-Based Chiroplasmonic Sensing with Helicoid Au Nanocrystals for Anti-Interference Biochemical Detection",
+    "role": "main",
+    "pages": 11,
+    "size": 2308633,
+    "sha256": "627e553b2e63511b2507a4d794746f9798efff9462cec4182b3c04bfdeb46d14",
+    "name": "Small - 2025 - Luan - Etching_Based Chiroplasmonic Sensing with Helicoid Au Nanocrystals f-627e553b2e.pdf"
+  },
+  {
+    "id": "f7d6afbf1e6d0dfd",
+    "doi": "10.1002/smll.202500888",
+    "title": "Etching-Based Chiroplasmonic Sensing with Helicoid Au Nanocrystals for Anti-Interference Biochemical Detection",
+    "role": "supplementary",
+    "pages": 12,
+    "size": 3840375,
+    "sha256": "8d11bf1080e037345eb428fa61b17f8ad3090e16d4dfd8dcd75c7455aa36b57f",
+    "name": "smll202500888-sup-0001-suppmat.pdf"
+  },
+  {
+    "id": "95c9827649d1b15c",
+    "doi": "10.1002/smll.202508801",
+    "title": "Seed-Engineered Growth of Sub-100 Nm Chiral Au Nanoparticles with Enhanced Optical Chirality and Catalytic Activities",
+    "role": "main",
+    "pages": 9,
+    "size": 6026535,
+    "sha256": "df328e2f164e273288583cf5d27c2b49f7838f033a7a29e2d1bc65f6be42757f",
+    "name": "Small - 2025 - Wan - Seed_Engineered Growth of Sub_100 Nm Chiral Au Nanoparticles with Enh-df328e2f16.pdf"
+  },
+  {
+    "id": "f180385f187d89af",
+    "doi": "10.1002/smll.202508801",
+    "title": "Seed-Engineered Growth of Sub-100 Nm Chiral Au Nanoparticles with Enhanced Optical Chirality and Catalytic Activities",
+    "role": "supplementary",
+    "pages": 27,
+    "size": 10257578,
+    "sha256": "1cc00f9f8253a8be0b89220912a9689d68d49f678c805776476a189ecf3a0f9a",
+    "name": "smll70900-sup-0001-suppmat-1cc00f9f82.pdf"
+  },
+  {
+    "id": "9c9b425e749ce759",
+    "doi": "10.1007/s11426-023-1685-3",
+    "title": "Geometric Control and Optical Properties ofIntrinsically Chiral Plasmonic Nanomaterials",
+    "role": "main",
+    "pages": 24,
+    "size": 8299619,
+    "sha256": "2dd9d633aba85771d68c22e415585da33f6c578a35754bb64f9088c207bdc43a",
+    "name": "Sun 等 - 2025 - Geometric Control and Optical Properties of Intrinsically Chiral Plasmonic -2dd9d633ab.pdf"
+  },
+  {
+    "id": "1656b8b5d76cf2fa",
+    "doi": "10.1007/s11426-023-1685-3",
+    "title": "Geometric Control and Optical Properties ofIntrinsically Chiral Plasmonic Nanomaterials",
+    "role": "supplementary",
+    "pages": 18,
+    "size": 7881891,
+    "sha256": "dbe2f61be3969cb6cb03826340a38cbc133d335e42d49efc0c9a00d08ad16021",
+    "name": "SI_s11426-023-1685-3-dbe2f61be3.pdf"
+  },
+  {
+    "id": "91a91403601c5f3b",
+    "doi": "10.1007/s12274-024-6781-4",
+    "title": "Chirality transfer induced circularly polarized luminescence of achiral dye molecules by plasmonic nanohelicoid",
+    "role": "main",
+    "pages": 7,
+    "size": 4294482,
+    "sha256": "34bde92c17f23a0e8ecd19332532a5c6056019163adacf678381e85e376a694c",
+    "name": "Gao 等 - 2024 - Chirality transfer induced circularly polarized lu.pdf"
+  },
+  {
+    "id": "100d161b720f1a07",
+    "doi": "10.1007/s12274-024-6781-4",
+    "title": "Chirality transfer induced circularly polarized luminescence of achiral dye molecules by plasmonic nanohelicoid",
+    "role": "supplementary",
+    "pages": 3,
+    "size": 739125,
+    "sha256": "27f48e7253e9d473b7f4aee65944c4560f78ded32d08c20519a056622f6ee987",
+    "name": "SI_Gao 等 - 2024 - Chirality transfer induced circularly polarized lu-27f48e7253.pdf"
+  },
+  {
+    "id": "1570453f265fdec3",
+    "doi": "10.1016/b978-0-12-814182-3.00002-x",
+    "title": "robot for exploration and optimization of nanomaterials American Association",
+    "role": "main",
+    "pages": 11,
+    "size": 3953560,
+    "sha256": "4ac5752468f517072787ca8b4c27d9d38ff1c808efaa42fb855fbcabfd63b00e",
+    "name": "Jiang et al_2022_An artificial intelligence enabled chemical synthesis robot for explorati-4ac5752468.pdf"
+  },
+  {
+    "id": "872541dbc33de4c5",
+    "doi": "10.1016/b978-0-12-814182-3.00002-x",
+    "title": "robot for exploration and optimization of nanomaterials American Association",
+    "role": "supplementary",
+    "pages": 162,
+    "size": 185413548,
+    "sha256": "b73f10a3b92e8e409d987c65240255862fb1d7f1819cd6d1e47fd9047a092e8d",
+    "name": "sciadv.abo2626_sm-b73f10a3b9.pdf"
+  },
+  {
+    "id": "dd9a6deb4516a951",
+    "doi": "10.1016/j.carbon.2020.06.086",
+    "title": "A deep learning approach for determining the chiral indices of carbon nanotubes from high-resolution transmission electron microscopy images",
+    "role": "main",
+    "pages": 10,
+    "size": 4464913,
+    "sha256": "ddc270e5e2cac459fc58414673567719544e89a31fddb0d9cf114195c7101e4f",
+    "name": "Fo_rster 等 - 2020 - A deep learning approach for determining the chiral indices of carbon -ddc270e5e2.pdf"
+  },
+  {
+    "id": "7e7055705c29d971",
+    "doi": "10.1016/j.carbon.2020.06.086",
+    "title": "A deep learning approach for determining the chiral indices of carbon nanotubes from high-resolution transmission electron microscopy images",
+    "role": "supplementary",
+    "pages": 13,
+    "size": 32620791,
+    "sha256": "8ee15eb6c446b8db2686e4931a246e402eda6ff9dc00c5e1db3ac62f64aeacb0",
+    "name": "SI_Fo_rster 等 - 2020 - A deep learning approach for determining the chiral indices of carb-8ee15eb6c4.pdf"
+  },
+  {
+    "id": "192ed0a83f49749f",
+    "doi": "10.1016/j.matt.2025.102577",
+    "title": "Knowledge-driven autonomous materials research via collaborative multi-agent and robotic system",
+    "role": "main",
+    "pages": 15,
+    "size": 7782947,
+    "sha256": "97683251903082317ba59d2625b7424a41a88912fa1790b5a2da4c4b347a5e2d",
+    "name": "Shi 等 - 2026 - Knowledge-driven autonomous materials research via collaborative multi-agen-9768325190.pdf"
+  },
+  {
+    "id": "b57ad47b8bc2ad6d",
+    "doi": "10.1016/j.matt.2025.102577",
+    "title": "Knowledge-driven autonomous materials research via collaborative multi-agent and robotic system",
+    "role": "supplementary",
+    "pages": 82,
+    "size": 2275987,
+    "sha256": "9391330cf17c9c27f1e90ea01998cbec4b8376e70fe65ccf04e90a5dff3e8d2b",
+    "name": "SI_Shi 等 - 2026 - Knowledge-driven autonomous materials research via collaborative multi-a-9391330cf1.pdf"
+  },
+  {
+    "id": "51edc84eb071f701",
+    "doi": "10.1016/s1470-2045(09)70025-7",
+    "title": "Chiroplasmonic Nanohelices for Glioblastoma Suppression",
+    "role": "main",
+    "pages": 14,
+    "size": 3263914,
+    "sha256": "a53023351c46e1b91c87dfff371b60789e03d4b3ee8d571deab009f5a92f7932",
+    "name": "Tong 等 - 2026 - Chiroplasmonic Nanohelices for Glioblastoma Suppression - 副本-a53023351c.pdf"
+  },
+  {
+    "id": "e1b642d608840298",
+    "doi": "10.1016/s1470-2045(09)70025-7",
+    "title": "Chiroplasmonic Nanohelices for Glioblastoma Suppression",
+    "role": "supplementary",
+    "pages": 40,
+    "size": 5135108,
+    "sha256": "06b22f4e65bf0a4003209daa50e240216136dca5ae8b9e70bc14cb25fa045266",
+    "name": "adfm74200-sup-0001-suppmat-06b22f4e65.pdf"
+  },
+  {
+    "id": "b5d392ff64eae5fb",
+    "doi": "10.1021/acs.accounts.5c00364",
+    "title": "Chiral Inorganic Nanomaterials for Biological Features",
+    "role": "main",
+    "pages": 14,
+    "size": 4004069,
+    "sha256": "5a501b8976ab1bfe43c015cc1658f130dc1ef8dd8d9a166f9c52740d5a0ed5bb",
+    "name": "Lu 等 - 2025 - Chiral Inorganic Nanomaterials for Biological Features(1)-5a501b8976.pdf"
+  },
+  {
+    "id": "5a28c11acbd9d587",
+    "doi": "10.1021/acs.accounts.6c00187",
+    "title": "Leveling Up Upconverting Nanoparticles with Machine Learning",
+    "role": "main",
+    "pages": 13,
+    "size": 19467855,
+    "sha256": "4fd263478b2e900b7f879d2c318c10c00b5189c39ed239edbbfb5f6277e8a979",
+    "name": "leveling-up-upconverting-nanoparticles-with-machine-learning-4fd263478b.pdf"
+  },
+  {
+    "id": "9efa2934d49ac0fc",
+    "doi": "10.1021/acs.analchem.4c04208",
+    "title": "Intrinsic Chirality Modulation and Biosensing Application of Helical Gold Nanorods by Anisotropic Etching",
+    "role": "main",
+    "pages": 9,
+    "size": 11639742,
+    "sha256": "83544fceafb00b53ee734af98206c8d0867945d6be84b3bb6c004a791a3d2881",
+    "name": "intrinsic-chirality-modulation-and-biosensing-application-of-helical-gold-nanorods-by-anis-83544fceaf.pdf"
+  },
+  {
+    "id": "0c3edad9e9755034",
+    "doi": "10.1021/acs.analchem.4c04208",
+    "title": "Intrinsic Chirality Modulation and Biosensing Application of Helical Gold Nanorods by Anisotropic Etching",
+    "role": "supplementary",
+    "pages": 30,
+    "size": 2891785,
+    "sha256": "a0d6bc2e84473c5526131ea10a55be52bb0c89acdda341c767c19c142f6b64b5",
+    "name": "SI_ac4c04208_si_001-a0d6bc2e84.pdf"
+  },
+  {
+    "id": "00ff08e97d07cb10",
+    "doi": "10.1021/acs.analchem.4c06639",
+    "title": "Molecular Coverage Modulates Chiral Surface-Enhanced Raman Scattering on Chiral Plasmonic Nanoparticles",
+    "role": "main",
+    "pages": 10,
+    "size": 6491615,
+    "sha256": "e6c806525dbb2d6e351fc954c7be081909987581bb3608dcaf1367b4b8c6bcbe",
+    "name": "Lu 等 - 2025 - Molecular Coverage Modulates Chiral Surface-Enhanced Raman Scattering on Chi-e6c806525d.pdf"
+  },
+  {
+    "id": "63494b48b5019a13",
+    "doi": "10.1021/acs.analchem.4c06639",
+    "title": "Molecular Coverage Modulates Chiral Surface-Enhanced Raman Scattering on Chiral Plasmonic Nanoparticles",
+    "role": "supplementary",
+    "pages": 46,
+    "size": 8575667,
+    "sha256": "705a3eef0ee4d6b82be206415f8439f562545fea272ed492f9f61f19e8fa33f4",
+    "name": "SI_ac4c06639_si_001-705a3eef0e.pdf"
+  },
+  {
+    "id": "9c5afd3e7ec740f7",
+    "doi": "10.1021/acs.chemmater.3c01044",
+    "title": "Spontaneous Chirality Evolved at the Au−Ag Interface in Plasmonic Nanorods",
+    "role": "main",
+    "pages": 8,
+    "size": 5084339,
+    "sha256": "41eb4c006ad1f38fbc27cb59aa70b856feb97b51945cf818ebedf8c62d49f5fe",
+    "name": "spontaneous-chirality-evolved-at-the-au-ag-interface-in-plasmonic-nanorods-41eb4c006a.pdf"
+  },
+  {
+    "id": "ad99f217d3d54831",
+    "doi": "10.1021/acs.chemmater.3c01044",
+    "title": "Spontaneous Chirality Evolved at the Au−Ag Interface in Plasmonic Nanorods",
+    "role": "supplementary",
+    "pages": 11,
+    "size": 1049091,
+    "sha256": "2239a91685f0ae516a8ffa15b315285fbea283be48f1e39984e70d25811879d9",
+    "name": "SI_cm3c01044_si_001.pdf"
+  },
+  {
+    "id": "97b399d3797e5b3f",
+    "doi": "10.1021/acs.chemrev.4c00897",
+    "title": "Colloidal Synthesis of Plasmonic Complex Metal Nanoparticles: Sequential Execution of Multiple Chemical Toolkits Increases Morphological Complexity",
+    "role": "main",
+    "pages": 68,
+    "size": 89936660,
+    "sha256": "1a1b31a907210541b20dd41a3e19f3a198c9c7fa57430db345facd7b68b9900e",
+    "name": "Jung 等 - 2025 - Colloidal Synthesis of Plasmonic Complex Metal Nanoparticles Sequential Ex-1a1b31a907.pdf"
+  },
+  {
+    "id": "0966620a89ed3dea",
+    "doi": "10.1021/acs.jpcc.1c01641",
+    "title": "Tuning the Chiral Morphology of Gold Nanoparticles with Oligomeric Gold−Glutathione Complexes",
+    "role": "main",
+    "pages": 8,
+    "size": 5187625,
+    "sha256": "f9232cb02c742eab828f31093e002d6f0c2308ba1c59da01a1cce2ad77a45d89",
+    "name": "tuning-the-chiral-morphology-of-gold-nanoparticles-with-oligomeric-gold-glutathione-comple-f9232cb02c.pdf"
+  },
+  {
+    "id": "b8c93a47d25bad72",
+    "doi": "10.1021/acs.jpcc.1c01641",
+    "title": "Tuning the Chiral Morphology of Gold Nanoparticles with Oligomeric Gold−Glutathione Complexes",
+    "role": "supplementary",
+    "pages": 8,
+    "size": 841345,
+    "sha256": "d660badc05c3c3a413822f9d234b42735516998add4dffc12d54ab6b9ac6b37f",
+    "name": "jp1c01641_si_001-d660badc05.pdf"
+  },
+  {
+    "id": "e082d4cf4e357cdc",
+    "doi": "10.1021/acs.jpcc.1c01641",
+    "title": "Tuning the Chiral Morphology of Gold Nanoparticles with Oligomeric Gold−Glutathione Complexes",
+    "role": "supplementary",
+    "pages": 8,
+    "size": 811589,
+    "sha256": "b4c4fd28ede1c13bb8f3d0b093d474b85ea1990ebbe0bbe0cc904407a6594f99",
+    "name": "SI_jp1c01641_si_001-b4c4fd28ed.pdf"
+  },
+  {
+    "id": "fbd71744c1941e6f",
+    "doi": "10.1021/acs.jpcc.4c00365",
+    "title": "Cysteine-Mediated Etching of Gold Nanorods by Ferric Ions: Probing Cys Spatial Distribution Features on a Rod Surface",
+    "role": "main",
+    "pages": 10,
+    "size": 12164546,
+    "sha256": "020f903f4a4a95ba87e158074290b85041c270a4801aa1ab8e27842617b37117",
+    "name": "cysteine-mediated-etching-of-gold-nanorods-by-ferric-ions-probing-cys-spatial-distribution-020f903f4a.pdf"
+  },
+  {
+    "id": "2d454ae7e1715a96",
+    "doi": "10.1021/acs.jpcc.4c00365",
+    "title": "Cysteine-Mediated Etching of Gold Nanorods by Ferric Ions: Probing Cys Spatial Distribution Features on a Rod Surface",
+    "role": "supplementary",
+    "pages": 14,
+    "size": 2704961,
+    "sha256": "9e66e64667207ebaf8f37594dc5049bc5a99d56bbc41d1aec0c20fabea32d757",
+    "name": "SI_jp4c00365_si_001.pdf"
+  },
+  {
+    "id": "a790d25566999bfe",
+    "doi": "10.1021/acs.jpcc.4c08606",
+    "title": "Isotropic Size Control of Chiral Gold Helicoids",
+    "role": "main",
+    "pages": 11,
+    "size": 10258732,
+    "sha256": "126fbe449308469476f47604e5e550f794ae54564997e92d70cdc2b96fcd58b9",
+    "name": "isotropic-size-control-of-chiral-gold-helicoids-126fbe4493.pdf"
+  },
+  {
+    "id": "aafd81bdf9947871",
+    "doi": "10.1021/acs.jpcc.4c08606",
+    "title": "Isotropic Size Control of Chiral Gold Helicoids",
+    "role": "supplementary",
+    "pages": 13,
+    "size": 1520450,
+    "sha256": "70d9244f8c59b7cc29015b5195dad77a4ed8e50e387ed97ad9a67a1f40695b9c",
+    "name": "SI_jp4c08606_si_001-70d9244f8c.pdf"
+  },
+  {
+    "id": "4ed0caa44c482fed",
+    "doi": "10.1021/acs.jpcc.5c00324",
+    "title": "Segmentation and Morphological Handedness Classification of Chiral Materials by Deep Learning",
+    "role": "main",
+    "pages": 8,
+    "size": 6159758,
+    "sha256": "91121344cc3d257df6b7fccd76aca6ad388216f56e98947b07281bc7a7f5e5ab",
+    "name": "Huang 等 - 2025 - Segmentation and Morphological Handedness Classification of Chiral Materi-91121344cc.pdf"
+  },
+  {
+    "id": "cce4bfc1709d39f9",
+    "doi": "10.1021/acs.jpcc.5c00324",
+    "title": "Segmentation and Morphological Handedness Classification of Chiral Materials by Deep Learning",
+    "role": "supplementary",
+    "pages": 14,
+    "size": 673945,
+    "sha256": "03e2ebf7e11f1619ff56a3da74904f10fa41e2cdea0b50cf2566b8c50d0e0412",
+    "name": "SI_jp5c00324_si_001.pdf"
+  },
+  {
+    "id": "817abc45865f5a26",
+    "doi": "10.1021/acs.jpclett.5c02652",
+    "title": "The Carrier Dynamics of Chiral Gold Nanoparticles",
+    "role": "main",
+    "pages": 6,
+    "size": 3383306,
+    "sha256": "5abb88d5c5fa14a5758bbac80b06e45109d59ff1701d76dc07888883b965f74e",
+    "name": "Lv 等 - 2025 - The Carrier Dynamics of Chiral Gold Nanoparticles.pdf"
+  },
+  {
+    "id": "97b5a9d65559c82f",
+    "doi": "10.1021/acs.jpclett.5c02652",
+    "title": "The Carrier Dynamics of Chiral Gold Nanoparticles",
+    "role": "supplementary",
+    "pages": 7,
+    "size": 545815,
+    "sha256": "1f360318667eb2c9677c5e02cb93fc7a7a4c491b8f056127c029b8302275ad55",
+    "name": "SI_jz5c02652_si_001-1f36031866.pdf"
+  },
+  {
+    "id": "f184b0afa03f506a",
+    "doi": "10.1021/acs.langmuir.6b02367",
+    "title": "Generation of a Chiral Giant Micelle",
+    "role": "main",
+    "pages": 6,
+    "size": 3659727,
+    "sha256": "0103e623f39497d113b9cfb15ba270fad68fa9fb845dd09ef7c959bebb6bcc3c",
+    "name": "generation-of-a-chiral-giant-micelle-0103e623f3.pdf"
+  },
+  {
+    "id": "d0b0c666aa136b85",
+    "doi": "10.1021/acs.nanolett.2c00094",
+    "title": "Synthesis of Chiral Au Nanocrystals with Precise Homochiral Facets for Enantioselective Surface Chemistry",
+    "role": "main",
+    "pages": 8,
+    "size": 7922073,
+    "sha256": "02716b7d76aa74197651454084f77626a9025c4649d4e3daedcfd5532f72cae2",
+    "name": "Wu 等 - 2022 - Synthesis of Chiral Au Nanocrystals with Precise Homochiral Facets for Enant-02716b7d76.pdf"
+  },
+  {
+    "id": "37a200631a9c702f",
+    "doi": "10.1021/acs.nanolett.2c00094",
+    "title": "Synthesis of Chiral Au Nanocrystals with Precise Homochiral Facets for Enantioselective Surface Chemistry",
+    "role": "supplementary",
+    "pages": 31,
+    "size": 3058741,
+    "sha256": "ef1024c73a6842579ece7a1f9580a2b8d92b6a86eaac72f5fed3ca9e90dbfc34",
+    "name": "nl2c00094_si_001-ef1024c73a.pdf"
+  },
+  {
+    "id": "d5737cc83e45748c",
+    "doi": "10.1021/acs.nanolett.2c00094",
+    "title": "Synthesis of Chiral Au Nanocrystals with Precise Homochiral Facets for Enantioselective Surface Chemistry",
+    "role": "supplementary",
+    "pages": 31,
+    "size": 3015932,
+    "sha256": "d55f5f4134857569503ead18d733e2ea0586201f72bf292c62d5cab4fec7b4b9",
+    "name": "SI_nl2c00094_si_001-d55f5f4134.pdf"
+  },
+  {
+    "id": "fdf687a42e16344c",
+    "doi": "10.1021/acs.nanolett.3c02385",
+    "title": "Surface Topographical Engineering of Chiral Au Nanocrystals with Chiral Hot Spots for Plasmon-Enhanced Chiral Discrimination",
+    "role": "main",
+    "pages": 8,
+    "size": 6341171,
+    "sha256": "cf5843bf9ca78e69e85cdcc789ef8111c971e1625ed2ab37dbc276663c97b000",
+    "name": "surface-topographical-engineering-of-chiral-au-nanocrystals-with-chiral-hot-spots-for-plas-cf5843bf9c.pdf"
+  },
+  {
+    "id": "3541b4d3122b7d43",
+    "doi": "10.1021/acs.nanolett.3c02385",
+    "title": "Surface Topographical Engineering of Chiral Au Nanocrystals with Chiral Hot Spots for Plasmon-Enhanced Chiral Discrimination",
+    "role": "supplementary",
+    "pages": 30,
+    "size": 1832544,
+    "sha256": "53ce9873d1ed75fb48ee48d8e96863290d92033f795048d495c62e96b31dacaa",
+    "name": "SI_nl3c02385_si_001-53ce9873d1.pdf"
+  },
+  {
+    "id": "8bac21c4899de41f",
+    "doi": "10.1021/acs.nanolett.3c02800",
+    "title": "Tuning the Growth of Chiral Gold Nanoparticles Through Rational Design of a Chiral Molecular Inducer",
+    "role": "main",
+    "pages": 7,
+    "size": 4823125,
+    "sha256": "200e64bdbccf2280b676b0fe9753adeed1760cfe5824c4e77486ece79fc061a4",
+    "name": "tuning-the-growth-of-chiral-gold-nanoparticles-through-rational-design-of-a-chiral-molecul-200e64bdbc.pdf"
+  },
+  {
+    "id": "4b50b965d78bf918",
+    "doi": "10.1021/acs.nanolett.3c02800",
+    "title": "Tuning the Growth of Chiral Gold Nanoparticles Through Rational Design of a Chiral Molecular Inducer",
+    "role": "supplementary",
+    "pages": 26,
+    "size": 2228604,
+    "sha256": "a30bd5252b1990d1c5b308c840a7dbbf57e624397edd98143ead42d54c00117f",
+    "name": "SI_nl3c02800_si_002-a30bd5252b.pdf"
+  },
+  {
+    "id": "96bfd65ad931fc43",
+    "doi": "10.1021/acs.nanolett.4c00413",
+    "title": "Kink-Controlled Gold Nanoparticles for Electrochemical Glucose Oxidation",
+    "role": "main",
+    "pages": 9,
+    "size": 11869512,
+    "sha256": "a3ea64ec706f5e3f1e2f8a241a3a27bb3566789063539104f4dda8938eb9ac0e",
+    "name": "Choi et al_2024_Kink-Controlled Gold Nanoparticles for Electrochemical Glucose Oxidation-a3ea64ec70.pdf"
+  },
+  {
+    "id": "69ff8d435771d6cd",
+    "doi": "10.1021/acs.nanolett.4c00413",
+    "title": "Kink-Controlled Gold Nanoparticles for Electrochemical Glucose Oxidation",
+    "role": "supplementary",
+    "pages": 35,
+    "size": 4028568,
+    "sha256": "36da26a2034fa1196500c8497464d4f9ea6995c766e8d63c2af72b5d1cb4bb57",
+    "name": "SI_nl4c00413_si_001.pdf"
+  },
+  {
+    "id": "5eb267c5b6326744",
+    "doi": "10.1021/acs.nanolett.4c03782",
+    "title": "Self-Matching Assembly of Chiral Gold Nanoparticles Leads to High Optical Asymmetry and Sensitive Detection of Adenosine Triphosphate",
+    "role": "main",
+    "pages": 10,
+    "size": 10244162,
+    "sha256": "4da349cdaa0fd20cc3595936afe7e81a1e468af5bd3307908af781612d7745b7",
+    "name": "Zhang 等 - 2024 - Self-Matching Assembly of Chiral Gold Nanoparticles Leads to High Optical-4da349cdaa.pdf"
+  },
+  {
+    "id": "673a744d4ede0db7",
+    "doi": "10.1021/acs.nanolett.4c03782",
+    "title": "Self-Matching Assembly of Chiral Gold Nanoparticles Leads to High Optical Asymmetry and Sensitive Detection of Adenosine Triphosphate",
+    "role": "supplementary",
+    "pages": 27,
+    "size": 3634107,
+    "sha256": "498a77e62e333e439cb85999776cf1edaff9e26e7a140446d6d6072e570048e4",
+    "name": "SI_nl4c03782_si_001-498a77e62e.pdf"
+  },
+  {
+    "id": "6542da5b66ad46db",
+    "doi": "10.1021/acs.nanolett.5c01640",
+    "title": "Three-Dimensional Electron Microscopy of Chiral Nanoparticles: From Imaging to Measuring",
+    "role": "main",
+    "pages": 12,
+    "size": 7088729,
+    "sha256": "7bb9412effe5e0862b48fbd8f3acc5c02449654657482b6a13b43cf0494059db",
+    "name": "Girod 等 - 2025 - Three-Dimensional Electron Microscopy of Chiral Nanoparticles From Imagin-7bb9412eff.pdf"
+  },
+  {
+    "id": "586600431c68579b",
+    "doi": "10.1021/acs.nanolett.5c05362",
+    "title": "Stimuli-Responsive Tunable Circular Dichroism Using Intrinsically Chiral Plasmon-Polyaniline Hybrid Nanostructures",
+    "role": "main",
+    "pages": 10,
+    "size": 8040603,
+    "sha256": "b2f2edae207afd4fc15e514ae89490669e787c10b42d8f43a356cd01267f3009",
+    "name": "高分子聚合物2.pdf"
+  },
+  {
+    "id": "977132a0183529af",
+    "doi": "10.1021/acs.nanolett.5c05362",
+    "title": "Stimuli-Responsive Tunable Circular Dichroism Using Intrinsically Chiral Plasmon-Polyaniline Hybrid Nanostructures",
+    "role": "supplementary",
+    "pages": 46,
+    "size": 13729361,
+    "sha256": "d40a0da9e470f16fbf4c7b0146e427984fd09cdbb4a97378b8d55888b7429abf",
+    "name": "nl5c05362_si_001-d40a0da9e4.pdf"
+  },
+  {
+    "id": "b071451cfbaf04e3",
+    "doi": "10.1021/acs.nanolett.5c05530",
+    "title": "Intrinsic and Extrinsic Circular Dichroism in Linear Arrays of Anisotropic Chiral Nanoparticles",
+    "role": "main",
+    "pages": 9,
+    "size": 7756197,
+    "sha256": "3994d023e5e0274a8ad3c412fc2e6c77ce121fc8c09ed2a30fd53c48a3c6aa50",
+    "name": "Chow 等 - 2026 - Intrinsic and Extrinsic Circular Dichroism in Linear Arrays of Anisotropic Chiral Nanoparticles.pdf"
+  },
+  {
+    "id": "e178e64dc3dd5e73",
+    "doi": "10.1021/acs.nanolett.5c05530",
+    "title": "Intrinsic and Extrinsic Circular Dichroism in Linear Arrays of Anisotropic Chiral Nanoparticles",
+    "role": "supplementary",
+    "pages": 30,
+    "size": 7466115,
+    "sha256": "dcea519204383e72aac5cd34e00c90adb4ab533569400e4db78a13a63a135c5d",
+    "name": "SI_nl5c05530_si_001-dcea519204.pdf"
+  },
+  {
+    "id": "a06c174e8f06ed07",
+    "doi": "10.1021/acs.nanolett.5c06285",
+    "title": "Chiral Plasmonic Nanostructures: Advances in Synthesis and Bio-Detection Applications",
+    "role": "main",
+    "pages": 15,
+    "size": 12727159,
+    "sha256": "645d246669842e953c8346c50b9a457ad225c9dca3be2b9caed587471547f6ed",
+    "name": "Sun 等 - 2026 - Chiral Plasmonic Nanostructures Advances in Synthesis and Bio-Detection App-645d246669.pdf"
+  },
+  {
+    "id": "ec504481a6b8aa63",
+    "doi": "10.1021/acs.nanolett.8b00929",
+    "title": "Chiral Plasmonic Nanostructures Fabricated by Circularly Polarized",
+    "role": "main",
+    "pages": 4,
+    "size": 2288063,
+    "sha256": "e387e800e5dbfaa475fd7cdf6b5e0948c3bda1b9d566e355c1bc69e6c21df1f4",
+    "name": "chiral-plasmonic-nanostructures-fabricated-by-circularly-polarized-light-e387e800e5.pdf"
+  },
+  {
+    "id": "53b7514a3532814f",
+    "doi": "10.1021/acs.nanolett.8b00929",
+    "title": "Chiral Plasmonic Nanostructures Fabricated by Circularly Polarized",
+    "role": "supplementary",
+    "pages": 3,
+    "size": 1172995,
+    "sha256": "5bea36c3d34e3331ff778d28afe3cff1cf9d739b6786914de81b75602efd47ff",
+    "name": "SI_nl8b00929_si_001-5bea36c3d3.pdf"
+  },
+  {
+    "id": "9fdee76aeb55df6d",
+    "doi": "10.1021/acsami.1c22191",
+    "title": "Selectively Regulating the Chiral Morphology of Amino Acid- Assisted Chiral Gold Nanoparticles with Circularly Polarized Light",
+    "role": "main",
+    "pages": 9,
+    "size": 4344229,
+    "sha256": "1cd60802710c0359373d759ad65e1564caf697c6ba76b6ed314faa477090fd8e",
+    "name": "selectively-regulating-the-chiral-morphology-of-amino-acid-assisted-chiral-gold-nanopartic-1cd6080271.pdf"
+  },
+  {
+    "id": "c6ff401ffe53197a",
+    "doi": "10.1021/acsami.1c22191",
+    "title": "Selectively Regulating the Chiral Morphology of Amino Acid- Assisted Chiral Gold Nanoparticles with Circularly Polarized Light",
+    "role": "supplementary",
+    "pages": 8,
+    "size": 849801,
+    "sha256": "b823b503064220c5e2a1847b91eff85832c281115b13c51903a48aa380ee8a15",
+    "name": "SI_am1c22191_si_001-b823b50306.pdf"
+  },
+  {
+    "id": "b6cd99cb1c5e826a",
+    "doi": "10.1021/acsami.3c16829",
+    "title": "Selective Targeting of Nanobody-Modified Gold Nanoparticles to Distinct Cell Types",
+    "role": "main",
+    "pages": 11,
+    "size": 9949936,
+    "sha256": "59dbeb55f0561f2cb26541a49bb20ce5371ef8dc2e2f11978f86ab56d4c9a33e",
+    "name": "Lee 等 - 2023 - Selective Targeting of Nanobody-Modified Gold Nanoparticles to Distinct Cel-59dbeb55f0.pdf"
+  },
+  {
+    "id": "17e186ae08839dd1",
+    "doi": "10.1021/acsami.3c16829",
+    "title": "Selective Targeting of Nanobody-Modified Gold Nanoparticles to Distinct Cell Types",
+    "role": "supplementary",
+    "pages": 8,
+    "size": 826955,
+    "sha256": "d1bd0bcd9061f187839daee61a784f1a0da1127686225676fb3504105c861f4b",
+    "name": "SI_am3c16829_si_001-d1bd0bcd90.pdf"
+  },
+  {
+    "id": "f776a0d57521ef05",
+    "doi": "10.1021/acsami.5c21617",
+    "title": "Microfluidic Synthesis of Discrete Chiral Gold Nanorods with Tunable Morphologies and Enantioselective Recognition",
+    "role": "main",
+    "pages": 12,
+    "size": 3533739,
+    "sha256": "a5b9532c5b2b557c3030b4ee73f642c6490f02bc9d43f4f74830e06d560f8076",
+    "name": "microfluidic-synthesis-of-discrete-chiral-gold-nanorods-with-tunable-morphologies-and-enan-a5b9532c5b.pdf"
+  },
+  {
+    "id": "75a8c5b364e1a2eb",
+    "doi": "10.1021/acsami.5c21617",
+    "title": "Microfluidic Synthesis of Discrete Chiral Gold Nanorods with Tunable Morphologies and Enantioselective Recognition",
+    "role": "supplementary",
+    "pages": 5,
+    "size": 749086,
+    "sha256": "e14c6337d6fb626719e68e02fef107ce6e64004d9390635154c27c65f471660e",
+    "name": "SI_am5c21617_si_001-e14c6337d6.pdf"
+  },
+  {
+    "id": "f8f436044103702f",
+    "doi": "10.1021/acsmaterialslett.2c00055",
+    "title": "Chirality Transfer via Orientational Order of Micellar Assemblies on Gold Nanocrystals",
+    "role": "main",
+    "pages": 11,
+    "size": 8802927,
+    "sha256": "337ab7c3c356951269b8824194290f266e047581819b09d7318ab8c2c41f4883",
+    "name": "Advanced Materials - 2026 - Girod - Chirality Transfer via Orientational Order of Micellar-337ab7c3c3.pdf"
+  },
+  {
+    "id": "e22e826d41500802",
+    "doi": "10.1021/acsmaterialslett.2c00055",
+    "title": "Chirality Transfer via Orientational Order of Micellar Assemblies on Gold Nanocrystals",
+    "role": "supplementary",
+    "pages": 25,
+    "size": 13267768,
+    "sha256": "824a16f935ca73cbcb1d7d7a71f40898b415d3ff3d13abdda70c3e197466fc17",
+    "name": "SI_Advanced Materials - 2026 - Girod - Chirality Transfer via Orientational Order of Micel-824a16f935.pdf"
+  },
+  {
+    "id": "28ba536073b7af16",
+    "doi": "10.1021/acsnano.1c05489",
+    "title": "Bottom-Up Synthesis of Helical Plasmonic Nanorods and Their Application in Generating Circularly Polarized Luminescence",
+    "role": "main",
+    "pages": 9,
+    "size": 5812050,
+    "sha256": "44ca67b6e1fea6461a785a24c1be27427e82f272ea5652fa709ab2a59c67dbda",
+    "name": "bottom-up-synthesis-of-helical-plasmonic-nanorods-and-their-application-in-generating-circ-44ca67b6e1.pdf"
+  },
+  {
+    "id": "f0e6926d34f6e0e7",
+    "doi": "10.1021/acsnano.1c05489",
+    "title": "Bottom-Up Synthesis of Helical Plasmonic Nanorods and Their Application in Generating Circularly Polarized Luminescence",
+    "role": "supplementary",
+    "pages": 11,
+    "size": 2418775,
+    "sha256": "20db302c3d43039643266b2dcecf33f0db3e3bd20fe251d19730715f8ed54226",
+    "name": "SI_nn1c05489_si_001-20db302c3d.pdf"
+  },
+  {
+    "id": "eec2d6f687bf05d8",
+    "doi": "10.1021/acsnano.2c08381",
+    "title": "Tunable Reversal of Circular Dichroism in the Seed-Mediated Growth of Bichiral Plasmonic Nanoparticles",
+    "role": "main",
+    "pages": 13,
+    "size": 10581702,
+    "sha256": "10437566c5b2093698dcef298008fc34b4f1f8f7e21057566d85b69762020f7a",
+    "name": "tunable-reversal-of-circular-dichroism-in-the-seed-mediated-growth-of-bichiral-plasmonic-n-10437566c5.pdf"
+  },
+  {
+    "id": "6fd855e5ccd89dae",
+    "doi": "10.1021/acsnano.2c08381",
+    "title": "Tunable Reversal of Circular Dichroism in the Seed-Mediated Growth of Bichiral Plasmonic Nanoparticles",
+    "role": "supplementary",
+    "pages": 38,
+    "size": 6081027,
+    "sha256": "d0a7345a4fcd2a00e1dacc025070e69d847e3e24950e5bf5c3e8f397b146d547",
+    "name": "SI_nn2c08381_si_001-d0a7345a4f.pdf"
+  },
+  {
+    "id": "a97125a8d34c84d5",
+    "doi": "10.1021/acsnano.2c12056",
+    "title": "Chirality Analysis of Complex Microparticles using Deep Learning on Realistic Sets of Microscopy Images",
+    "role": "main",
+    "pages": 12,
+    "size": 2817491,
+    "sha256": "9e8d7720cc83b90e54135d0c5a749200efa14538aa27d53d8f9deaac05c76173",
+    "name": "Visheratina 等 - 2023 - Chirality Analysis of Complex Microparticles using Deep Learning on-9e8d7720cc.pdf"
+  },
+  {
+    "id": "f76b5a933b393dd3",
+    "doi": "10.1021/acsnano.2c12056",
+    "title": "Chirality Analysis of Complex Microparticles using Deep Learning on Realistic Sets of Microscopy Images",
+    "role": "supplementary",
+    "pages": 30,
+    "size": 3124959,
+    "sha256": "fcf83f6fd6040edd6e03750961995ad8a2859109c88fc8a262a1e01331b9e91c",
+    "name": "SI_nn2c12056_si_001.pdf"
+  },
+  {
+    "id": "dc160dde8dc3323d",
+    "doi": "10.1021/acsnano.3c12637",
+    "title": "Tuning the Geometry and Optical Chirality of Pentatwinned Au Nanoparticles with 5‑Fold Rotational Symmetry",
+    "role": "main",
+    "pages": 14,
+    "size": 12109172,
+    "sha256": "b4aa4c7d06456e4b1b626fc1d404c60f0bd70c98affdb541932ef14cf68d7ab0",
+    "name": "tuning-the-geometry-and-optical-chirality-of-pentatwinned-au-nanoparticles-with-5-fold-rot-b4aa4c7d06.pdf"
+  },
+  {
+    "id": "45296a0458ad5988",
+    "doi": "10.1021/acsnano.3c12637",
+    "title": "Tuning the Geometry and Optical Chirality of Pentatwinned Au Nanoparticles with 5‑Fold Rotational Symmetry",
+    "role": "supplementary",
+    "pages": 38,
+    "size": 16014483,
+    "sha256": "1568e25d9ccbe3d91b00f4c91b70929d96af1303ba9092e0fa5d9e5f7bbb8685",
+    "name": "SI_nn3c12637_si_001-1568e25d9c.pdf"
+  },
+  {
+    "id": "c2a518e461d683f3",
+    "doi": "10.1021/acsnano.4c09753",
+    "title": "Automated Gold Nanorod Spectral Morphology Analysis Pipeline",
+    "role": "main",
+    "pages": 10,
+    "size": 2543386,
+    "sha256": "e13fa3322c91e50ce1ae846f3b2928e8262a6ab1dc9db88dee49e9d0470fdcaa",
+    "name": "Gleason 等 - 2024 - Automated Gold Nanorod Spectral Morphology Analysis Pipeline-e13fa3322c.pdf"
+  },
+  {
+    "id": "37f4a785a194df3b",
+    "doi": "10.1021/acsnano.4c09753",
+    "title": "Automated Gold Nanorod Spectral Morphology Analysis Pipeline",
+    "role": "supplementary",
+    "pages": 22,
+    "size": 2576547,
+    "sha256": "ace4914dcc8d2f516a9b0849557a0bf07a5ad857f48bb36f560bef75180a7610",
+    "name": "SI_nn4c09753_si_001-ace4914dcc.pdf"
+  },
+  {
+    "id": "1dc1ff6d15cea0ff",
+    "doi": "10.1021/acsnano.4c12964",
+    "title": "Graph− Property Relationships for Complex Chiral Nanodendrimers",
+    "role": "main",
+    "pages": 12,
+    "size": 7615372,
+    "sha256": "fc3a906c7d3640a0004cbaf849e250991a923923e132400553d0d21a2e23b628",
+    "name": "Kuznetsova 等 - 2025 - Graph_Property Relationships for Complex Chiral Nanodendrimers-fc3a906c7d.pdf"
+  },
+  {
+    "id": "95a77943abbf8d8f",
+    "doi": "10.1021/acsnano.4c12964",
+    "title": "Graph− Property Relationships for Complex Chiral Nanodendrimers",
+    "role": "supplementary",
+    "pages": 23,
+    "size": 1603236,
+    "sha256": "a18509ffd789b3c7fca29957bb88b8a9f5f334c2a0e33f3cb8adbaaf7befc051",
+    "name": "SI_nn4c12964_si_001.pdf"
+  },
+  {
+    "id": "27f39efacc68921a",
+    "doi": "10.1021/acsnano.4c17484",
+    "title": "Shell Dependence of Highly Tunable Circular Dichroism in Chiral Hybrid Plasmonic Nanomaterials for Chiroptical Applications",
+    "role": "main",
+    "pages": 14,
+    "size": 13724575,
+    "sha256": "eba2d997b07cd50044ae4c3a61d88d15052aa63a97c21068f4d014388357f78d",
+    "name": "手性纳米粒子核-Cu2O壳结构.pdf"
+  },
+  {
+    "id": "ab0ede896aa2e461",
+    "doi": "10.1021/acsnano.4c17484",
+    "title": "Shell Dependence of Highly Tunable Circular Dichroism in Chiral Hybrid Plasmonic Nanomaterials for Chiroptical Applications",
+    "role": "supplementary",
+    "pages": 36,
+    "size": 13272164,
+    "sha256": "a1a2de2ec20d4f098e1f4cd9bb8c6600e3ead90aaf5e9d379f91ec2ad35dc503",
+    "name": "SI_nn4c17484_si_001-a1a2de2ec2.pdf"
+  },
+  {
+    "id": "df3274ed4ca2a7ec",
+    "doi": "10.1021/acsnano.5c06379",
+    "title": "Morphology-Dependent Chiroptical Switching in Intrinsically Chiral Gold Nanorods Encapsulated with Polyaniline",
+    "role": "main",
+    "pages": 10,
+    "size": 6755327,
+    "sha256": "269fae0086a51fa3dd017fdd3f49cc85f7ae45910cb182decfff009fe260e997",
+    "name": "高分子聚合物1.pdf"
+  },
+  {
+    "id": "f00178fd9fa7ea56",
+    "doi": "10.1021/acsnano.5c06379",
+    "title": "Morphology-Dependent Chiroptical Switching in Intrinsically Chiral Gold Nanorods Encapsulated with Polyaniline",
+    "role": "supplementary",
+    "pages": 14,
+    "size": 2312796,
+    "sha256": "f7e466cfdba2dc2772895802a8fda5a6475c960a01cb4716ccb05699a2544e49",
+    "name": "SI_nn5c06379_si_001-f7e466cfdb.pdf"
+  },
+  {
+    "id": "c015cfd930755b0d",
+    "doi": "10.1021/acsnano.5c07744",
+    "title": "Chiroptical Control of Gold Nanoparticle Growth through Combination of a Multimodal Chirality Inducer and Surfactant Counterion",
+    "role": "main",
+    "pages": 10,
+    "size": 6961586,
+    "sha256": "79d2c7396f66b57d934c84d41a0b33d55ca830bdd95d2ec9319c961844c9e193",
+    "name": "chiroptical-control-of-gold-nanoparticle-growth-through-combination-of-a-multimodal-chiral-79d2c7396f.pdf"
+  },
+  {
+    "id": "40483cc31ed5ac94",
+    "doi": "10.1021/acsnano.5c07744",
+    "title": "Chiroptical Control of Gold Nanoparticle Growth through Combination of a Multimodal Chirality Inducer and Surfactant Counterion",
+    "role": "supplementary",
+    "pages": 11,
+    "size": 774905,
+    "sha256": "77d14fd729ac2f72f06e9b9f84cbfeff317da60e8d4839ef6798d889eed3cfff",
+    "name": "SI_nn5c07744_si_001-77d14fd729.pdf"
+  },
+  {
+    "id": "a7c68d5684fcd872",
+    "doi": "10.1021/acsnano.5c16404",
+    "title": "Synergistic Chiral and Magnetic Enhancement of Circularly Polarized Luminescence in a Vortexed Plasmonic Nanocavity",
+    "role": "main",
+    "pages": 9,
+    "size": 4797574,
+    "sha256": "cb4c63cde55f3cf11f8f6f1cfc39947a04dacc659661f7957748f5076926f538",
+    "name": "Liang 等 - 2025 - Synergistic Chiral and Magnetic Enhancement of Circularly Polarized Luminescence in a Vortexed Plasm.pdf"
+  },
+  {
+    "id": "e38667fc4295692f",
+    "doi": "10.1021/acsnano.5c16404",
+    "title": "Synergistic Chiral and Magnetic Enhancement of Circularly Polarized Luminescence in a Vortexed Plasmonic Nanocavity",
+    "role": "supplementary",
+    "pages": 10,
+    "size": 1481130,
+    "sha256": "a924482a309d0b6a6171a9a1ef029be96e1ef1e804df7651751566d40c0d79a0",
+    "name": "SI_nn5c16404_si_001-a924482a30.pdf"
+  },
+  {
+    "id": "fe90de22deea1242",
+    "doi": "10.1021/jacs.3c00503",
+    "title": "Tuning Geometric Chirality in Metallic and Hybrid Nanostructures by Controlled Nanoscale Crystal Symmetry Breaking",
+    "role": "main",
+    "pages": 9,
+    "size": 7231947,
+    "sha256": "2e9447dadc6caa5144aeb6738288a8ce0dcf1a85c58825e358d8627aa6a4f662",
+    "name": "ouyang-开始-2e9447dadc.pdf"
+  },
+  {
+    "id": "56e28171b3108c5e",
+    "doi": "10.1021/jacs.3c00503",
+    "title": "Tuning Geometric Chirality in Metallic and Hybrid Nanostructures by Controlled Nanoscale Crystal Symmetry Breaking",
+    "role": "supplementary",
+    "pages": 24,
+    "size": 14105225,
+    "sha256": "7319356310f1dac6255ad9a8091ed3f76ca21e259772f95a5b2e50661c4b4b77",
+    "name": "SI_ja3c00503_si_001-7319356310.pdf"
+  },
+  {
+    "id": "17e0b5bd34a96e7c",
+    "doi": "10.1021/jacs.3c09652",
+    "title": "Homochiral Nanopropeller via Chiral Active Surface Growth",
+    "role": "main",
+    "pages": 9,
+    "size": 11291178,
+    "sha256": "4b59f6c8ca3c3865417e7488cab1ec3c89fe982b50d364ba91ddd2f89823209d",
+    "name": "homochiral-nanopropeller-via-chiral-active-surface-growth-4b59f6c8ca.pdf"
+  },
+  {
+    "id": "9a5ea90860fa38b4",
+    "doi": "10.1021/jacs.3c09652",
+    "title": "Homochiral Nanopropeller via Chiral Active Surface Growth",
+    "role": "supplementary",
+    "pages": 14,
+    "size": 1953658,
+    "sha256": "ca05d6a76d759ff9d997fa1da6298d465ebc49185a5a15d3ed2e25956951343b",
+    "name": "SI_ja3c09652_si_001-ca05d6a76d.pdf"
+  },
+  {
+    "id": "4d648630db33fff1",
+    "doi": "10.1021/jacs.4c00322",
+    "title": "Cu 2+ -Dominated Chirality Transfer from Chiral Molecules to Concave Chiral Au Nanoparticles",
+    "role": "main",
+    "pages": 15,
+    "size": 15792159,
+    "sha256": "8dbf4ba2d61a6a2f6e4eef7c3160158dab478ab671cb8c6d3cc22f8d74088271",
+    "name": "cu2-dominated-chirality-transfer-from-chiral-molecules-to-concave-chiral-au-nanoparticles.pdf"
+  },
+  {
+    "id": "d49fe17c6de1b6d0",
+    "doi": "10.1021/jacs.4c00322",
+    "title": "Cu 2+ -Dominated Chirality Transfer from Chiral Molecules to Concave Chiral Au Nanoparticles",
+    "role": "supplementary",
+    "pages": 51,
+    "size": 11854996,
+    "sha256": "b232fc10db5da2e7b86a280b7a9e443810912c1504b9bfbb81a589225868fe0d",
+    "name": "ja4c00322_si_001-b232fc10db.pdf"
+  },
+  {
+    "id": "99787762b753c8e2",
+    "doi": "10.1021/jacs.4c10143",
+    "title": "Synthesis of Chiral Ag, Pd, and Pt Helicoids inside Chiral Silica Mold",
+    "role": "main",
+    "pages": 7,
+    "size": 6922086,
+    "sha256": "b282af946e63e8fb4668730f5ec6a4fe88a07fe730189243c14041baaea78a08",
+    "name": "韩国人-硅壳-b282af946e.pdf"
+  },
+  {
+    "id": "06a037d5ffc82d96",
+    "doi": "10.1021/jacs.4c10143",
+    "title": "Synthesis of Chiral Ag, Pd, and Pt Helicoids inside Chiral Silica Mold",
+    "role": "supplementary",
+    "pages": 15,
+    "size": 1392927,
+    "sha256": "319c2c61524c05a12f6ea75cd8cf6b60d440cd77a85a240bb43a2dc101986ed2",
+    "name": "SI_ja4c10143_si_001-319c2c6152.pdf"
+  },
+  {
+    "id": "bdb165b5fa1c951c",
+    "doi": "10.1021/jacs.4c17283",
+    "title": "A Holistic Data-Driven Approach to Synthesis Predictions of Colloidal Nanocrystal Shapes",
+    "role": "main",
+    "pages": 10,
+    "size": 7822365,
+    "sha256": "5d98d7f86bd2895fdd46cd1fa768e0c112b62b652fb3a35a9614e81bc4a1fdb4",
+    "name": "Zaza 等 - 2025 - A Holistic Data-Driven Approach to Synthesis Predictions of Colloidal Nano-5d98d7f86b.pdf"
+  },
+  {
+    "id": "1e31f17e58a5d56b",
+    "doi": "10.1021/jacs.4c17283",
+    "title": "A Holistic Data-Driven Approach to Synthesis Predictions of Colloidal Nanocrystal Shapes",
+    "role": "supplementary",
+    "pages": 44,
+    "size": 1161339,
+    "sha256": "0edb832beced2b1edc27ba8d49f7e1d3cf48f132c69ab1e6d04d9a117c8db9a5",
+    "name": "SI_ja4c17283_si_001-0edb832bec.pdf"
+  },
+  {
+    "id": "42dd93a22f3d159e",
+    "doi": "10.1021/jacs.4c17738",
+    "title": "A Multiagent-Driven Robotic AI Chemist Enabling Autonomous Chemical Research On Demand",
+    "role": "main",
+    "pages": 12,
+    "size": 6572440,
+    "sha256": "1af282e71a973c0d34e3135f785e3e34dc097a658a89c41cf2cf5bbb8893218f",
+    "name": "Song 等 - 2025 - A Multiagent-Driven Robotic AI Chemist Enabling Autonomous Chemical Research On Demand.pdf"
+  },
+  {
+    "id": "62e02e967fcef9c8",
+    "doi": "10.1021/jacs.4c17738",
+    "title": "A Multiagent-Driven Robotic AI Chemist Enabling Autonomous Chemical Research On Demand",
+    "role": "supplementary",
+    "pages": 55,
+    "size": 17855224,
+    "sha256": "54180968058d0c6580229ff04a933086d2d96015e5fbd9da345c820c6f28bff3",
+    "name": "SI_ja4c17738_si_001-5418096805.pdf"
+  },
+  {
+    "id": "810d6c26decf8b3e",
+    "doi": "10.1021/jacs.5c03394",
+    "title": "Boosting the Selectivity in Oxygen Electrocatalysis Using Chiral Nanoparticles as Electron-Spin Filters",
+    "role": "main",
+    "pages": 10,
+    "size": 7769815,
+    "sha256": "c7b3f45532cabcb75e98e1e1b2a07c9532bb6a46a97cb84b37eab3744e7a98b5",
+    "name": "Wang 等 - 2025 - Boosting the Selectivity in Oxygen Electrocatalysis Using Chiral Nanoparti-c7b3f45532.pdf"
+  },
+  {
+    "id": "083316907be53580",
+    "doi": "10.1021/jacs.5c03394",
+    "title": "Boosting the Selectivity in Oxygen Electrocatalysis Using Chiral Nanoparticles as Electron-Spin Filters",
+    "role": "supplementary",
+    "pages": 47,
+    "size": 10977156,
+    "sha256": "b75dfd931e2f79f2ea7a3a2aea80d78745d2ac923a16145d7064b919a7f209bf",
+    "name": "SI_ja5c03394_si_001-b75dfd931e.pdf"
+  },
+  {
+    "id": "631d28a457ed4217",
+    "doi": "10.1021/jacs.5c03394",
+    "title": "Boosting the Selectivity in Oxygen Electrocatalysis Using Chiral Nanoparticles as Electron-Spin Filters",
+    "role": "supplementary",
+    "pages": 47,
+    "size": 11037658,
+    "sha256": "0d18cdb0b36c7bca2e952538f00f8a832184245e0973216d5f22124cd7497355",
+    "name": "ja5c03394_si_001-0d18cdb0b3.pdf"
+  },
+  {
+    "id": "40b9a158a98d560b",
+    "doi": "10.1021/jacs.5c05916",
+    "title": "Natural-Language-Interfaced Robotic Synthesis for AI-Copilot-Assisted Exploration of Inorganic Materials",
+    "role": "main",
+    "pages": 12,
+    "size": 9399684,
+    "sha256": "8a53a6159dab936dabdb969231546ac3d66e66205eb5f04369f9f51a71f200b4",
+    "name": "Huang 等 - 2025 - Natural-Language-Interfaced Robotic Synthesis for AI-Copilot-Assisted Exp-8a53a6159d.pdf"
+  },
+  {
+    "id": "bcf28a3acc9efa04",
+    "doi": "10.1021/jacs.5c05916",
+    "title": "Natural-Language-Interfaced Robotic Synthesis for AI-Copilot-Assisted Exploration of Inorganic Materials",
+    "role": "supplementary",
+    "pages": 115,
+    "size": 24714048,
+    "sha256": "9eb6bf88f20a089b3a292598de06706fc8c6252aba07c653fb418dd74c6a3c62",
+    "name": "ja5c05916_si_001-9eb6bf88f2.pdf"
+  },
+  {
+    "id": "b552201b5d01c436",
+    "doi": "10.1021/jacs.5c10355",
+    "title": "Chiral Symmetry Breaking in Gold Stellated Nanoicosahedrons",
+    "role": "main",
+    "pages": 11,
+    "size": 7321661,
+    "sha256": "f8b9bd8ade2f7d561f5eb15823d2072284932951475658723731c2d22bd08133",
+    "name": "chiral-symmetry-breaking-in-gold-stellated-nanoicosahedrons-f8b9bd8ade.pdf"
+  },
+  {
+    "id": "2b8cc32463df8206",
+    "doi": "10.1021/jacs.5c10355",
+    "title": "Chiral Symmetry Breaking in Gold Stellated Nanoicosahedrons",
+    "role": "supplementary",
+    "pages": 46,
+    "size": 18571906,
+    "sha256": "c55f08b10808292f68e1a2fb24a50241465b18d3c7e9e868d9a809f9ba54acc9",
+    "name": "SI_ja5c10355_si_001-c55f08b108.pdf"
+  },
+  {
+    "id": "8b7fc2f0022bcebc",
+    "doi": "10.1021/jacs.5c15371",
+    "title": "Topological Machine Learning Unveils Hidden Reaction Pathways in Nanocrystal Synthesis",
+    "role": "main",
+    "pages": 10,
+    "size": 6078927,
+    "sha256": "db47a1ecf9134d34aadad766ecdc03fd56c56c40fca4a9100948ef98fbca9711",
+    "name": "Lee 等 - 2025 - Topological Machine Learning Unveils Hidden Reaction Pathways in Nanocrysta-db47a1ecf9.pdf"
+  },
+  {
+    "id": "8a3c7e23501cd4ff",
+    "doi": "10.1021/jacs.5c15371",
+    "title": "Topological Machine Learning Unveils Hidden Reaction Pathways in Nanocrystal Synthesis",
+    "role": "supplementary",
+    "pages": 20,
+    "size": 1666458,
+    "sha256": "5b6e275c1fd3642fb15f97d906f58f6f6632b691804ff20f2d3a06c393565075",
+    "name": "SI_ja5c15371_si_001-5b6e275c1f.pdf"
+  },
+  {
+    "id": "763c14461880e77f",
+    "doi": "10.1021/jacs.5c20595",
+    "title": "Surfactant-Layer Engineering Enables Growth Pathway Switching and Reversal of Chiroptical Activity in Helicoid Gold Nanocrystals",
+    "role": "main",
+    "pages": 13,
+    "size": 14309698,
+    "sha256": "f3ac939cea0b07a27d5314776a5140e031d334f9cc8b52c16fea872485ccaf13",
+    "name": "surfactant-layer-engineering-enables-growth-pathway-switching-and-reversal-of-chiroptical--f3ac939cea.pdf"
+  },
+  {
+    "id": "b9444f610b7fa62a",
+    "doi": "10.1021/jacs.5c20595",
+    "title": "Surfactant-Layer Engineering Enables Growth Pathway Switching and Reversal of Chiroptical Activity in Helicoid Gold Nanocrystals",
+    "role": "supplementary",
+    "pages": 32,
+    "size": 3313251,
+    "sha256": "fdb6457cdd11a674e0a457a3123c18baaf96534d5e59dbcc19f0daf160253fa8",
+    "name": "SI_ja5c20595_si_001-fdb6457cdd.pdf"
+  },
+  {
+    "id": "9a8bd80d703d01fd",
+    "doi": "10.1021/jacs.6b06250",
+    "title": "Nanoscrews: Asymmetrical Etching of Silver Nanowires",
+    "role": "main",
+    "pages": 4,
+    "size": 3915245,
+    "sha256": "055477f5863d632d92fda33a4497dbd0ca828e4b42515f1621be814e48fc65a5",
+    "name": "nanoscrews-asymmetrical-etching-of-silver-nanowires-055477f586.pdf"
+  },
+  {
+    "id": "ac7752b31b93693a",
+    "doi": "10.1021/jacs.6b06250",
+    "title": "Nanoscrews: Asymmetrical Etching of Silver Nanowires",
+    "role": "supplementary",
+    "pages": 18,
+    "size": 2927709,
+    "sha256": "c455541f20b79336f6a8c6cbcfc173071b55128346e5582f2ce8aaabe6f435fe",
+    "name": "SI_ja6b06250_si_001.pdf"
+  },
+  {
+    "id": "cb4a5553d3179bdc",
+    "doi": "10.1038/npjcompumats.2016.31",
+    "title": "Autonomous Nanoparticle Synthesis Guided by In Situ Multiscale Structural Characterization",
+    "role": "main",
+    "pages": 13,
+    "size": 14441277,
+    "sha256": "c83129bd6bc0065ece3b61827cd9584f0956e59c4445056351dcc4093f43f299",
+    "name": "Kim 等 - 2026 - Autonomous Nanoparticle Synthesis Guided by In Situ Multiscale Structural C-c83129bd6b.pdf"
+  },
+  {
+    "id": "538671a4f9180b84",
+    "doi": "10.1038/npjcompumats.2016.31",
+    "title": "Autonomous Nanoparticle Synthesis Guided by In Situ Multiscale Structural Characterization",
+    "role": "supplementary",
+    "pages": 19,
+    "size": 2023690,
+    "sha256": "3356ce9a3dcdd0cc174c6429623ac6161f624ecda13451479e0d7be71b11c388",
+    "name": "SI_ja5c03875_si_001-3356ce9a3d.pdf"
+  },
+  {
+    "id": "7e430710c41e9832",
+    "doi": "10.1038/s41467-020-15728-5",
+    "title": "Autonomous discovery of optically active chiral inorganic perovskite nanocrystals through an intelligent cloud lab",
+    "role": "main",
+    "pages": 10,
+    "size": 2396548,
+    "sha256": "88aed5d49f7af2cfdaad05eaca91f143ea88463968dff4a50ff9103aa79a4fc4",
+    "name": "Li 等 - 2020 - Autonomous discovery of optically active chiral inorganic perovskite nanocry-88aed5d49f.pdf"
+  },
+  {
+    "id": "d6c4a8b182d40674",
+    "doi": "10.1038/s41467-020-15728-5",
+    "title": "Autonomous discovery of optically active chiral inorganic perovskite nanocrystals through an intelligent cloud lab",
+    "role": "supplementary",
+    "pages": 28,
+    "size": 2637571,
+    "sha256": "fd0d927763b1735c1857171119aa81b9c27c245f9b12d325085a6392d839b108",
+    "name": "SI_Li 等 - 2020 - Autonomous discovery of optically active chiral inorganic perovskite nano-fd0d927763.pdf"
+  },
+  {
+    "id": "4efa57ec05eba11a",
+    "doi": "10.1038/s41467-020-16501-4",
+    "title": "A nanomaterials discovery robot for the Darwinian evolution of shape programmable gold nanoparticles",
+    "role": "main",
+    "pages": 7,
+    "size": 1376576,
+    "sha256": "6af45ffb6526eadcafe3f762e28c7d453ddcf22594bdb58d5cea9ec9ae1e87eb",
+    "name": "Salley 等 - 2020 - A nanomaterials discovery robot for the Darwinian evolution of shape pro-6af45ffb65.pdf"
+  },
+  {
+    "id": "c862db292a9f4b6e",
+    "doi": "10.1038/s41467-020-16501-4",
+    "title": "A nanomaterials discovery robot for the Darwinian evolution of shape programmable gold nanoparticles",
+    "role": "supplementary",
+    "pages": 31,
+    "size": 4036957,
+    "sha256": "dd503ca5b78dd6abea9f208df6edb9528d6dc8365371b7df3460e7fbf53e3f24",
+    "name": "SI_Salley 等 - 2020 - A nanomaterials discovery robot for the Darwinian evolution of shape -dd503ca5b7.pdf"
+  },
+  {
+    "id": "aa8b60e884001e5c",
+    "doi": "10.1038/s41467-022-31513-y",
+    "title": "Adenine oligomer directed synthesis of chiral gold nanoparticles",
+    "role": "main",
+    "pages": 10,
+    "size": 2772147,
+    "sha256": "fbe8dc66d8ccc3889b83a76f042fbc2014c1e56877024eb7a28cd7488d686794",
+    "name": "s41467-022-31513-y (1)-fbe8dc66d8.pdf"
+  },
+  {
+    "id": "b574d57a8896dd6c",
+    "doi": "10.1038/s41467-022-31513-y",
+    "title": "Adenine oligomer directed synthesis of chiral gold nanoparticles",
+    "role": "supplementary",
+    "pages": 16,
+    "size": 1382569,
+    "sha256": "77992b3a1cf1342cd47e640fe53fe19f9e11ecb0213ea439257ee3f6cecba23b",
+    "name": "SI_s41467-022-31513-y (1)-77992b3a1c.pdf"
+  },
+  {
+    "id": "4996cab99804e72f",
+    "doi": "10.1038/s41467-023-37139-y",
+    "title": "AlphaFlow: autonomous discovery and optimization of multi-step chemistry using a selfdriven fluidic lab guided by reinforcement learning",
+    "role": "main",
+    "pages": 16,
+    "size": 3839761,
+    "sha256": "34256fe5a4aa902dc69651729d5d2f649f635b1c1e7b0c0fe3efb63334664b46",
+    "name": "AlphaFlow_NatCommun_2023_RL_SDL-34256fe5a4.pdf"
+  },
+  {
+    "id": "57331e5aaf97acf8",
+    "doi": "10.1038/s41467-023-37139-y",
+    "title": "AlphaFlow: autonomous discovery and optimization of multi-step chemistry using a selfdriven fluidic lab guided by reinforcement learning",
+    "role": "supplementary",
+    "pages": 51,
+    "size": 13480074,
+    "sha256": "9d3c835862256c8bdeb9122d9b2c4a56f6a1d80d19535adbb255de53bb7aae2e",
+    "name": "SI_AlphaFlow_NatCommun_2023_RL_SDL-9d3c835862.pdf"
+  },
+  {
+    "id": "1fba815734c778bb",
+    "doi": "10.1038/s41467-023-39456-8",
+    "title": "Halide-assisted differential growth of chiral nanoparticles with threefold rotational symmetry",
+    "role": "main",
+    "pages": 12,
+    "size": 1871802,
+    "sha256": "c32fbe347e8858dc7e136788432585337aa023b14cf45705102e8e19607045fd",
+    "name": "s41467-023-39456-8 (2)-c32fbe347e.pdf"
+  },
+  {
+    "id": "210cc675e7b1a4cc",
+    "doi": "10.1038/s41467-023-39456-8",
+    "title": "Halide-assisted differential growth of chiral nanoparticles with threefold rotational symmetry",
+    "role": "supplementary",
+    "pages": 46,
+    "size": 20529029,
+    "sha256": "25334cc81de969af2c30457ceba02fca270a8d755378280dbb3ee3c52f7eafec",
+    "name": "SI_s41467-023-39456-8 (2)-25334cc81d.pdf"
+  },
+  {
+    "id": "d52793907e812253",
+    "doi": "10.1038/s41467-023-41951-x",
+    "title": "Inverse design of chiral functional films by a robotic AI-guided system",
+    "role": "main",
+    "pages": 13,
+    "size": 4960353,
+    "sha256": "6f8fe2804d8b125a4c81ec99a823567f343bfbf2c40bd2769d915e08bcd0e1a0",
+    "name": "Xie_NatCommun_2023_AI_Chemist_Chiral-6f8fe2804d.pdf"
+  },
+  {
+    "id": "0127441e683a9ba2",
+    "doi": "10.1038/s41467-023-41951-x",
+    "title": "Inverse design of chiral functional films by a robotic AI-guided system",
+    "role": "supplementary",
+    "pages": 46,
+    "size": 13504387,
+    "sha256": "e968b59ba723639d6e9f259482aafe4c73857b7b8dac9c2f7ad92824328c0b8f",
+    "name": "SI_Xie_NatCommun_2023_AI_Chemist_Chiral-e968b59ba7.pdf"
+  },
+  {
+    "id": "18fb8a956008d106",
+    "doi": "10.1038/s41467-024-53705-4",
+    "title": "Chiral plasmonic-dielectric coupling enables strong near-infrared chiroptical responses from helicoidal core-shell nanoparticles",
+    "role": "main",
+    "pages": 12,
+    "size": 3750504,
+    "sha256": "13a6ca57540aaa2619bd7c42575ec75c72bb76255eda4dab297f1112cecd17e3",
+    "name": "s41467-024-53705-4 (1)-13a6ca5754.pdf"
+  },
+  {
+    "id": "90e41c64980f19c3",
+    "doi": "10.1038/s41467-024-53705-4",
+    "title": "Chiral plasmonic-dielectric coupling enables strong near-infrared chiroptical responses from helicoidal core-shell nanoparticles",
+    "role": "supplementary",
+    "pages": 42,
+    "size": 4004336,
+    "sha256": "419c813f0aaf56fd26162ec93ae8c2fca394027c56a05d27e67a0f6bb0a5e946",
+    "name": "SI_s41467-024-53705-4 (1)-419c813f0a.pdf"
+  },
+  {
+    "id": "e3351344dfef47fa",
+    "doi": "10.1038/s41467-024-54457-x",
+    "title": "An automatic end-to-end chemical synthesis development platform powered by large language models",
+    "role": "main",
+    "pages": 16,
+    "size": 1969329,
+    "sha256": "978a89d42009585cfbe5736dd70ae2159ad1741443f1d38c9a7e4f282d6a5d28",
+    "name": "Ruan 等 - 2024 - An automatic end-to-end chemical synthesis development platform powered by-978a89d420.pdf"
+  },
+  {
+    "id": "6b05172a0520830b",
+    "doi": "10.1038/s41467-024-54457-x",
+    "title": "An automatic end-to-end chemical synthesis development platform powered by large language models",
+    "role": "supplementary",
+    "pages": 280,
+    "size": 6584277,
+    "sha256": "8d342127c0350ef1e91c74775c21bee83d2c83e7a5175a02464ca21f75fed80c",
+    "name": "SI_Ruan 等 - 2024 - An automatic end-to-end chemical synthesis development platform powered-8d342127c0.pdf"
+  },
+  {
+    "id": "4a593828dc546ae9",
+    "doi": "10.1038/s41467-025-56788-9",
+    "title": "Self-driving lab for the photochemical synthesis of plasmonic nanoparticles with targeted structural and optical properties",
+    "role": "main",
+    "pages": 14,
+    "size": 2583740,
+    "sha256": "1d2a70efa9a1cf381cf28faf66bda5e5641f36220d4542c16ae838d267e1ee4c",
+    "name": "Wu 等 - 2025 - Self-driving lab for the photochemical synthesis of plasmonic nanoparticles -1d2a70efa9.pdf"
+  },
+  {
+    "id": "3808fca656399ae8",
+    "doi": "10.1038/s41467-025-56788-9",
+    "title": "Self-driving lab for the photochemical synthesis of plasmonic nanoparticles with targeted structural and optical properties",
+    "role": "supplementary",
+    "pages": 25,
+    "size": 2573054,
+    "sha256": "7fe85ecc2fc4e05e7f7b56c998b9e378efded3d399a83d55d73fe541448886cd",
+    "name": "SI_Wu 等 - 2025 - Self-driving lab for the photochemical synthesis of plasmonic nanoparticl-7fe85ecc2f.pdf"
+  },
+  {
+    "id": "23a9dfd5e25c56c1",
+    "doi": "10.1038/s41467-025-57000-8",
+    "title": "Circularly polarized OLEDs from chiral plasmonic nanoparticle-molecule hybrids",
+    "role": "main",
+    "pages": 13,
+    "size": 1480081,
+    "sha256": "e6aaf40560894a5fbd8917cc79c6b929b179de3f60fb085f604a49475016082d",
+    "name": "Zheng 等 - 2025 - Circularly polarized OLEDs from chiral plasmonic nanoparticle-molecule hybrids.pdf"
+  },
+  {
+    "id": "c87ae837a65a2660",
+    "doi": "10.1038/s41467-025-57000-8",
+    "title": "Circularly polarized OLEDs from chiral plasmonic nanoparticle-molecule hybrids",
+    "role": "supplementary",
+    "pages": 45,
+    "size": 7546494,
+    "sha256": "bf71e0de2fe5d724022a865059bb8b4bd60373b05092bb4f464cd1fd08b61494",
+    "name": "SI_Zheng 等 - 2025 - Circularly polarized OLEDs from chiral plasmonic nanoparticle-molecule-bf71e0de2f.pdf"
+  },
+  {
+    "id": "6825fba2b72af935",
+    "doi": "10.1038/s41467-025-57624-w",
+    "title": "Enantioselective synthesis of chiroplasmonic helicoidal nanoparticles by nanocon fi nement in chiral dielectric shells",
+    "role": "main",
+    "pages": 15,
+    "size": 5649950,
+    "sha256": "5e3b142ea6b98681d0a1cc09d16d6e5f3f93e740eb057fa2c8cb99eaf6841772",
+    "name": "niuwenxin-硅壳-5e3b142ea6.pdf"
+  },
+  {
+    "id": "a48e506440c27cdb",
+    "doi": "10.1038/s41467-025-57624-w",
+    "title": "Enantioselective synthesis of chiroplasmonic helicoidal nanoparticles by nanocon fi nement in chiral dielectric shells",
+    "role": "supplementary",
+    "pages": 36,
+    "size": 14652873,
+    "sha256": "f3e22f2ea693923bf490793621fd70996aaea1917bdb22d581ff16eec1c72aad",
+    "name": "SI_niuwenxin-硅壳-f3e22f2ea6.pdf"
+  },
+  {
+    "id": "e279228d3b662b4e",
+    "doi": "10.1038/s41467-025-60310-6",
+    "title": "Design of circularly polarized phosphorescence materials guided by transfer learning",
+    "role": "main",
+    "pages": 10,
+    "size": 1779523,
+    "sha256": "b06d9172e5abaf521f43437addea20ce4eb75cc0b607aad6445693c45695e7db",
+    "name": "Liu 等 - 2025 - Design of circularly polarized phosphorescence materials guided by transfer-b06d9172e5.pdf"
+  },
+  {
+    "id": "7691b9eb685d8ae1",
+    "doi": "10.1038/s41467-025-60310-6",
+    "title": "Design of circularly polarized phosphorescence materials guided by transfer learning",
+    "role": "supplementary",
+    "pages": 34,
+    "size": 6490338,
+    "sha256": "743c709cc205a08d514a4c000658632043ac9acfcb517402000cb312695a7686",
+    "name": "SI_Liu 等 - 2025 - Design of circularly polarized phosphorescence materials guided by trans-743c709cc2.pdf"
+  },
+  {
+    "id": "6e556e086fd0e0a2",
+    "doi": "10.1038/s41467-025-62994-2",
+    "title": "A chemical autonomous robotic platform for end-to-end synthesis of nanoparticles",
+    "role": "main",
+    "pages": 13,
+    "size": 2036967,
+    "sha256": "e6f6ae3106ab1fe0bcd9a00601668221a377223abf892a53815ba1a3a93724e1",
+    "name": "Gao_NatCommun_2025_GPT_Astar_AuNR-e6f6ae3106.pdf"
+  },
+  {
+    "id": "718a8b9e9e7db6e5",
+    "doi": "10.1038/s41467-025-62994-2",
+    "title": "A chemical autonomous robotic platform for end-to-end synthesis of nanoparticles",
+    "role": "supplementary",
+    "pages": 24,
+    "size": 20539075,
+    "sha256": "0a29a6bd28fd23a06bf58e149c5cc50530a09997c9e29ce5df1c1d405b181c01",
+    "name": "SI_Gao_NatCommun_2025_GPT_Astar_AuNR-0a29a6bd28.pdf"
+  },
+  {
+    "id": "009a22e949bbaa4f",
+    "doi": "10.1038/s41467-025-63209-4",
+    "title": "Autonomous multi-robot synthesis and optimization of metal halide perovskite nanocrystals",
+    "role": "main",
+    "pages": 13,
+    "size": 3429013,
+    "sha256": "3a533de518e0a557e6441a458ad7af40ffb70ae5afb55463ad4c50a70e11a4ce",
+    "name": "Xu_NatCommun_2025_Rainbow_MultiRobot-3a533de518.pdf"
+  },
+  {
+    "id": "b84790c7f4bf0aeb",
+    "doi": "10.1038/s41467-026-72761-6",
+    "title": "Structural origin of hierarchical chirality in Pt@Au nanostructures with step-rich surfaces",
+    "role": "main",
+    "pages": 27,
+    "size": 2455797,
+    "sha256": "b831a5c17f94c1e6b379e9e21a3f94b358ea5e4987030901d8fa41a84be308b5",
+    "name": "s41467-026-72761-6_reference-b831a5c17f.pdf"
+  },
+  {
+    "id": "d44b2dd24e182005",
+    "doi": "10.1038/s41467-026-72765-2",
+    "title": "Autonomous microfluidic experimentation for exploring reaction inference and synthesizing double perovskite nanoplatelets",
+    "role": "main",
+    "pages": 10,
+    "size": 1820276,
+    "sha256": "c8e8b5d99e20710c928f48d76d136a6beb6e1d3720b9b679b07db65ff5cc4f63",
+    "name": "Li_NatCommun_2026_PoLARIS_SDL-c8e8b5d99e.pdf"
+  },
+  {
+    "id": "9cc57800922e64ce",
+    "doi": "10.1038/s41467-026-72765-2",
+    "title": "Autonomous microfluidic experimentation for exploring reaction inference and synthesizing double perovskite nanoplatelets",
+    "role": "supplementary",
+    "pages": 16,
+    "size": 1995004,
+    "sha256": "20613b5e4362ad70a2fc2272a11947bf8560313bbfad845d1daf55c90079f5f6",
+    "name": "SI_Li_NatCommun_2026_PoLARIS_SDL-20613b5e43.pdf"
+  },
+  {
+    "id": "ed1f92f4f073b791",
+    "doi": "10.1038/s41524-021-00520-w",
+    "title": "Two-step machine learning enables optimized nanoparticle synthesis",
+    "role": "main",
+    "pages": 10,
+    "size": 1510285,
+    "sha256": "4de63f9450f4f25acb4bc6af0ffb483ff370c6316d2f1276118468dc424ee351",
+    "name": "Mekki-Berrada 等 - 2021 - Two-step machine learning enables optimized nanoparticle synthesi-4de63f9450.pdf"
+  },
+  {
+    "id": "0a153d1ff004ecba",
+    "doi": "10.1038/s41524-021-00520-w",
+    "title": "Two-step machine learning enables optimized nanoparticle synthesis",
+    "role": "supplementary",
+    "pages": 12,
+    "size": 2120524,
+    "sha256": "a9abb20d2e07fced99d657d91c64c38b62fbceb7614d98d0229cbb22bda2e50e",
+    "name": "SI_Mekki-Berrada 等 - 2021 - Two-step machine learning enables optimized nanoparticle synth-a9abb20d2e.pdf"
+  },
+  {
+    "id": "26c19c7ea873ecab",
+    "doi": "10.1038/s41524-022-00822-7",
+    "title": "Classifying handedness in chiral nanomaterials using label error robust deep learning",
+    "role": "main",
+    "pages": 7,
+    "size": 1065371,
+    "sha256": "80981a98c61221d26dd34881ddd19ab0b294c0971ddf6b94c51f88cf23f8b440",
+    "name": "Groschner 等 - 2022 - Classifying handedness in chiral nanomaterials using label error robu-80981a98c6.pdf"
+  },
+  {
+    "id": "bf5f1bdfe760f2c1",
+    "doi": "10.1038/s41524-022-00822-7",
+    "title": "Classifying handedness in chiral nanomaterials using label error robust deep learning",
+    "role": "supplementary",
+    "pages": 3,
+    "size": 8066398,
+    "sha256": "42fa170171404628fe3f2f1582bdf4c737a22ccdcde6c5ccb5e87b6fae5dc1e6",
+    "name": "SI_Groschner 等 - 2022 - Classifying handedness in chiral nanomaterials using label error r-42fa170171.pdf"
+  },
+  {
+    "id": "2a54d9c9d3946012",
+    "doi": "10.1038/s41524-025-01822-z",
+    "title": "Autonomous phase mapping of gold nanoparticles synthesis with differentiable models of spectral shape",
+    "role": "main",
+    "pages": 10,
+    "size": 3031258,
+    "sha256": "1bdcb4d70328303ead7eada53030699f45fc4fe813bdcb9d76e8693ee169df74",
+    "name": "Vaddi 等 - 2025 - Autonomous phase mapping of gold nanoparticles synthesis with differentia-1bdcb4d703.pdf"
+  },
+  {
+    "id": "721537a708719dd5",
+    "doi": "10.1038/s41524-025-01822-z",
+    "title": "Autonomous phase mapping of gold nanoparticles synthesis with differentiable models of spectral shape",
+    "role": "supplementary",
+    "pages": 10,
+    "size": 11957977,
+    "sha256": "d3926d4c188b32627320c77ed65005d001b03e9a6e0459766d9bd0d8c35d6008",
+    "name": "SI_Vaddi 等 - 2025 - Autonomous phase mapping of gold nanoparticles synthesis with differen-d3926d4c18.pdf"
+  },
+  {
+    "id": "0900047df6aac15c",
+    "doi": "10.1038/s41563-024-01889-x",
+    "title": "Investigating chiral morphogenesis of gold using generative cellular automata",
+    "role": "main",
+    "pages": 14,
+    "size": 3328329,
+    "sha256": "22f311ab7317aa7009b37652666aade4499ab992a2fe4f491bf2e2db142d37f4",
+    "name": "Im et al_2024_Investigating chiral morphogenesis of gold using generative cellular automat-22f311ab73.pdf"
+  },
+  {
+    "id": "789fe4ab884252f9",
+    "doi": "10.1038/s41563-024-01889-x",
+    "title": "Investigating chiral morphogenesis of gold using generative cellular automata",
+    "role": "supplementary",
+    "pages": 21,
+    "size": 4369811,
+    "sha256": "bcd4e536758b9b10bbe379335657c03234cd2baf754a733682cdd00100ed452b",
+    "name": "SI_Im et al_2024_Investigating chiral morphogenesis of gold using generative cellular auto-bcd4e53675.pdf"
+  },
+  {
+    "id": "a07e3991f596e710",
+    "doi": "10.1038/s41586-018-0034-1",
+    "title": "Amino-acid- and peptide-directed synthesis of chiral plasmonic gold nanoparticles",
+    "role": "main",
+    "pages": 20,
+    "size": 12729064,
+    "sha256": "0342df798c572332effb4768671fb1b4f47499cbc1e54397545d53186099ae17",
+    "name": "s41586-018-0034-1-0342df798c.pdf"
+  },
+  {
+    "id": "d0fcbdb00c5bf24f",
+    "doi": "10.1038/s41586-021-04243-2",
+    "title": "Enantiomer-dependent immunological response to chiral nanoparticles",
+    "role": "main",
+    "pages": 20,
+    "size": 13590871,
+    "sha256": "3586eb52e0fcaaf18b6d1cba55b921d9225736e969cc1034b94d14ddd241b21f",
+    "name": "s41586-021-04243-2-3586eb52e0.pdf"
+  },
+  {
+    "id": "819707666dda7119",
+    "doi": "10.1038/s41586-021-04243-2",
+    "title": "Enantiomer-dependent immunological response to chiral nanoparticles",
+    "role": "supplementary",
+    "pages": 64,
+    "size": 9495989,
+    "sha256": "fa47a39f3db1058bb40807f8866eb17873381285761cdadc51423d78bbe5866e",
+    "name": "SI_s41586-021-04243-2-fa47a39f3d.pdf"
+  },
+  {
+    "id": "a1e9b1a4324d120f",
+    "doi": "10.1038/s41586-021-04243-2",
+    "title": "Enantiomer-dependent immunological response to chiral nanoparticles",
+    "role": "supplementary",
+    "pages": 28,
+    "size": 1261446,
+    "sha256": "c61e2c46478213e6f939151c6ad987efe7c0c6c43e888d3eed16c62bd30d41e4",
+    "name": "adma202109354-sup-0001-suppmat-c61e2c4647.pdf"
+  },
+  {
+    "id": "14e16abfbacbdee6",
+    "doi": "10.1038/s41586-022-05353-1",
+    "title": "Enantioselective sensing by collective circular dichroism",
+    "role": "main",
+    "pages": 28,
+    "size": 11804489,
+    "sha256": "a78b68578b1ac4982aa64da4aea83416d449c9588398fb6c85da0feb51c2bb36",
+    "name": "Kim 等 - 2022 - Enantioselective sensing by collective circular di-a78b68578b.pdf"
+  },
+  {
+    "id": "02072ce36d1d2e92",
+    "doi": "10.1038/s41586-025-09640-5",
+    "title": "A multimodal robotic platform for multi-element electrocatalyst discovery",
+    "role": "main",
+    "pages": 15,
+    "size": 15731366,
+    "sha256": "bb175e19668172b26daca148aa6feae504c534983ed30e7c5653f8b2a8e5e9e5",
+    "name": "s41586-025-09640-5-bb175e1966.pdf"
+  },
+  {
+    "id": "aed9ba2c24fcea39",
+    "doi": "10.1038/s41586-025-09640-5",
+    "title": "A multimodal robotic platform for multi-element electrocatalyst discovery",
+    "role": "supplementary",
+    "pages": 85,
+    "size": 43688003,
+    "sha256": "45f1f662412d0918032355bc557059a28d72a8b6e541f560be6973711e0b9e2c",
+    "name": "41586_2025_9640_MOESM1_ESM - 副本-45f1f66241.pdf"
+  },
+  {
+    "id": "87913193bbd242fb",
+    "doi": "10.1038/s41596-024-01083-y",
+    "title": "Synthesis of chiral gold helicoid nanoparticles using glutathione",
+    "role": "main",
+    "pages": 15,
+    "size": 4052482,
+    "sha256": "3bd75663217848d8f6998d9cab9754b3e7bd9c88291feab0bff3d3abc1de99e6",
+    "name": "Im_NatProtocols_2025_Glutathione_Helicoid_Synthesis(1)-3bd7566321.pdf"
+  },
+  {
+    "id": "b3916bdd6d430e03",
+    "doi": "10.1038/s44160-022-00231-0",
+    "title": "The rise of self-driving labs in chemical and materials sciences",
+    "role": "main",
+    "pages": 10,
+    "size": 3017788,
+    "sha256": "ab647e929a6236e3f13fbdd6022767c4b5981fac285932fbb825f5524b1cea8e",
+    "name": "Abolhasani 和 Kumacheva - 2023 - The rise of self-driving labs in chemical and mate-ab647e929a.pdf"
+  },
+  {
+    "id": "4ab32b6ac4d11996",
+    "doi": "10.1038/s44160-023-00250-5",
+    "title": "A robotic platform for the synthesis of colloidal nanocrystals",
+    "role": "main",
+    "pages": 10,
+    "size": 3161847,
+    "sha256": "ae410fc318e94c71067ee825e04f32afe71bd50da2bdb61756d26c86d182f46e",
+    "name": "Zhao 等 - 2023 - A robotic platform for the synthesis of colloidal nanocrystals(1)-ae410fc318.pdf"
+  },
+  {
+    "id": "7fe148edd1b87944",
+    "doi": "10.1038/s44160-023-00250-5",
+    "title": "A robotic platform for the synthesis of colloidal nanocrystals",
+    "role": "supplementary",
+    "pages": 70,
+    "size": 7128438,
+    "sha256": "853b175946007058a599776ffea45cb571dd2f632d869f55d16b37f9e2b0a89d",
+    "name": "SI_Zhao 等 - 2023 - A robotic platform for the synthesis of colloidal nanocrystals(1).pdf"
+  },
+  {
+    "id": "418bea1775e5f6d3",
+    "doi": "10.1039/c7nr03712k",
+    "title": "Fabricating chiroptical starfruit-like Au nanoparticles via interface modulation of chiral thiols",
+    "role": "main",
+    "pages": 10,
+    "size": 4954204,
+    "sha256": "da3efda2fad220fdccf5e51c02f1b2ebea67b39242342c872ae8dcec19d2cf2d",
+    "name": "c7nr03712k-da3efda2fa.pdf"
+  },
+  {
+    "id": "378cd0e718ba2955",
+    "doi": "10.1039/c7nr03712k",
+    "title": "Fabricating chiroptical starfruit-like Au nanoparticles via interface modulation of chiral thiols",
+    "role": "supplementary",
+    "pages": 11,
+    "size": 1728347,
+    "sha256": "153bf891fb46c88cec90eaf5f5a364bc1df21f439759d844dc2d9dd94dac244a",
+    "name": "c7nr03712k1_suppl-153bf891fb.pdf"
+  },
+  {
+    "id": "4e930c6e4ddd21be",
+    "doi": "10.1039/c9cs00765b",
+    "title": "Discrete metal nanoparticles with plasmonic chirality",
+    "role": "main",
+    "pages": 17,
+    "size": 7113160,
+    "sha256": "4e770b2b131cdfc27a4b130095fbb75d9edabb29dcb1eb23ad96cefb110d50c3",
+    "name": "Zheng 等 - 2021 - Discrete metal nanoparticles with plasmonic chirality-4e770b2b13.pdf"
+  },
+  {
+    "id": "0f4414a70af1481b",
+    "doi": "10.1039/d2sc03443c",
+    "title": "Peptide-directed synthesis of chiral nanobipyramids for controllable antibacterial application†",
+    "role": "main",
+    "pages": 10,
+    "size": 1604065,
+    "sha256": "ce7bc7d5a42ff8497088153b9e06bbcd40d630bcb0406e5c397c92b2ab4c7c0b",
+    "name": "d2sc03443c-ce7bc7d5a4.pdf"
+  },
+  {
+    "id": "2dc441faeca3635f",
+    "doi": "10.1039/d2sc03443c",
+    "title": "Peptide-directed synthesis of chiral nanobipyramids for controllable antibacterial application†",
+    "role": "supplementary",
+    "pages": 21,
+    "size": 2553989,
+    "sha256": "cc7befbae70ea7c2ef2b3cf36a98db177f5cd0ec5a6db964b0c595cfd07a051d",
+    "name": "d2sc03443c1_suppl-cc7befbae7.pdf"
+  },
+  {
+    "id": "54ac4cb0d4872ebf",
+    "doi": "10.1039/d4nr04131c",
+    "title": "The intriguing role of L-cysteine in the modulation of chiroplasmonic properties of chiral gold nano-arrows",
+    "role": "main",
+    "pages": 10,
+    "size": 1760392,
+    "sha256": "9a320032cf3edbe20df87c30fb6766f80e1fb0d5d8712c47ee2c3c43ad7a04a3",
+    "name": "Khalfaoui-Hassani_Nanoscale_2025_Cysteine_Nano-Arrows(1)-9a320032cf.pdf"
+  },
+  {
+    "id": "256e10f71cd95aba",
+    "doi": "10.1039/d4nr04131c",
+    "title": "The intriguing role of L-cysteine in the modulation of chiroplasmonic properties of chiral gold nano-arrows",
+    "role": "supplementary",
+    "pages": 10,
+    "size": 5591726,
+    "sha256": "68b954e4d2648284370bb3349c6fdc9cecc92338b0252683cfe7a211d8a80b80",
+    "name": "d4nr04131c1_suppl-68b954e4d2.pdf"
+  },
+  {
+    "id": "36f4098d4f4353b2",
+    "doi": "10.1073/pnas.2202713119",
+    "title": "Machine learning recognition of protein secondary structures based on two-dimensional spectroscopic descriptors",
+    "role": "main",
+    "pages": 7,
+    "size": 1783055,
+    "sha256": "83b3047843d5003f12b93ccf8bca8470a08f97d4392b6fc2695567ec62e9edb8",
+    "name": "Ren 等 - 2022 - Machine learning recognition of protein secondary structures based on two-d-83b3047843.pdf"
+  },
+  {
+    "id": "5fc2b6d665b478d6",
+    "doi": "10.1073/pnas.2202713119",
+    "title": "Machine learning recognition of protein secondary structures based on two-dimensional spectroscopic descriptors",
+    "role": "supplementary",
+    "pages": 11,
+    "size": 470075,
+    "sha256": "225dd037314d479b8702fec440e95c4c5bc49d235ded0be33b832f3b655c45fd",
+    "name": "pnas.2202713119.sapp-225dd03731.pdf"
+  },
+  {
+    "id": "8f0f2db6d82d16bb",
+    "doi": "10.1073/pnas.2312082121",
+    "title": "Direct write 3D printing of plasmonic nanohelicoids by circularly polarized light",
+    "role": "main",
+    "pages": 9,
+    "size": 5240160,
+    "sha256": "e32d720cd41cb1be7d1045e77370f69a204262c61901aaef0a8501a910e91998",
+    "name": "kim-et-al-2024-direct-write-3d-printing-of-plasmonic-nanohelicoids-by-circularly-polarized-e32d720cd4.pdf"
+  },
+  {
+    "id": "729e42354c2920a3",
+    "doi": "10.1073/pnas.2312082121",
+    "title": "Direct write 3D printing of plasmonic nanohelicoids by circularly polarized light",
+    "role": "supplementary",
+    "pages": 37,
+    "size": 3123300,
+    "sha256": "c67e42efcfed69c1e19e9b2fcbca6c5b828753f6174932ed96b081a661dccaa5",
+    "name": "SI_kim-et-al-2024-direct-write-3d-printing-of-plasmonic-nanohelicoids-by-circularly-polari-c67e42efcf.pdf"
+  },
+  {
+    "id": "8f9252b112f7d927",
+    "doi": "10.1103/physrevmaterials.6.040301",
+    "title": "Expanding the Horizons ofMachine Learning in Nanomaterials to Chiral Nanostructures",
+    "role": "main",
+    "pages": 36,
+    "size": 6032457,
+    "sha256": "9a95738e8c6736d55eda3d51a76293276ebb403e4875856e858ffc8b68f8d9bc",
+    "name": "Kuznetsova 等 - 2024 - Expanding the Horizons of Machine Learning in Nanomaterials to Chira-9a95738e8c.pdf"
+  },
+  {
+    "id": "61c9abe90e6402d4",
+    "doi": "10.1126/science.aba0980",
+    "title": "Micelle-directed chiral seeded growth on anisotropic gold nanocrystals",
+    "role": "main",
+    "pages": 5,
+    "size": 937970,
+    "sha256": "2bc0c4051b92d44c066ce1d46c00b90f2150581ba435e87949b63eb4c658733d",
+    "name": "liz-science-2bc0c4051b.pdf"
+  },
+  {
+    "id": "ecdbbe5a570886ab",
+    "doi": "10.1126/science.aba0980",
+    "title": "Micelle-directed chiral seeded growth on anisotropic gold nanocrystals",
+    "role": "supplementary",
+    "pages": 50,
+    "size": 16996788,
+    "sha256": "07dbef9e40772857740cc06879270b62a54a49a4bef0fbae68214a5d5ca76ba6",
+    "name": "aba0980-gonzalez-rubio-sm-07dbef9e40.pdf"
+  },
+  {
+    "id": "d0491a66e3c991ba",
+    "doi": "10.31635/ccschem.020.202000472",
+    "title": "Helically Grooved Gold Nanoarrows: Controlled Fabrication, Superhelix, and Transcribed Chiroptical Switching",
+    "role": "main",
+    "pages": 12,
+    "size": 3684353,
+    "sha256": "9421153a7fe993b56ca4fd4a31ba9b4dc6948e64debabda5403b3c7c4f2cb89c",
+    "name": "Wang 等 - 2020 - Helically Grooved Gold Nanoarrows Controlled Fabrication_ Superhelix_ and -9421153a7f.pdf"
+  },
+  {
+    "id": "77bc4910014a1b41",
+    "doi": "10.31635/ccschem.020.202000472",
+    "title": "Helically Grooved Gold Nanoarrows: Controlled Fabrication, Superhelix, and Transcribed Chiroptical Switching",
+    "role": "supplementary",
+    "pages": 15,
+    "size": 2881423,
+    "sha256": "9de9a0812b4f6ddf1389b0fba4bb965595ba289c7149316f8542d4ea8675066a",
+    "name": "Helically_Grooved_Gold_Nanoarrows_SI-9de9a0812b.pdf"
+  },
+  {
+    "id": "a4d807757979bc42",
+    "doi": "10.31635/ccschem.021.202000637",
+    "title": "Gold Nanoparticle Enantiomers and Their Chiral-Morphology Dependence of Cellular Uptake",
+    "role": "main",
+    "pages": 11,
+    "size": 11597179,
+    "sha256": "b68a5cacedccd3afd4e735e8b5d4c411ca641994fb2f52e4715a664718f83417",
+    "name": "zhang-et-al-2021-gold-nanoparticle-enantiomers-and-their-chiral-morphology-dependence-of-c-b68a5caced.pdf"
+  },
+  {
+    "id": "07dbd54d26b1ea3f",
+    "doi": "10.31635/ccschem.021.202000637",
+    "title": "Gold Nanoparticle Enantiomers and Their Chiral-Morphology Dependence of Cellular Uptake",
+    "role": "supplementary",
+    "pages": 8,
+    "size": 14442529,
+    "sha256": "1995f6a710d06489604569a6c6bba98ea125220555a710b7dcf9fe79e165a09b",
+    "name": "Gold_Nanoparticle_Enantiomers_Chiral_Morphology_Cell_Uptake_SI-1995f6a710.pdf"
+  },
+  {
+    "id": "5e899cca0ef506d0",
+    "doi": "10.48550/arxiv.2509.16883",
+    "title": "Chiral-Induced Spin Selectivity in Photocatalysis: Fundamentals and Emerging Opportunities",
+    "role": "main",
+    "pages": 22,
+    "size": 5602397,
+    "sha256": "2e143b2274eb65a55641ef379dd08640ec46e7d24ebe1da6d8912615e01587a2",
+    "name": "Huang 等 - 2026 - Chiral-Induced Spin Selectivity in Photocatalysis Fundamentals and Emergi-2e143b2274.pdf"
+  }
+]

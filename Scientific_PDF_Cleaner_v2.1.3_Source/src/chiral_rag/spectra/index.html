@@ -56,7 +56,14 @@ async function showRecord(id){
   loaded=null;img=null;c.width=1100;c.height=620
   $('source').textContent=label(docs[f.doc])+' · 第 '+f.page+' 页 · 数据复绘（无原图）'
  }
- box=f.box;colors=f.colors;masks=f.masks
+ if(!f.doc.startsWith('local-')){
+  const link=document.createElement('a')
+  link.href='/api/source-pdf?document_id='+encodeURIComponent(f.doc)+'#page='+Math.max(1,Number(f.page)||1)
+  link.target='_blank';link.rel='noopener';link.style.color='#08766f'
+  link.textContent='　打开原文 PDF · 第 '+f.page+' 页 ↗'
+  $('source').append(link)
+ }
+ box=f.box;colors=f.colors;masks=f.masks;
  axes.forEach((k,i)=>$(k).value=f.axes[i])
  for(let k of ['name','units','tol','mode'])$(k).value=f[k]
  display(a)
@@ -199,5 +206,5 @@ for(const k of ['scan','all','stop'])$(k).onclick=async()=>{
 }
 async function watch(){await poll();setTimeout(watch,lastBusy?3500:10000)}
 watch()
-task(async()=>{await index();const id=new URLSearchParams(location.search).get('id');if(id)return showRecord(id);msg(Object.values(docs).filter(d=>d.available).length+' 份本机 PDF（公开语料不含原件，请先导入 PDF） · '+records.length+' 组记录。点击记录查看曲线和切片。')})
+task(async()=>{await index();const id=new URLSearchParams(location.search).get('id');if(id)return showRecord(id);msg(Object.values(docs).filter(d=>d.available).length+' 份本机 PDF（原件可在谱图详情按需获取） · '+records.length+' 组记录。点击记录查看曲线和切片。')})
 </script></html>
