@@ -7,7 +7,7 @@
 <main><aside><h3>全自动提取</h3>
 <div id="selector"></div>
 <button class="primary" id="scan">扫描整篇</button> <button id="all">全库增量扫描</button> <button id="stop">停止</button>
-<small>新 PDF 导入后自动排队。自动定位、标定、提取和保存，未识别的图跳过。无需手动操作。</small>
+<small>可将自备 PDF 放入程序的 data/spectrum-pdfs 目录，刷新后扫描。网页入库后自动排队。自动定位、标定、提取和保存，未识别的图跳过。无需手动操作。</small>
 <div id="progress"></div><details><summary>跳过原因</summary><div id="errors"></div></details><hr><h3>谱图检索</h3><input id="filter" placeholder="搜图号、谱种、论文名或 DOI"><div id="records"></div><hr>
 <details id="manual"><summary>可选 · 手动检查与修正</summary><div class="row">页<input type="number" id="page" min="1" value="1" style="width:75px"><button class="primary" id="load">打开原页</button></div>
 <hr><h3>02　框选和标定</h3>
@@ -22,7 +22,7 @@
 <div class="row">颜色容差<input id="tol" type="number" value="12" style="width:74px"></div>
 <button class="primary" id="preview">预览</button> <button id="save">保存待复核</button> <button id="csv">导出 CSV</button>
 <small>仅支持线性轴。同色多线、重叠及偏移可能导致误读。缺失留空。独立保存，不用于自动回答。</small></details></aside>
-<article><button id="export">导出当前谱图 CSV</button><div id="source"></div><div id="msg">加载中…</div><div class="row"><button id="zoom">放大 / 适宽</button><button id="toggle">切换原图 / 叠图</button></div><div id="traces"></div><div id="view"><canvas id="plot"></canvas></div></article></main>
+<article><button id="export">导出当前谱图 CSV</button><div id="source"></div><div id="msg">加载中…</div><div class="row"><button id="zoom">放大 / 适宽</button><button id="toggle">切换原图 / 叠图</button></div><div id="traces"></div><div id="view"><canvas id="plot"></canvas></div><section id="context"></section></article></main>
 <script>
 const $=id=>document.getElementById(id),c=$('plot'),ctx=c.getContext('2d'),axes=['x0','x1','y0','y1']
 let docs,records,img,box,colors=[],masks=[],res,start,loaded,shown=true,busy=false,hidden=new Set()
@@ -36,28 +36,90 @@ function label(d){return d?[d.doi,d.role,d.title].join(' · '):'文档已移除'
 function list(){
  let q=$('filter').value.toLowerCase(),old=$('doc').value
  $('doc').replaceChildren();$('records').replaceChildren()
- for(let [id,d] of Object.entries(docs))if(d.available)if(label(d).toLowerCase().includes(q)||records.some(r=>r.config.doc==id&&r.config.name.toLowerCase().includes(q)))$('doc').add(new Option(label(d),id))
+ const term=q.replace(/圆二色性?/g,'cd').replace(/拉曼/g,'raman').replace(/消光/g,'extinction').replace(/吸收/g,'absorbance').replace(/光谱|谱图/g,'').trim()
+ for(let [id,d] of Object.entries(docs))if(d.available && (label(d).toLowerCase().includes(term)||records.some(r=>r.config.doc==id&&r.config.name.toLowerCase().includes(term))))$('doc').add(new Option(label(d),id))
  if([...$('doc').options].some(o=>o.value==old))$('doc').value=old
  for(let r of records){
-  let f=r.config;if(!(f.name+' '+label(docs[f.doc])).toLowerCase().includes(q))continue
-  let b=document.createElement('button');b.textContent=f.name+(f.name.startsWith('自动')?'':' · P'+f.page)+' · '+r.count+' 条 '+(r.engine=='pixel'?'取色':'矢量')
-  b.onclick=()=>task(async()=>{let a=await api('read',{id:r.id});$('doc').value=f.doc;$('page').value=f.page;await openPage();box=f.box;colors=f.colors;masks=f.masks;axes.forEach((k,i)=>$(k).value=f.axes[i]);for(let k of ['name','units','tol','mode'])$(k).value=f[k];display(a)})
+  let f=r.config;if(!(f.name+' '+label(docs[f.doc])).toLowerCase().includes(term))continue
+  let b=document.createElement('button');b.title=label(docs[f.doc]);b.textContent=f.name+(f.name.startsWith('自动')?'':' · P'+f.page)+' · '+r.count+' 条 '+(r.engine=='pixel'?'取色':'矢量')
+  b.onclick=()=>task(()=>showRecord(r.id))
   $('records').append(b)
  }
 }
-async function index(){({docs,records}=await api('index'));list()}
+let standalone=false
+async function showRecord(id){
+ const a=await api('read',{id}),f=a.config;a.id=id
+ $('doc').value=f.doc;$('page').value=f.page
+ standalone=true
+ if(docs[f.doc]?.available && runtimeOK){try{await openPage();standalone=false}catch{standalone=true}}
+ if(standalone){
+  loaded=null;img=null;c.width=1100;c.height=620
+  $('source').textContent=label(docs[f.doc])+' · 第 '+f.page+' 页 · 数据复绘（无原图）'
+ }
+ box=f.box;colors=f.colors;masks=f.masks
+ axes.forEach((k,i)=>$(k).value=f.axes[i])
+ for(let k of ['name','units','tol','mode'])$(k).value=f[k]
+ display(a)
+ const area=$('context');area.replaceChildren()
+ const h=document.createElement('h3')
+ h.textContent='覆盖该页的论文切片 · '+a.related.length+' 条（可能跨页）'
+ area.append(h)
+ for(let r of a.related){
+  const detail=document.createElement('details'),button=document.createElement('summary'),body=document.createElement('p')
+  button.textContent='第 '+r.page_start+'–'+(r.page_end||r.page_start)+' 页 · '+r.chunk_id
+  body.textContent=r.text_clean;body.style.overflowWrap='anywhere';detail.append(button,body);area.append(detail)
+ }
+ history.replaceState(null,'','/spectra?id='+encodeURIComponent(id))
+}
+function redraw(){
+ ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height)
+ if(!res)return
+ const [x0,x1,y0,y1]=res.config.axes
+ ctx.font='17px Arial';ctx.textAlign='center'
+ ctx.fillStyle='#123b47';ctx.fillText(res.config.name,580,32,920)
+ for(let i=0;i<=5;i++){
+  const x=116+i*186,y=532-i*94
+  ctx.strokeStyle='#e0e8e9';ctx.lineWidth=1
+  ctx.beginPath();ctx.moveTo(x,62);ctx.lineTo(x,532);ctx.moveTo(116,y);ctx.lineTo(1046,y);ctx.stroke()
+  ctx.fillStyle='#34565b';ctx.textAlign='center';ctx.fillText(+((x0+(x1-x0)*i/5).toPrecision(5)),x,560)
+  ctx.textAlign='right';ctx.fillText(+((y0+(y1-y0)*i/5).toPrecision(5)),105,y+6,100)
+ }
+ ctx.textAlign='center';ctx.fillText('横轴 / 纵轴    '+res.config.units,580,600,970)
+ res.series.forEach((s,i)=>{
+  if(hidden.has(i))return
+  ctx.beginPath();let move=true
+  for(let [x,y] of s.points){
+   if(y===null){move=true;continue}
+   const X=116+930*(x-x0)/(x1-x0),Y=532-470*(y-y0)/(y1-y0)
+   if(move)ctx.moveTo(X,Y);else ctx.lineTo(X,Y);move=false
+  }
+  ctx.lineWidth=2.3;ctx.strokeStyle=s.color;ctx.stroke()
+ })
+}
+let runtimeOK=false
+async function index(){
+ const state=await api('index')
+ docs=state.docs;records=state.records;runtimeOK=state.extraction
+ if(!runtimeOK){
+   $('selector').parentElement.querySelector('h3').textContent='谱图库 · 浏览模式'
+   for(let id of ['selector','scan','all','stop','manual'])$(id).hidden=true
+   $('stop').nextElementSibling.textContent='可查看曲线与导出数据。提取新 PDF 请使用完整版或安装源码版谱图环境。'
+ }
+ list()
+}
 $('filter').oninput=list
 async function openPage(){
  let doc=$('doc').value,page=+$('page').value
  if(!doc||!Number.isInteger(page))throw Error('请选择文档和整数页码')
  let a=await api('page',{doc,page}),pic=new Image();pic.src='data:image/png;base64,'+a.image;await pic.decode()
- img=pic;loaded={doc,page};c.width=pic.width;c.height=pic.height;box=null;colors=[];masks=[];reset()
+ standalone=false;$('context').replaceChildren();$('toggle').disabled=false;img=pic;loaded={doc,page};c.width=pic.width;c.height=pic.height;box=null;colors=[];masks=[];reset()
  for(let k of [...axes,'name','units'])$(k).value=''
  $('source').textContent=label(docs[doc])+'　P'+page+' / '+a.pages
  $('tool').value='box';msg('拖框选取谱图，填写四边对应的轴值。位图请再点选曲线颜色。');draw()
 }
 function reset(){res=null;$('traces').replaceChildren()}
 function draw(){
+ if(standalone){redraw();return}
  if(!img)return
  ctx.drawImage(img,0,0);$('colors').textContent=colors.join(' ')
  if(!shown)return
@@ -87,7 +149,7 @@ c.onpointerup=e=>{
  reset();draw();msg('选色 '+colors.length+' 种 · 遮挡 '+masks.length+' 处')
 }
 function focusPlot(){
- if(!box)return
+ if(!box||standalone)return
  const view=$('view'),scale=c.getBoundingClientRect().width*2/c.width
  view.scrollTop=(box[1]+box[3])*scale/2-view.clientHeight/2
  view.scrollLeft=(box[0]+box[2])*scale/2-view.clientWidth/2
@@ -95,8 +157,13 @@ function focusPlot(){
 function display(a){
  res=a;shown=true;hidden.clear();$('traces').replaceChildren()
  a.series.forEach((s,i)=>{let b=document.createElement('button');b.style.borderLeft='6px solid '+s.color;b.textContent=(i+1)+' · '+s.count+' 点'+(s.coverage==null?'':' · '+Math.round(100*s.coverage)+'%覆盖')
+ if(s.check){
+  const audit=s.check
+  b.textContent+=' · 双引擎 ±3 px '+(audit.shared?Math.round(100*audit.within3/audit.shared)+'%':'无交集')
+  b.title='LinePilot 与主引擎共同取点 '+audit.shared+' 列，纵向差值 P95 为 '+(audit.p95_px??'—')+' px。仅衡量一致性。'
+ }
  b.onclick=()=>{if(hidden.has(i))hidden.delete(i);else hidden.add(i);b.style.opacity=hidden.has(i)?.45:1;draw()};$('traces').append(b)})
- draw();focusPlot();msg(a.note+(a.engine=='pixel'?'位图取色':'PDF 折线')+' · 粉线为提取结果，点选各条可隐藏。覆盖率不代表准确率。')
+ $('toggle').disabled=standalone;draw();focusPlot();msg(a.note+(a.engine=='pixel'?'位图取色':'PDF 折线')+(standalone?' · 由数据库复绘，断点留空。':' · 粉线为提取结果。')+'点击曲线编号可隐藏。覆盖率及双引擎一致率均不代表准确率。')
 }
 function config(){
  if(!loaded||!box)throw Error('请先打开原页并框选')
@@ -111,8 +178,8 @@ $('save').onclick=()=>task(async()=>{let q=config();if(!res||Object.keys(q).some
 $('clear').onclick=()=>{colors=[];masks=[];reset();draw()}
 $('zoom').onclick=()=>{c.style.width=c.style.width=='200%'?'100%':'200%';focusPlot()}
 $('toggle').onclick=()=>{shown=!shown;draw()}
-$('csv').onclick=()=>{if(!res)return msg('请先预览');let rows=['series,color,x,y,page,engine,axes'];let units=res.config.units.replace(/[^a-zA-Z0-9一-鿿⁻¹θμ() ._\/-]/g,' ')
- res.series.forEach((s,i)=>s.points.forEach(([x,y])=>rows.push([i+1,s.color,x,y,res.config.page,res.engine,'units '+units].join(','))))
+$('csv').onclick=()=>{if(!res)return msg('请先预览');let rows=['series,color,x,y,page,engine,axes,document_id,doi,record_id,review_status'];let units=res.config.units.replace(/[^a-zA-Z0-9一-鿿⁻¹θμ() ._\/-]/g,' ')
+ res.series.forEach((s,i)=>s.points.forEach(([x,y])=>rows.push([i+1,s.color,x,y,res.config.page,res.engine,'units '+units,res.config.doc,('doi '+(docs[res.config.doc]?.doi||'')).replace(/[,\r\n]/g,' '),res.id||'preview','unverified'].join(','))))
  let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.join('\r\n')],{type:'text/csv'}));a.download=res.config.name.replace(/[\/:*?"<>|]/g,'_')+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 $('selector').append(Object.assign(document.createElement('select'),{id:'doc'}))
 $('export').onclick=()=>$('csv').click()
@@ -132,5 +199,5 @@ for(const k of ['scan','all','stop'])$(k).onclick=async()=>{
 }
 async function watch(){await poll();setTimeout(watch,lastBusy?3500:10000)}
 watch()
-task(async()=>{await index();msg(Object.values(docs).filter(d=>d.available).length+' 份本机 PDF（公开语料不含原件，请先导入 PDF） · '+records.length+' 组记录。选择论文扫描整篇，或点击已有记录查看叠图。')})
+task(async()=>{await index();const id=new URLSearchParams(location.search).get('id');if(id)return showRecord(id);msg(Object.values(docs).filter(d=>d.available).length+' 份本机 PDF（公开语料不含原件，请先导入 PDF） · '+records.length+' 组记录。点击记录查看曲线和切片。')})
 </script></html>

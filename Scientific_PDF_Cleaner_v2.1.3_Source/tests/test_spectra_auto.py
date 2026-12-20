@@ -30,6 +30,15 @@ class SpectrumTests(unittest.TestCase):
         auto.cv.line(rgb,(25,30),(80,30),(0,150,0),3)
         self.assertEqual(set(auto.palette(rgb)),{'#ff0000','#0000ff'})
 
+    def test_linepilot_checks_observed_columns_only(self):
+        import linepilot
+        rgb=np.full((11,4,3),255,np.uint8)
+        rgb[3,:,:]=[255,0,0]
+        curve={'color':'#ff0000','points':[[0,7],[1,None],[2,1],[3,7]]}
+        linepilot.compare(rgb,[curve],[0,3,0,10],[(3,0,3,10)])
+        self.assertEqual(curve['check']['shared'],2)
+        self.assertEqual(curve['check']['within3'],1)
+
     def test_local_ocr(self):
         g=np.full((52,160),255,np.uint8)
         auto.cv.putText(g,'1200',(4,41),auto.cv.FONT_HERSHEY_SIMPLEX,1.5,0,3)

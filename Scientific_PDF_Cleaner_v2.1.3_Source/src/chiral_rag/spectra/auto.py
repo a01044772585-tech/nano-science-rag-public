@@ -1,6 +1,8 @@
+import sys
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parent))
 import worker, math
 import cv2 as cv, numpy as np,sys, re, json
-from pathlib import Path
 from functools import lru_cache
 cv.setNumThreads(1)
 @lru_cache(1)

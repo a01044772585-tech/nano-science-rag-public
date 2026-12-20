@@ -1,16 +1,14 @@
 # 纳米科学 RAG · Nano Science RAG
 
-## 源码版新增全自动光谱提取
+## 论文、图谱和光谱联合检索
 
-[查看测试报告、逐线数据和安装步骤](docs/spectra/README.md) · [矢量图](docs/spectra/validation.svg)
+输入 **Raman SERS**，可将 DOI 限定为 **10.1021/jacs.5c10355**。点击“只检索，不调用模型”。在相关谱图中打开 SI 第 40 页的十条曲线，可展开覆盖该页的论文切片并导出 CSV。无需原 PDF 或 API 密钥。也可以搜索“圆二色”或“CD 600 nm”。谱图为未核验候选，不会直接作为模型回答依据。
 
-自动定位论文谱图、读取刻度、提取 PDF 折线或按颜色取点。支持整篇扫描、全库增量扫描、叠图检查及 CSV 导出。公开语料不含原 PDF。下方 portable-v1 免安装包早于本次更新，要使用光谱功能请按报告安装源码版。
-
-![论文光谱峰位及模拟多线测试](docs/spectra/validation.png)
+[联合检索与数据说明](Scientific_PDF_Cleaner_v2.1.3_Source/src/chiral_rag/spectra/README.md) · [提取测试与原始统计表](docs/spectra/README.md) · [验证图](docs/spectra/validation.svg)
 
 ## Windows 10 / 11 x64 免安装下载
 
-**[下载完整版 · 625 MB](https://github.com/a01044772585-tech/nano-science-rag-public/releases/download/portable-v1/NanoRAG-Full-Win64.zip)** · **[下载轻量版 · 89 MB](https://github.com/a01044772585-tech/nano-science-rag-public/releases/download/portable-v1/NanoRAG-Lite-Win64.zip)**
+**[下载完整版](https://github.com/a01044772585-tech/nano-science-rag-public/releases/download/spectra-v2/NanoRAG-Spectra-Full-Win64.zip)** · **[下载轻量版](https://github.com/a01044772585-tech/nano-science-rag-public/releases/download/spectra-v2/NanoRAG-Spectra-Lite-Win64.zip)**
 
 1. 任选一个 ZIP，右键选择 **全部解压**，建议放在较短的可写路径，如 D:\NanoRAG。请预留 3 GB 空间。
 2. 打开解压后的文件夹，双击 **START.cmd**。无需安装 Python 或单独下载模型。第一次启动要校验、展开文件并恢复数据库，请等待浏览器自动打开。
@@ -18,8 +16,10 @@
 
 | 版本 | 功能 | 浏览器未打开时，启动后点击 |
 | --- | --- | --- |
-| 完整版 | 论文库、图谱、关键词与向量混合检索、重排、可选生成问答 | [打开完整版](http://127.0.0.1:18765/retrieval) |
-| 轻量版 | 相同论文库与图谱、BM25 关键词检索 | [打开轻量版](http://127.0.0.1:19765/retrieval) |
+| 完整版 | 论文、图谱、谱图库、位图和矢量曲线自动提取、混合检索、重排与可选问答 | [打开完整版](http://127.0.0.1:18765/retrieval) |
+| 轻量版 | 相同三个数据库、BM25 检索、谱图复绘与 CSV 导出 | [打开轻量版](http://127.0.0.1:19765/retrieval) |
+
+在完整版中可将自备 PDF 放到 Scientific_PDF_Cleaner_v2.1.3_Source/data/spectrum-pdfs，刷新光谱工作台后扫描。新增全文切片仍需源码版的导入环境。请解压到全新文件夹，避免旧数据库和端口占用。
 
 本地检索无需 API 密钥。生成问答需个人密钥，会把相关问题和证据发送到模型服务。便携版不包含 MinerU 导入环境或原始 PDF。两个版本使用单独的本地数据目录。请保留解压后的完整文件夹。
 
@@ -39,8 +39,15 @@
 | 图谱节点 | 7,239 |
 | 关系事件 | 10,504 |
 | 证据链接 | 12,811 |
+| 扫描 PDF 和页数 | 222 份，4,721 页 |
+| 产出候选的 PDF | 129 份 |
+| 光谱记录 | 1,248 组（1,245 自动，3 人工设置对照） |
+| 曲线与非空点 | 4,328 条，2,004,131 点 |
+| 跨页范围匹配 | 977 组谱图与 2,196 个谱图–切片关联 |
 
-公开数据包含论文原文切片和图谱证据。未附原 PDF、个人日志、密钥、模型权重或历史评测报告。原 PDF 跳转需另备文件。使用论文内容时请引用对应 DOI，遵守原文许可。
+位图 1,107 组，矢量 141 组。统计单位是提取记录，同一图板可能含两套标定。LinePilot 核心取点与 DataExtracker 在 1,396,480 个共同有值列中有 1,147,094 列相差不超过 3 像素（82.1%），未纳入任一侧缺失的列。程序一致性无法证明实验数据准确。剩余 271 组未匹配到包含该页的切片，仅显示文献和页码。位图重叠和坐标误读仍需人工核验。
+
+公开数据包含论文原文切片和图谱证据。源码与语料分卷未附原 PDF、个人日志、密钥、模型权重或历史评测报告。完整版免安装包另含检索模型和 OCR 运行依赖。原 PDF 跳转需另备文件。使用论文内容时请引用对应 DOI，遵守原文许可。
 
 ## 从源码安装（开发者或需要新增 PDF）
 
@@ -54,6 +61,7 @@
 
 corpus/ 中的分卷随项目下载，无需 Git LFS。安装和启动脚本会调用根目录的 restore_corpus.py。也可在根目录单独运行 python restore_corpus.py，仅需 Python 标准库。脚本校验每一卷及完整文件的 SHA-256，再执行 SQLite 完整性检查。
 
+- 谱图库位于 Scientific_PDF_Cleaner_v2.1.3_Source/data/retrieval/spectra.sqlite
 - 检索库位于 Scientific_PDF_Cleaner_v2.1.3_Source/data/retrieval/scientific_rag.sqlite
 - 图谱库位于 纳米文献知识图谱/data/current_candidate.sqlite
 

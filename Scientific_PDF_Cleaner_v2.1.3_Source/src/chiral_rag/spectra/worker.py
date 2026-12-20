@@ -1,6 +1,7 @@
 """Isolated spectrum worker. Coordinates are PDF points from the top left."""
 import sys, json, io, base64, math
 from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parent))
 sys.path.insert(0,str(Path(__file__).resolve().parents[3]/'.spectra-libs'))
 import pypdfium2 as pdf
 import numpy as np
@@ -61,6 +62,7 @@ def run(q, detected=None, rendered=None):
             tol=int(q['tol'])
             if rendered is not None:
                 ar=rendered[round(t*4):round(b*4),round(l*4):round(r*4)].copy()
+                raw=ar.copy()
                 import cv2
                 for color in colors:
                     c=np.array(list(bytes.fromhex(color[1:])))
@@ -75,6 +77,7 @@ def run(q, detected=None, rendered=None):
             else:
                 im=pg.render(scale=4).to_pil().convert('RGB')
                 ar=np.asarray(im.crop(tuple(round(v*4) for v in box)))
+                raw=ar
             H,W=ar.shape[:2]
             if not 1<=tol<=100:raise ValueError('容差范围 1–100')
             cfg=[SeriesConfig(c,'',tuple(bytes.fromhex(c[1:])),tol,'y') for c in colors]
@@ -88,6 +91,9 @@ def run(q, detected=None, rendered=None):
             good=sum(y is not None for x,y in data)
             series.append(dict(color=c,points=data,count=good,coverage=round(good/len(data),3) if mode=='pixel' else None))
         if not any(s['count'] for s in series):raise ValueError('没有匹配点，请重新取色')
+        if mode=='pixel':
+            from linepilot import compare
+            compare(raw,series,q['axes'],masks)
         return dict(engine=mode,series=series,note=note)
 if __name__=='__main__':
     try:print(json.dumps(run(json.load(sys.stdin)),allow_nan=False))

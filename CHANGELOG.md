@@ -1,5 +1,12 @@
 # 版本记录
 
+## spectra-v2
+
+- 合并 PDF 矢量折线、位图取色、OCR 标定及 LinePilot 双引擎检查。新建谱图库并接入检索页、问答关联展示和光谱工作台。
+- 完整版支持本地 PDF 谱图提取。两个免安装包均带三套数据库，支持无 PDF 复绘和 CSV 导出。
+- 发布文件的 SHA-256 见 [GitHub Release](https://github.com/a01044772585-tech/nano-science-rag-public/releases/tag/spectra-v2)。请使用独立目录，不覆盖旧库。
+
+
 ## 待发布
 
 - 增加隔离测试、公开语料还原检查、可选的本地提交检查、故障反馈与拉取请求模板。

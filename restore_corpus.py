@@ -11,6 +11,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parent
 CORPUS = ROOT / "corpus"
 TARGETS = {
+    "spectra": ROOT / "Scientific_PDF_Cleaner_v2.1.3_Source/data/retrieval/spectra.sqlite",
     "scientific_rag": ROOT / "Scientific_PDF_Cleaner_v2.1.3_Source/data/retrieval/scientific_rag.sqlite",
     "current_candidate": ROOT / "纳米文献知识图谱/data/current_candidate.sqlite",
 }

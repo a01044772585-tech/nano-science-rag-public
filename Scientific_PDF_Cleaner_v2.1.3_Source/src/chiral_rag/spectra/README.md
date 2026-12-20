@@ -11,3 +11,13 @@
 本地 data/spectra 存储独立的待复核 JSON，按内容去重。原 PDF 移动或删除后将无法重新显示原图。没有自动写入检索切片。不自动关联图例或分离同色轨迹。
 
 extraction.py 和 calibration.py 来自 DataExtracker 0.2.0，调整了导入路径，MIT 许可见 LICENSE。工作进程使用 pypdfium2、Pillow、NumPy。PDF 解析失败时可以仅取色。
+
+## 联合检索与来源
+
+检索接口 /api/search 返回 results 和 spectra 两组结果，问答响应也附带 spectra。原有检索模式负责正文，谱图索引由 SQLite FTS5 维护。按 DOI 筛选，结合标题、同页切片、谱种和横轴最高点匹配。数值查询如 600 nm 或 1000 cm⁻¹ 优先显示最高点横坐标落在 ±5 个对应单位内的候选，未做多峰拟合。按图框位置合并同一页的重复标定展示，光谱工作台保留原始记录。
+
+数据库 data/retrieval/spectra.sqlite 使用 plots、curves、links、sources 和 spectra_fts 保存来源、曲线、关联切片、文件摘要和全文索引。空点按 null 保存。每条曲线数据以压缩 JSON 存储。无原件可复绘，选择曲线后可导出带文档标识和 DOI 的 CSV。未核实数据不自动加入模型证据。
+
+完整版和配置好环境的源码版支持将 PDF 放到程序目录的 data/spectrum-pdfs 文件夹。刷新光谱工作台后选择扫描。SHA-256 完全匹配的原件将关联已有论文。其他文件按本地谱图处理，全文入库仍需使用源码版导入功能。新数据只存在本机。
+
+位图主引擎为 DataExtracker。linepilot.py 从 [LinePilot 2.17.1](https://github.com/RayanA07/LinePilot) 的 PointPlacer.py 改编，保留原有的列内连续段选择逻辑，使用 NumPy 数组替代 Qt 依赖。许可与署名见 LICENSE-LinePilot 及 CITATION.cff。采用第二次取点对同一框内未过滤像素进行检查，RGB 各通道容差 40。±3 px 一致率分母仅为两个程序都有值的列，分子为纵坐标差不超过 3 像素的列。该指标不能验证坐标标定、曲线归属或绝对准确率。

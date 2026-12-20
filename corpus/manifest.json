@@ -50,5 +50,24 @@
         "sha256": "f8f4727327b341ab6c390c646d85da97289eb7b69d7c963c2e6861cb9c511986"
       }
     ]
+  },
+  "spectra": {
+    "size": 28004352,
+    "sha256": "47b8688c8ceb321d5571a99bec7900512195cd9b0404c29800fd676092959bdd",
+    "counts": [
+      1248,
+      4328,
+      2004131
+    ],
+    "parts": [
+      {
+        "name": "spectra.00.gz",
+        "sha256": "4327d7e3ded5304563979986a34d847754f844a2caf4530f74e3ae5e1d6ada01"
+      },
+      {
+        "name": "spectra.01.gz",
+        "sha256": "285e333a44a90b179e744864ed5059f8b08993b28fa576f8a28fe6509f9dbcba"
+      }
+    ]
   }
 }

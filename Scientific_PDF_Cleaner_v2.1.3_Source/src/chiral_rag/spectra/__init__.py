@@ -2,23 +2,50 @@
 import json, hashlib, sqlite3, subprocess, threading, re
 from pathlib import Path
 from contextlib import closing
+from . import catalog
+import sys
+from functools import lru_cache
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[2]
 STORE=ROOT/'data/spectra'
 LOCK=threading.Lock()
 
 def runtime():
+    embedded=ROOT.parent/'runtime/python.exe'
+    if embedded.is_file() and (ROOT/'.spectra-libs/rapidocr_onnxruntime').is_dir() and Path(sys.executable).resolve()==embedded.resolve():
+        return embedded
     for env in ('.spectra-venv','.mineru-venv'):
         for path in ('Scripts/python.exe','bin/python'):
             exe=ROOT/env/path
             if exe.exists():return exe
     raise ValueError('请先按光谱工作台说明安装本地谱图环境')
 
+@lru_cache(maxsize=1024)
+def pdf_digest(file,mtime,size):
+    with file.open('rb') as f:
+        return hashlib.file_digest(f,'sha256').hexdigest()
+
 def documents():
     with closing(sqlite3.connect((ROOT/'data/retrieval/scientific_rag.sqlite').as_uri()+'?mode=ro',uri=True)) as db:
-        return {str(i):dict(title=t,doi=d,role=k,file=f) for i,t,d,k,f in db.execute('select document_id,title,doi,document_role,source_pdf from documents')}
+        docs={str(i):dict(title=t,doi=d,role=k,file=str(ROOT/f) if f else '') for i,t,d,k,f in db.execute('select document_id,title,doi,document_role,source_pdf from documents')}
 
-from functools import lru_cache
+    folder=ROOT/'data/spectrum-pdfs'
+    if folder.is_dir():
+        known={}
+        if catalog.DATABASE.exists():
+            with closing(catalog.reader(catalog.DATABASE)) as db:
+                if db.execute("SELECT 1 FROM sqlite_master WHERE name='sources'").fetchone():
+                    known=dict(db.execute('SELECT sha256,doc FROM sources'))
+        for f in folder.glob('*.pdf'):
+            if f.is_symlink() or not f.is_file():continue
+            stat=f.stat()
+            digest=pdf_digest(f,stat.st_mtime_ns,stat.st_size)
+            key=known.get(digest)
+            if key in docs:
+                docs[key]['file']=str(f)
+            else:
+                docs['local-'+digest]=dict(title=f.stem,doi='',role='local',file=str(f))
+    return docs
 
 def load_record(f):
     a=json.loads(f.read_text('utf8'))
@@ -59,14 +86,24 @@ def api(q):
         docs=documents()
         for doc in docs.values():
             doc['available']=Path(doc.pop('file') or '').is_file()
-        records=[]
+        records=catalog.index()
+        known={r['id'] for r in records}
         for f in STORE.glob('*.json'):
-            records.append(summary(f,f.stat().st_mtime_ns))
+            if f.stem not in known:
+                records.append(summary(f,f.stat().st_mtime_ns))
         records.sort(key=lambda r:(r['config']['doc'],r['config']['page']))
-        return dict(docs=docs,records=records)
+        try:extraction=runtime().is_file()
+        except ValueError:extraction=False
+        return dict(docs=docs,records=records,extraction=extraction)
     if action=='read':
         if not re.fullmatch('[a-f0-9]{24}',q['id']):raise ValueError('无效记录')
-        return load_record(STORE/(q['id']+'.json'))
+        a=catalog.read(q['id']) or load_record(STORE/(q['id']+'.json'))
+        cfg=a['config']
+        with closing(catalog.reader(catalog.TEXT)) as db:
+            a['related']=[dict(r) for r in db.execute('''SELECT chunk_id,page_start,page_end,text_clean FROM chunks
+                WHERE document_id=? AND page_start<=? AND coalesce(page_end,page_start)>=? ORDER BY ordinal LIMIT 8''',
+                (cfg['doc'],cfg['page'],cfg['page']))]
+        return a
     if action not in ('page','preview','save'):raise ValueError('不支持的操作')
     cfg={k:q[k] for k in ('doc','page','mode','name','units','box','axes','colors','tol','masks') if k in q}
     f=Path(documents()[cfg['doc']]['file'] or '')
@@ -87,6 +124,7 @@ def api(q):
             tmp=STORE/(key+'.tmp')
             tmp.write_text(json.dumps(a,ensure_ascii=False),encoding='utf8')
             tmp.replace(STORE/(key+'.json'))
+            catalog.add(key,a)
             a['id']=key
         return a
 
@@ -140,10 +178,14 @@ def process_doc(doc,f):
     logs=STORE/'logs'
     logs.mkdir(exist_ok=True)
     log=logs/(hashlib.sha256(doc.encode()).hexdigest()+'.json')
-    fingerprint=[f.stat().st_size,f.stat().st_mtime_ns,2]
+    fingerprint=[f.stat().st_size,f.stat().st_mtime_ns,3]
     if log.exists():
         old=json.loads(log.read_text('utf8'))
         if old['source']==fingerprint and all((STORE/(k+'.json')).exists() for k in old['records']):
+            known={r['id'] for r in catalog.index()}
+            for key in old['records']:
+                if key not in known:
+                    catalog.add(key,load_record(STORE/(key+'.json')))
             STATE['found']+=len(old['records'])
             return
     exe=runtime()
@@ -170,6 +212,7 @@ def process_doc(doc,f):
                     tmp=STORE/(key+'.part')
                     tmp.write_text(json.dumps(a,ensure_ascii=False),encoding='utf8')
                     tmp.replace(STORE/(key+'.json'))
+                    catalog.add(key,a)
                     keys.append(key)
                     STATE['found']+=1
             if p.wait() or not pages or len(pages)!=pages[-1]['total']:
