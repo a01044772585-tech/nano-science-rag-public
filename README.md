@@ -1,20 +1,26 @@
 # 纳米科学 RAG · Nano Science RAG
 
+## 从论文谱图到答案
+
+[查看读图流程图](docs/spectra/workflow.png) · [矢量图](docs/spectra/workflow.svg) · [Windows 免安装版](https://github.com/a01044772585-tech/nano-science-rag-public/releases/tag/spectra-v3)
+
+完整版和源码版支持自动识别、普通事实问答、配方复现和科研构思。相关曲线先按 DOI、页码、谱种和质量筛选，每问最多引用 3 组图。科研构思在提出假设前接收读数，仅入选方案引用的证据进入成文。轻量版用于检索和预览。
+
 ## 原始论文 PDF
 
 **[按标题、DOI 查找正文与补充材料](papers/README.md)** · [GitHub 原件发布页](https://github.com/a01044772585-tech/nano-science-rag-public/releases/tag/papers-v1) · [下载配套工具](https://github.com/a01044772585-tech/nano-science-rag-public/releases/download/papers-v1/PDF-Tools.zip)
 
-118 份正文、104 份补充材料共 4,721 页，原文件合计约 1.64 GB。新版源码在检索结果和谱图页提供原文入口，首次打开时联网获取并校验该文档，之后从本机读取。下方 spectra-v2 免安装包未内嵌原件，如需离线使用请按[补装步骤](papers/README.md#如何使用)将 papers 文件夹放在 START.cmd 旁边并运行 Download-All.cmd。仅需查看论文时，直接点击索引中的正文或 SI 即可。
+118 份正文、104 份补充材料共 4,721 页，原文件合计约 1.64 GB。新版源码在检索结果和谱图页提供原文入口，首次打开时联网获取并校验该文档，之后从本机读取。下方 spectra-v3 免安装包未内嵌原件，如需离线使用请按[补装步骤](papers/README.md#如何使用)将 papers 文件夹放在 START.cmd 旁边并运行 Download-All.cmd。仅需查看论文时，直接点击索引中的正文或 SI 即可。
 
 ## 论文、图谱和光谱联合检索
 
-输入 **Raman SERS**，可将 DOI 限定为 **10.1021/jacs.5c10355**。点击“只检索，不调用模型”。在相关谱图中打开 SI 第 40 页的十条曲线，可展开覆盖该页的论文切片并导出 CSV。无需原 PDF 或 API 密钥。也可以搜索“圆二色”或“CD 600 nm”。谱图为未核验候选，不会直接作为模型回答依据。
+输入 **Raman SERS**，可将 DOI 限定为 **10.1021/jacs.5c10355**。点击“只检索，不调用模型”。在相关谱图中打开 SI 第 40 页的十条曲线，可展开覆盖该页的论文切片并导出 CSV。无需原 PDF 或 API 密钥。也可以搜索“圆二色”或“CD 600 nm”。符合筛选条件的曲线读数可进入问答。读数为图中估读，不能代替仪器原始数据。
 
 [联合检索与数据说明](Scientific_PDF_Cleaner_v2.1.3_Source/src/chiral_rag/spectra/README.md) · [提取测试与原始统计表](docs/spectra/README.md) · [验证图](docs/spectra/validation.svg)
 
 ## Windows 10 / 11 x64 免安装下载
 
-**[下载完整版](https://github.com/a01044772585-tech/nano-science-rag-public/releases/download/spectra-v2/NanoRAG-Spectra-Full-Win64.zip)** · **[下载轻量版](https://github.com/a01044772585-tech/nano-science-rag-public/releases/download/spectra-v2/NanoRAG-Spectra-Lite-Win64.zip)**
+**[下载完整版](https://github.com/a01044772585-tech/nano-science-rag-public/releases/download/spectra-v3/NanoRAG-Spectra-Full-Win64.zip)** · **[下载轻量版](https://github.com/a01044772585-tech/nano-science-rag-public/releases/download/spectra-v3/NanoRAG-Spectra-Lite-Win64.zip)**
 
 1. 任选一个 ZIP，右键选择 **全部解压**，建议放在较短的可写路径，如 D:\NanoRAG。请预留 3 GB 空间。
 2. 打开解压后的文件夹，双击 **START.cmd**。无需安装 Python 或单独下载模型。第一次启动要校验、展开文件并恢复数据库，请等待浏览器自动打开。

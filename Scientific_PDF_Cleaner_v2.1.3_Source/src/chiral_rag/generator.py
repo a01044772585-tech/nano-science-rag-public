@@ -524,6 +524,8 @@ def generate_answer(
         prompt_id, system_instruction, question, project_root=project_root,
     )
     system_instruction = prompt_family["system_prompt"]
+    if any(_field(item, 'plot_id', '') for item in evidence):
+        system_instruction += '\n谱图数值规则：spectrum_estimate 是单独编号的曲线估读证据。回答中必须纳入与问题直接相关的有效读数，标注约值、单位、PDF 页及 [E编号]，与正文报告值区分。先核对论文、样品和图例，不从颜色猜样品。区间最高点不一定是真实峰，未知或偏移纵轴不能比较绝对强度。若证据冲突或不足，说明差异或缺口，不能套用其他论文数值。'
     if any(_field(item, 'graph_provenance', []) for item in evidence):
         from .graph_read_contract import READ_PROMPT
         system_instruction += '\n' + READ_PROMPT

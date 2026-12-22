@@ -28,6 +28,7 @@ class ResearchPipelineServices:
     final_assessment: Callable[[ResearchState, Mapping[str, Any]], Mapping[str, Any]] | None = None
     generation_scheduler: Any | None = None
     generation_batchers: Mapping[str, Callable[[list[Any]], list[Any]]] | None = None
+    spectra_discover: Callable[[ResearchState], list[dict[str, Any]]] | None = None
     variant: str = "dual_drive"  # text_rag | graph_ideas_rag | dual_drive
 
 
@@ -55,9 +56,10 @@ def allocate_research_context(state: ResearchState, *, max_characters: int = 120
                               include_ids: set[str] | None = None) -> dict[str, Any]:
     """Allocate context by source utility while keeping every source addressable."""
     rows = [row for row in state.evidence.values()
-            if (include_graph_only or "text" in row.source_lanes)
+            if (include_graph_only or "text" in row.source_lanes or "spectra" in row.source_lanes)
             and (include_ids is None or row.evidence_ref_id in include_ids)]
     rows.sort(key=lambda row: (
+        "spectra" not in row.source_lanes,
         not bool({"amounts_concentrations", "addition_order", "time_temperature_conditions"}
                  .intersection(row.protocol_fields)),
         -len(row.protocol_fields),
@@ -119,6 +121,7 @@ def allocate_research_context(state: ResearchState, *, max_characters: int = 120
         "gaps": state.gaps,
         "degradation": state.degradation,
         "unvisited_frontiers": state.ledger.unvisited_frontiers,
+        "spectrum_policy": "spectra 为图中估读。相关读数作为假设依据时必须在 premise_ids 引用其 ER 编号，注明页码、单位与约值。不要按颜色推断样品或用偏移高度比较强度，不把估读当配方参数或独立重复实验。",
         "scope_notice": "预算内已访问范围，不表示已经查全。",
     }
 
@@ -299,6 +302,9 @@ def run_research_pipeline(
         text_entry="initial_research_text",
         graph_operator="four_operator_graph_discovery",
     )
+    if services.spectra_discover:
+        for hit in services.spectra_discover(state):
+            state.add_evidence(hit, "spectra", entry="digitized_curve")
     if store: store.save(state)
 
     include_graph_only = services.variant == "dual_drive"

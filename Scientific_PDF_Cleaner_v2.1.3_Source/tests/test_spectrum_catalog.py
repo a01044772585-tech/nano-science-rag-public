@@ -39,3 +39,28 @@ def test_units_and_missing_values(sample):
 
 def test_missing_catalog(tmp_path):
     assert catalog.search('CD',[],path=tmp_path/'absent')==[]
+
+def test_numeric_sources(sample):
+    import json,zlib
+    from chiral_rag.spectra.numeric import collect
+    from chiral_rag.generator import evidence_prompt
+    data = [[500+i,20-abs(i-20)] for i in range(41)]
+    with closing(sqlite3.connect(sample)) as db,db:
+        db.execute("UPDATE plots SET engine='vector',units='Wavelength (nm) / CD (mdeg)' WHERE id='d1'")
+        db.execute("UPDATE curves SET xy=? WHERE plot='d1'",(zlib.compress(json.dumps(data).encode()),))
+    panel,items=collect('CD 515 nm 和 520 nm',[],'10.1000/ab')
+    assert panel['spectra'][0]['readings']
+    assert items[0]['plot_id']=='d1'
+    assert '515.0 nm 时 y≈15' in evidence_prompt('CD',items)
+    assert '520.0 nm 时 y≈20' in evidence_prompt('CD',items)
+    assert not collect('CD 515 nm',[],'10.1000/cd')[1]
+    assert not collect('CD 700 nm',[],'10.1000/ab')[1]
+    assert not collect('拉曼峰位',[],'10.1000/ab')[1]
+    assert not collect('合成时间',[{'chunk_id':'c1'}])[1]
+
+def test_offsets_and_disagreement():
+    from chiral_rag.spectra.numeric import trace
+    line=dict(points=[[i,20-abs(i-20)] for i in range(41)],coverage=1,color='red',check=dict(shared=40,p95_px=9))
+    assert not trace(line,1,'pixel',None,'nm',True)
+    result=trace(line,1,'vector',None,'cm⁻¹',False)
+    assert '20.0 cm⁻¹' in result and 'y≈' not in result

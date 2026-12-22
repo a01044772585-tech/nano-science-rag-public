@@ -95,12 +95,14 @@ class WebAppTest(unittest.TestCase):
             self.assertEqual(json.loads(raw)["status"], "queued")
         query = "What was the maximum dissymmetry factor and wavelength?"
         evidence = {"results":[{"text_clean":"0.021 at 708 nm"}]}
-        with patch.object(webapp, "_retrieve_report", return_value=evidence) as retrieve:
+        panel = {"spectra":[{"id":"fixture","readings":["708 nm"]}]}
+        with patch.object(webapp, "numerical_spectra", return_value=(panel, [])) as numeric, patch.object(webapp, "_retrieve_report", return_value=evidence) as retrieve:
             status, raw = self._request("/api/search", json.dumps(
                 {"query":query, "top_k":3}).encode(), {"Content-Type":"application/json"})
             self.assertEqual(status, 200)
             retrieve.assert_called_once_with(query, "hybrid_rrf_rerank", 3, doi_filter="")
-            self.assertEqual(json.loads(raw), evidence)
+            numeric.assert_called_once_with(query, evidence["results"], "")
+            self.assertEqual(json.loads(raw), {**evidence, **panel})
 
     def test_generation_config_exposes_safe_nano_prompt(self) -> None:
         status, raw = self._request("/api/generation-config")

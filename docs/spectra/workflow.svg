@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="1640" viewBox="0 0 1240 1640" role="img"><title>纳米科学 RAG · 读图与问答全流程</title><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#587389"/></marker></defs><rect width="1240" height="1640" fill="#f4f7fa"/><g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="1240" height="164" rx="0" fill="#122f46" stroke="none" stroke-width="1.5"/>
+<text x="54" y="47" font-size="19" fill="#78dfd1" font-weight="700">NANO SCIENCE RAG     /     SPECTRA  V3</text>
+<text x="54" y="109" font-size="44" fill="white" font-weight="700">从论文谱图到可引用的数值答案</text>
+<text x="896" y="73" font-size="22" fill="white" font-weight="600">222 份 PDF  ·  4,721 页</text>
+<text x="896" y="111" font-size="20" fill="#c0d5e2" font-weight="400">9,466 个正文与 SI 切片</text>
+<rect x="54" y="188" width="47" height="36" rx="8" fill="#122f46" stroke="none" stroke-width="1.5"/>
+<text x="65" y="215" font-size="22" fill="white" font-weight="700">01</text>
+<text x="118" y="215" font-size="26" fill="#122f46" font-weight="700">自动读图   /   PDF 导入后运行，问答时复用已提取的数据</text>
+<rect x="54" y="241" width="550" height="131" rx="16" fill="white" stroke="#cfdee6" stroke-width="1.5"/>
+<rect x="55" y="257" width="6" height="99" rx="3" fill="#00796f" stroke="none" stroke-width="1.5"/>
+<text x="79" y="280" font-size="24" fill="#00796f" font-weight="700">pypdfium2  +  OpenCV</text>
+<text x="79" y="317" font-size="20" fill="#405d71" font-weight="400">按页渲染 PDF，定位图框、坐标轴和刻度。</text>
+<text x="79" y="348" font-size="20" fill="#405d71" font-weight="400">保留原始页码与图框位置，供回查原图。</text>
+<rect x="636" y="241" width="550" height="131" rx="16" fill="white" stroke="#cfdee6" stroke-width="1.5"/>
+<rect x="637" y="257" width="6" height="99" rx="3" fill="#00796f" stroke="none" stroke-width="1.5"/>
+<text x="661" y="280" font-size="24" fill="#00796f" font-weight="700">PP-OCRv4  +  ONNX Runtime</text>
+<text x="661" y="317" font-size="20" fill="#405d71" font-weight="400">识别刻度数字。至少 3 个刻度通过线性拟合。</text>
+<text x="661" y="348" font-size="20" fill="#405d71" font-weight="400">横轴无法标定则跳过，部分谱图保留相对高度。</text>
+<path d="M604 306H634" stroke="#587389" stroke-width="2.8" fill="none" marker-end="url(#a)"/>
+<path d="M911 372V393H329V415" stroke="#587389" stroke-width="2.8" fill="none" marker-end="url(#a)"/>
+<path d="M911 393V415" stroke="#587389" stroke-width="2.8" fill="none" marker-end="url(#a)"/>
+<rect x="54" y="418" width="550" height="182" rx="16" fill="#e5f6f3" stroke="#cfdee6" stroke-width="1.5"/>
+<rect x="55" y="434" width="6" height="150" rx="3" fill="#00796f" stroke="none" stroke-width="1.5"/>
+<text x="79" y="457" font-size="24" fill="#00796f" font-weight="700">优先路径   ·   矢量 PDF</text>
+<text x="79" y="494" font-size="20" fill="#405d71" font-weight="400">pdfplumber 读取 PDF 中的折线路径。</text>
+<text x="79" y="525" font-size="20" fill="#405d71" font-weight="400">按颜色、虚线样式和端点拼接，过滤短线，</text>
+<text x="79" y="556" font-size="20" fill="#405d71" font-weight="400">将路径坐标换算成横纵轴数值。</text>
+<rect x="636" y="418" width="550" height="182" rx="16" fill="#eaf1fd" stroke="#cfdee6" stroke-width="1.5"/>
+<rect x="637" y="434" width="6" height="150" rx="3" fill="#235ba6" stroke="none" stroke-width="1.5"/>
+<text x="661" y="457" font-size="24" fill="#235ba6" font-weight="700">回退路径   ·   位图</text>
+<text x="661" y="494" font-size="20" fill="#405d71" font-weight="400">OpenCV 分色，去除短小文字与噪声。</text>
+<text x="661" y="525" font-size="20" fill="#405d71" font-weight="400">DataExtracker 0.2.0 逐列提取并标定。</text>
+<text x="661" y="556" font-size="20" fill="#405d71" font-weight="400">LinePilot 2.17.1 复读同一裁片，比较偏差。</text>
+<path d="M329 600V620H620V641" stroke="#587389" stroke-width="2.8" fill="none" marker-end="url(#a)"/>
+<path d="M911 600V620H620" stroke="#587389" stroke-width="2.8" fill="none" marker-end="url(#a)"/>
+<rect x="54" y="644" width="1132" height="133" rx="16" fill="white" stroke="#cfdee6" stroke-width="1.5"/>
+<rect x="55" y="660" width="6" height="101" rx="3" fill="#00796f" stroke="none" stroke-width="1.5"/>
+<text x="79" y="683" font-size="24" fill="#00796f" font-weight="700">SQLite   /   spectra.sqlite</text>
+<text x="79" y="720" font-size="20" fill="#405d71" font-weight="400">保存 XY 坐标、颜色、单位、质量指标、DOI、页码和关联切片。曲线可复绘，数据可导出为 CSV。</text>
+<text x="79" y="751" font-size="20" fill="#405d71" font-weight="400">129 份文档有谱图记录    ·    1,248 组图    ·    4,328 条曲线    ·    2,004,131 个有效数据点</text>
+<rect x="54" y="808" width="47" height="36" rx="8" fill="#122f46" stroke="none" stroke-width="1.5"/>
+<text x="65" y="835" font-size="22" fill="white" font-weight="700">02</text>
+<text x="118" y="835" font-size="26" fill="#122f46" font-weight="700">联合检索   /   用户提问，按 DOI、谱种、页码与横坐标匹配</text>
+<rect x="54" y="861" width="550" height="181" rx="16" fill="white" stroke="#cfdee6" stroke-width="1.5"/>
+<rect x="55" y="877" width="6" height="149" rx="3" fill="#235ba6" stroke="none" stroke-width="1.5"/>
+<text x="79" y="900" font-size="24" fill="#235ba6" font-weight="700">文本与图谱</text>
+<text x="79" y="937" font-size="20" fill="#405d71" font-weight="400">正文和 SI 通过 BM25、向量检索、融合与重排</text>
+<text x="79" y="968" font-size="20" fill="#405d71" font-weight="400">选出相关切片。科研构思还可并行检索图谱。</text>
+<text x="79" y="999" font-size="20" fill="#405d71" font-weight="400">按 DOI 及同页切片关联曲线。</text>
+<rect x="636" y="861" width="550" height="181" rx="16" fill="white" stroke="#cfdee6" stroke-width="1.5"/>
+<rect x="637" y="877" width="6" height="149" rx="3" fill="#00796f" stroke="none" stroke-width="1.5"/>
+<text x="661" y="900" font-size="24" fill="#00796f" font-weight="700">曲线数值筛选   ·   numeric.py</text>
+<text x="661" y="937" font-size="20" fill="#405d71" font-weight="400">每条至少 30 个有效点。位图覆盖率 ≥ 80%，</text>
+<text x="661" y="968" font-size="20" fill="#405d71" font-weight="400">共享列 ≥ 30，像素偏差的第 95 百分位 ≤ 3。</text>
+<text x="661" y="999" font-size="20" fill="#405d71" font-weight="400">读取邻近采样点、区间极值，至多选 3 组图。</text>
+<path d="M329 1042V1062H620V1083" stroke="#587389" stroke-width="2.8" fill="none" marker-end="url(#a)"/>
+<path d="M911 1042V1062H620" stroke="#587389" stroke-width="2.8" fill="none" marker-end="url(#a)"/>
+<rect x="54" y="1086" width="1132" height="83" rx="16" fill="#122f46" stroke="none" stroke-width="1.5"/>
+<text x="79" y="1120" font-size="24" fill="white" font-weight="700">证据汇合   /   文本切片 + 有出处的读数</text>
+<text x="79" y="1151" font-size="20" fill="#d1e4eb" font-weight="400">“只检索”在这里展示候选与数值，不调用回答模型。自动识别按问题类型和配置选择下方路径。</text>
+<path d="M620 1169V1190H329V1210" stroke="#587389" stroke-width="2.8" fill="none" marker-end="url(#a)"/>
+<path d="M620 1190H911V1210" stroke="#587389" stroke-width="2.8" fill="none" marker-end="url(#a)"/>
+<rect x="54" y="1213" width="550" height="162" rx="16" fill="white" stroke="#cfdee6" stroke-width="1.5"/>
+<rect x="55" y="1229" width="6" height="130" rx="3" fill="#235ba6" stroke="none" stroke-width="1.5"/>
+<text x="79" y="1252" font-size="24" fill="#235ba6" font-weight="700">普通事实问答   /   配方复现</text>
+<text x="79" y="1289" font-size="20" fill="#405d71" font-weight="400">自适应检索后加入独立 E 编号的曲线证据。</text>
+<text x="79" y="1320" font-size="20" fill="#405d71" font-weight="400">重新审计新增证据，再生成答案与评估。</text>
+<text x="79" y="1351" font-size="20" fill="#405d71" font-weight="400">表征读数不得替代合成配方参数。</text>
+<rect x="636" y="1213" width="550" height="162" rx="16" fill="white" stroke="#cfdee6" stroke-width="1.5"/>
+<rect x="637" y="1229" width="6" height="130" rx="3" fill="#00796f" stroke="none" stroke-width="1.5"/>
+<text x="661" y="1252" font-size="24" fill="#00796f" font-weight="700">科研构思   /   共享证据库</text>
+<text x="661" y="1289" font-size="20" fill="#405d71" font-weight="400">提出假设前保存 ER 编号的曲线证据。</text>
+<text x="661" y="1320" font-size="20" fill="#405d71" font-weight="400">选择候选、核查前提、批评与修订。</text>
+<text x="661" y="1351" font-size="20" fill="#405d71" font-weight="400">只将入选方案引用的证据送入最终成文。</text>
+<path d="M329 1375V1396H620V1415" stroke="#587389" stroke-width="2.8" fill="none" marker-end="url(#a)"/>
+<path d="M911 1375V1396H620" stroke="#587389" stroke-width="2.8" fill="none" marker-end="url(#a)"/>
+<rect x="54" y="1418" width="1132" height="130" rx="16" fill="#fff6e6" stroke="#cfdee6" stroke-width="1.5"/>
+<rect x="55" y="1434" width="6" height="98" rx="3" fill="#915416" stroke="none" stroke-width="1.5"/>
+<text x="79" y="1457" font-size="24" fill="#915416" font-weight="700">03    回答、引用与复核</text>
+<text x="79" y="1494" font-size="20" fill="#405d71" font-weight="400">输出约值、单位和出处，点击证据可查看原始 PDF 页、曲线及 CSV。</text>
+<text x="79" y="1525" font-size="20" fill="#405d71" font-weight="400">示例    JACS  ·  10.1021/jacs.5c10355  ·  SI 第 40 页  ·  10 条 Raman 曲线的区间最高点约 997–999 cm⁻¹。</text>
+<text x="54" y="1598" font-size="20" fill="#405d71" font-weight="600">估读边界    区间极值不等于拟合峰。未知或偏移纵轴不比较绝对强度，不按线条颜色推断样品身份。</text>
+</g></svg>

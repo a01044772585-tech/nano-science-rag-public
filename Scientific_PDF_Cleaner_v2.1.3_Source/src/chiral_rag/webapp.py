@@ -166,7 +166,7 @@ async function startImport(){const input=document.getElementById('pdfFile');cons
 async function buildIndex(){const b=document.getElementById('build');const s=document.getElementById('buildStatus');b.disabled=true;s.textContent='正在扫描切片并增量构建数据库…';try{const d=await api('/api/build-index',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});s.textContent=`建库完成：新增向量 ${d.new_embeddings} 个，去重副本 ${d.import.duplicate_documents} 篇。`;await refreshStatus()}catch(e){s.textContent='建库失败：'+e.message}finally{b.disabled=false}}
 function candidateAuditHtml(t,label){const rows=t?.candidate_audit||[];if(!rows.length)return '';const rank=x=>x==null?'—':x,score=x=>x==null?'—':Number(x).toFixed(5);return `<details><summary><strong>${esc(label)}：完整候选与淘汰记录（${rows.length} 条）</strong></summary><div class="audit-table-wrap"><table class="audit-table"><thead><tr><th>状态 / 原因</th><th>文献与切块</th><th>BM25</th><th>Dense</th><th>RRF</th><th>重排</th><th>章节 / 页码</th><th>完整原文</th></tr></thead><tbody>${rows.map(x=>`<tr class="${esc(x.selection_status)}"><td><strong>${esc(x.selection_label||x.selection_status)}</strong><br>${esc(x.selection_reason)}</td><td>${esc(x.context_title||x.title)}<br><span class="trace-note">${esc(x.doi||'未识别')} · ${esc(x.document_role==='supplementary'?'SI 补充信息':'正文')}<br><a class="chunk-link" target="_blank" href="/database?q=${encodeURIComponent(x.chunk_id)}">${esc(x.chunk_id)} ↗ 查看固定切块</a></span></td><td>名次 ${esc(rank(x.bm25_rank))}<br>分数 ${esc(score(x.bm25_score))}</td><td>名次 ${esc(rank(x.dense_rank))}<br>分数 ${esc(score(x.dense_score))}</td><td>名次 ${esc(rank(x.rrf_rank))}<br>分数 ${esc(score(x.rrf_score))}</td><td>名次 ${esc(rank(x.rerank_rank))}<br>分数 ${esc(score(x.rerank_score))}</td><td>${esc((x.section_path||[]).join(' > ')||'未识别章节')}<br>第 ${esc(x.page_start??'?')}–${esc(x.page_end??'?')} 页</td><td><details><summary>直接展开当前响应中已缓存的 ${esc(x.text_clean?.length||0)} 字符原文</summary><div class="audit-json">${esc(x.text_clean||'')}</div></details></td></tr>`).join('')}</tbody></table></div></details>`}
 function renderRetrievalTrace(t,hops=[]){const root=document.getElementById('retrievalTrace');if(!t){root.style.display='none';return}const c=t.candidate_counts||{},show=x=>x==null?'未知':x,lanes=(t.query_lanes||[]).map(x=>`${x.lane}: ${x.query}`).join(' | ');const later=(hops||[]).filter(h=>Number(h.hop)>1).map(h=>candidateAuditHtml(h.retrieval_trace,`Hop ${h.hop} · 检索式：${h.query}`)).join('');root.style.display='block';root.innerHTML=`<div class="trace-title">完整检索审计窗口（不增加 LLM 调用）</div><div><strong>语义检索通道：</strong>${esc(lanes||'未知')}</div><div><strong>问题中的检索词：</strong>${esc((t.query_terms||[]).join(' · ')||'无可用词元')}</div><div><strong>BM25 实际检索表达式：</strong>${esc(t.fts_expression??'未知')}</div><div><strong>Dense 实际查询：</strong>${esc(t.dense_query??'未知')}</div><div><strong>已走过的确定性步骤：</strong>${esc((t.pipeline||[]).join(' → '))}</div><div><strong>候选数量：</strong>BM25 ${esc(show(c.bm25))} · Dense ${esc(show(c.dense))} · 融合 ${esc(show(c.merged))} · 重排 ${esc(show(c.reranked))} · 最终证据 ${esc(show(c.final))}</div><div><strong>重排输入模板：</strong>${esc(t.reranker_input_template??'未知')}</div>${candidateAuditHtml(t,'Hop 1 · 初始检索')} ${later}<div class="trace-note">${esc(t.note||'')}</div>`}
-function renderEvidence(items){items=items||[];const nav=items.length?`<div class="evidence-nav"><strong>证据编号直达：</strong> ${items.map((e,i)=>`<a class="evidence-link" href="#E${i+1}">E${i+1}</a>`).join(' · ')}</div>`:'';const role=e=>e.evidence_role==='research_shared_evidence'?'双驱动共享证据':e.evidence_role==='analogical_candidate'?'类比迁移候选':e.evidence_role==='conceptual_bridge_candidate'?'机制/功能桥接候选':'目标体系直接候选';document.getElementById('results').innerHTML=nav+items.map((e,i)=>`<article class="result" id="E${i+1}"><h3><a class="rank evidence-link" href="#E${i+1}">E${i+1}</a>${esc(e.context_title||e.title||'未命名文献')}</h3><div class="meta"><span class="badge">${esc(role(e))}</span> · ${e.document_role==='supplementary'?'SI 补充信息':'正文'} · DOI ${esc(e.doi||'未识别')} · ${esc((e.section_path||[]).join(' > ')||'未识别章节')} · 第 ${esc(e.page_start??'?')}–${esc(e.page_end??'?')} 页 · <a class="chunk-link" target="_blank" href="/database?q=${encodeURIComponent(e.chunk_id)}">${esc(e.chunk_id)} ↗ 固定记录</a>${e.document_id?' · <a class="chunk-link original-pdf" target="_blank" rel="noopener" href="/api/source-pdf?document_id='+encodeURIComponent(e.document_id)+'&amp;chunk_id='+encodeURIComponent(e.chunk_id||'')+'#page='+Math.max(1,Number(e.page_start)||1)+'">打开原文 PDF ↗</a>':''}</div><div class="scores">稳定来源 ${esc(e.evidence_ref_id||'—')} · BM25 ${esc(e.bm25_score)} · Dense ${esc(e.dense_score)} · RRF ${esc(e.rrf_score)} · 重排 ${esc(e.rerank_score)} · 通道 ${esc((e.retrieval_lanes||[]).join(', ')||'direct')}</div><p>${esc(e.text_clean)}</p></article>`).join('')}
+function renderEvidence(items){items=items||[];const nav=items.length?`<div class="evidence-nav"><strong>证据编号直达：</strong> ${items.map((e,i)=>`<a class="evidence-link" href="#E${i+1}">E${i+1}</a>`).join(' · ')}</div>`:'';const role=e=>e.plot_id?'谱图数值估读':e.evidence_role==='research_shared_evidence'?'双驱动共享证据':e.evidence_role==='analogical_candidate'?'类比迁移候选':e.evidence_role==='conceptual_bridge_candidate'?'机制/功能桥接候选':'目标体系直接候选';document.getElementById('results').innerHTML=nav+items.map((e,i)=>`<article class="result" id="E${i+1}"><h3><a class="rank evidence-link" href="#E${i+1}">E${i+1}</a>${esc(e.context_title||e.title||'未命名文献')}</h3><div class="meta"><span class="badge">${esc(role(e))}</span> · ${e.document_role==='supplementary'?'SI 补充信息':'正文'} · DOI ${esc(e.doi||'未识别')} · ${esc((e.section_path||[]).join(' > ')||'未识别章节')} · 第 ${esc(e.page_start??'?')}–${esc(e.page_end??'?')} 页 · <a class="chunk-link" target="_blank" href="${e.plot_id?'/spectra?id='+encodeURIComponent(e.plot_id):'/database?q='+encodeURIComponent(e.chunk_id)}">${e.plot_id?'曲线与数据表':esc(e.chunk_id)} ↗ 固定记录</a>${e.document_id?' · <a class="chunk-link original-pdf" target="_blank" rel="noopener" href="/api/source-pdf?document_id='+encodeURIComponent(e.document_id)+'&amp;chunk_id='+encodeURIComponent(e.plot_id?'':e.chunk_id||'')+'#page='+Math.max(1,Number(e.page_start)||1)+'">打开原文 PDF ↗</a>':''}</div><div class="scores">稳定来源 ${esc(e.evidence_ref_id||'—')} · BM25 ${esc(e.bm25_score)} · Dense ${esc(e.dense_score)} · RRF ${esc(e.rrf_score)} · 重排 ${esc(e.rerank_score)} · 通道 ${esc((e.retrieval_lanes||[]).join(', ')||'direct')}</div><p>${esc(e.text_clean)}</p></article>`).join('')}
 function performanceHtml(p){if(!p)return '';const names={planner:'问题规划',retrieval:'本地检索',protocol_expansion:'配方补全',auditor:'证据审计',generator:'答案生成',decision_assessment:'百炼整体判断'};const totals={};for(const s of p.stages||[])totals[s.stage]=(totals[s.stage]||0)+s.duration_ms;const r=p.reuse||{},reuseLine=p.reuse?'<br>本次复用：重排 '+(r.rerank_pairs_reused||0)+' 对 · 查询向量 '+(r.query_embeddings_reused||0)+' 次 · 审计 '+(r.audit_calls_saved||0)+' 次 · 跳过重复检索 '+(r.duplicate_queries_skipped||0)+' 次':'';return '<div><strong>本次总耗时 '+(p.total_ms/1000).toFixed(1)+' 秒</strong><br>'+Object.entries(totals).map(([k,v])=>esc(names[k]||k)+' '+(v/1000).toFixed(1)+'秒').join(' · ')+reuseLine+'<br><small>模型调用时间包含网络及服务端等待；百炼判断不控制答案输出。</small></div><br>'}
 function renderHopTrace(d){const root=document.getElementById('hopTrace'),hops=d.hops||[];if(!hops.length){root.style.display='none';return}const reason=(d.routing_analysis?.reasons||[]).join(', ')||'单跳证据充分',f=d.routing_analysis?.features||{},p=d.planner||{};const packet={问题:d.question,运行路线:d.route,规划器:p,确定性路由分析:d.routing_analysis,各轮检索与审计:hops.map(h=>({轮次:h.hop,检索式:h.query,检索耗时毫秒:h.retrieval_latency_ms,新增证据:h.evidence,证据审计器:h.auditor}))};root.style.display='block';root.innerHTML=`${performanceHtml(d.generation_summary?.performance)}<div><strong>可审计决策记录</strong><br>架构：问题规划/路由 → 共享切块检索 → 证据审计 → 回答生成<br>路线：${esc(d.route==='agentic_multi_hop'?'多轮检索':'单轮检索')} · 共 ${esc(d.hop_count)} 轮<br>问题规划：${esc(p.llm_called?'调用快速模型生成结构化规划':'明确单事实问题，使用确定性规划')} · 触发条件：${esc((p.condition_codes||[]).join(', ')||'无')}<br>子问题：${esc((p.subquestions||[]).map(q=>q.id+': '+q.question).join(' | ')||'无')}<br>规则触发依据：${esc(reason)}<br>Top-k：${esc(f.routing_top_k??8)} · 重排分数中位数=${esc(f.topk_rerank_median??'无')} · 第一/第二名分差=${esc(f.top1_top2_margin??'无')} · 实体累计覆盖=${esc(f.aggregate_entity_coverage??'无')}<br><br>${hops.map(h=>{const a=h.auditor||{},links=(h.evidence||[]).map(e=>`<a class="evidence-link" href="#${esc(e.evidence_id)}">${esc(e.evidence_id)}</a>：<a class="chunk-link" target="_blank" href="/database?q=${encodeURIComponent(e.chunk_id)}">${esc(e.chunk_id)}</a>`).join('，')||'无';return `<strong>第 ${esc(h.hop)} 轮 · 检索式：</strong>${esc(h.query)}<br>新增证据：${links}<br>证据审计：${esc(a.evidence_sufficient?'证据充分':'证据不足')} · 缺失：${esc((a.missing_information||[]).join('; ')||'无')} · 冲突：${esc((a.conflicts||[]).map(c=>c.statement).join('; ')||'无')}<br>下一轮检索式：${esc((a.next_queries||[]).join('; ')||'停止')}`}).join('<br><br>')}<details><summary>展开问题规划、证据输入与结构化审计输出（人类可读 JSON）</summary><div class="audit-json">${esc(JSON.stringify(packet,null,2))}</div></details></div>`}
 async function loadGenerationConfig(){try{const d=await api('/api/generation-config');const select=document.getElementById('profile');select.innerHTML=d.profiles.map(p=>`<option value="${esc(p.id)}">${esc(p.label)} · ${esc(p.model)}</option>`).join('');const update=()=>{const p=d.profiles.find(x=>x.id===select.value);document.getElementById('profileHint').textContent=p?.description||''};select.onchange=update;update();const childIds=Object.values(d.prompt_family?.active_children||{}).map(x=>x.prompt_id).join('、');document.getElementById('promptHint').textContent=`稳定母提示：${d.prompt_id} · 子提示：${childIds} · 合成子提示：${d.synthesis_prompt_id}（子候选通过冻结测试后才晋升，可回滚）`;document.getElementById('keyStatus').innerHTML=d.configured?'<span class="badge">已配置</span> DeepSeek API Key 已在本机保存。':'尚未配置。请粘贴 DeepSeek API Key 后保存。';document.getElementById('decisionKeyStatus').innerHTML=d.decision?.configured?`<span class="badge">已配置</span> ${esc(d.decision.model)}（北京节点）用于整体把握判断，不控制答案输出。`:`尚未配置百炼决策模型。答案仍会输出，并显示程序可核对的依据。`;}catch(e){document.getElementById('keyStatus').textContent='读取配置失败：'+e.message}}
@@ -182,7 +182,8 @@ function renderSpectra(response){
  const head=document.createElement('h3')
  head.textContent='相关谱图 · '+hits.length+' 组候选'
  const tip=document.createElement('p')
- tip.textContent='按谱种、页码和论文关联。点击查看曲线、切片及 CSV。估读数据尚未核验，未作为回答依据。'
+ const refs=new Map((response.evidence||[]).map((e,i)=>[e.plot_id,'E'+(i+1)]))
+ tip.textContent=hits.some(h=>h.readings)?'数值来自曲线估读。带 E 编号的读数已进入问答或科研构思证据库。点击查看原图与 CSV。':'仅展示关联候选，未向回答模型提供数值。'
  node.append(head,tip)
  const grid=document.createElement('div')
  grid.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:10px;max-height:340px;overflow:auto'
@@ -197,7 +198,14 @@ function renderSpectra(response){
    info.textContent=hit.traces+' 条 · '+hit.points+' 点 · '+(hit.engine=='vector'?'矢量':'位图')+' · '+hit.reason
    const ref=document.createElement('small')
    ref.textContent=(hit.doi||hit.title)+' · '+(hit.role=='supplementary'?'SI':'正文')+' 第 '+hit.page+' 页'
-   link.append(title,info,ref);grid.append(link)
+   link.append(title,info,ref)
+   if(hit.readings){
+     const readings=document.createElement('div')
+     readings.style.cssText='white-space:pre-line;font-variant-numeric:tabular-nums;margin-top:8px;line-height:1.65'
+     readings.textContent=[(refs.get(hit.id)||'检索预览')+' · '+hit.caution,...hit.readings].join(String.fromCharCode(10))
+     link.append(readings)
+   }
+   grid.append(link)
  }
  node.append(grid)
 }
@@ -462,7 +470,7 @@ def _append_answer_history(
                     "source_branch_labels", "source_branch_segments", "protocol_fields",
                     "critical_protocol_evidence", "critical_evidence_group_id",
                     "evidence_ref_id", "source_text_hash", "source_ordinal", "packet_budget_omitted", "selection_reason",
-                    "source_quality_flags", "graph_provenance",
+                    "source_quality_flags", "graph_provenance", "plot_id",
                     "text_clean", "bm25_score", "dense_score", "rrf_score", "rerank_score",
                 )
             }
@@ -826,6 +834,11 @@ def _research_evidence_for_ui(state: dict) -> list[dict]:
             "document_role": "source", "section_path": [],
             "text_clean": row.get("text"), "retrieval_lanes": row.get("source_lanes") or [],
             "evidence_role": "research_shared_evidence",
+            **({"plot_id": row["span"]["plot_id"], "document_role": row.get("document_role"),
+                "page_start": row["span"]["page"], "page_end": row["span"]["page"],
+                "section_path": ["谱图数值", row["span"]["axes"]], "evidence_role":"spectrum_estimate"}
+               if "spectra" in row.get("source_lanes", []) and isinstance(row.get("span"),dict)
+               and row["span"].get("plot_id") else {}),
         })
     return output
 
@@ -1032,7 +1045,17 @@ def _run_research_design(question: str, *, doi_filter: str = "", variant: str = 
         _record_scheduler_advice(state, output)
         return output
 
+    spectral_panel = {}
+    def spectra_discover(state):
+        panel, hits = numerical_spectra(question, [
+            dict(doi=e.doi, chunk_id=e.chunk_id) for e in state.evidence.values()
+        ], doi_filter)
+        spectral_panel.update(panel)
+        return [dict(h, span=dict(plot_id=h["plot_id"], page=h["page_start"],
+                     axes=h["section_path"][-1]), source_quality_flags=["curve_estimate"]) for h in hits]
+
     services = ResearchPipelineServices(
+        spectra_discover=spectra_discover,
         planner=planner,
         text_discover=text_discover,
         graph_discover=graph_discover,
@@ -1060,6 +1083,7 @@ def _run_research_design(question: str, *, doi_filter: str = "", variant: str = 
         user_scope={"doi":doi_filter or None, "strict":bool(doi_filter)},
         store=ResearchStateStore(PROJECT_ROOT / "data" / "retrieval" / "research_runs.sqlite"),
     )
+    result.update(spectral_panel)
     result["evidence"] = _research_evidence_for_ui(result["research_state"])
     result["answer"]["decision_assessment"] = result["assessment"]
     result["research_artifact_cache"] = _RESEARCH_ARTIFACT_CACHE.stats()
@@ -1233,7 +1257,8 @@ def _complex_synthesis_evaluation() -> dict:
             "pending": sum(x["status"] == "pending" for x in output)}
 
 
-from .spectra.catalog import related as related_spectra, statistics as spectrum_statistics
+from .spectra.numeric import collect as numerical_spectra
+from .spectra.catalog import statistics as spectrum_statistics
 from . import originals
 
 class RAGRequestHandler(BaseHTTPRequestHandler):
@@ -1624,7 +1649,7 @@ class RAGRequestHandler(BaseHTTPRequestHandler):
                 top_k = min(max(int(payload.get("top_k", DEFAULT_EVIDENCE_TOP_K)), 1), 30)
                 doi_filter = str(payload.get("doi", "")).strip()
                 report = _retrieve_report(query, mode, top_k, doi_filter=doi_filter)
-                self._json({**report, **related_spectra(query, report.get("results", []), doi_filter)})
+                self._json({**report, **numerical_spectra(query, report.get("results", []), doi_filter)[0]})
                 return
             if self.path == "/api/generation-config":
                 api_key = str(payload.get("api_key", "")).strip()
@@ -1683,7 +1708,7 @@ class RAGRequestHandler(BaseHTTPRequestHandler):
                         elapsed_seconds=timings.summary()["total_ms"] / 1000,
                     )
                     research_result["history_id"] = history_record["id"]
-                    self._json({**research_result, **related_spectra(question, research_result.get("evidence", []), doi_filter)})
+                    self._json(research_result)
                     return
                 profile_id = requested_profile_id
                 if profile_id not in GENERATION_PROFILES:
@@ -1770,8 +1795,12 @@ class RAGRequestHandler(BaseHTTPRequestHandler):
                     )
                     return handoff.record(hop_evidence, audit)
 
+                numerical_panel = {}
                 def generate_final(query: str, hop_evidence: list[dict], *, stage='generator', reviewer_feedback=None) -> dict:
-                    nonlocal evidence
+                    nonlocal evidence, numerical_panel
+                    if not any(e.get('plot_id') for e in hop_evidence):
+                        numerical_panel, readings = numerical_spectra(question, hop_evidence, doi_filter)
+                        hop_evidence.extend(readings)
                     # Preserve retrieved sources even if the final model call fails
                     # before run_agentic_rag can return its result.
                     evidence = EvidenceHandoff.bind_stable_ids(hop_evidence)
@@ -1937,7 +1966,7 @@ class RAGRequestHandler(BaseHTTPRequestHandler):
                     + int(decision_assessment.get("api_calls") or 0)
                 )
                 self._json({
-                    **related_spectra(question, evidence, doi_filter),
+                    **numerical_panel,
                     "question": question,
                     "source_scope": {"doi": doi_filter or None, "strict": bool(doi_filter)},
                     "pipeline": "共享Chunks + 混合检索重排 + 自适应多跳 + DeepSeek回答 + 百炼决策判断 + 一律输出",
